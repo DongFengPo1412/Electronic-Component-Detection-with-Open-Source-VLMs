@@ -1,0 +1,262 @@
+{
+  "schema_version": "phase1_round21_frozen_protocol_v1",
+  "seed": 2026112921,
+  "pcb_2_purged": true,
+  "train_fics_boards": [
+    "s14",
+    "s15",
+    "s18",
+    "s21",
+    "s22",
+    "s25",
+    "s26",
+    "s27",
+    "s8"
+  ],
+  "train_fpic_boards_16": [
+    "pcb_8f_cc_10",
+    "pcb_18f_cc_12",
+    "pcb_20f_cc_17",
+    "pcb_49f_cc_26",
+    "pcb_90f_cc_34",
+    "pcb_83f_cc_34",
+    "pcb_87f_cc_33",
+    "pcb_98f_cc_33",
+    "pcb_19f_cc_12",
+    "pcb_1f_cc_10",
+    "pcb_36f_cc_11",
+    "pcb_22f_cc_11",
+    "pcb_40f_cc_21",
+    "pcb_43f_cc_14",
+    "pcb_23f_cc_12",
+    "pcb_50f_cc_26"
+  ],
+  "forbidden_fpic_canon_excluded": [
+    "pcb_100",
+    "pcb_105",
+    "pcb_2",
+    "pcb_21",
+    "pcb_3",
+    "pcb_32",
+    "pcb_33",
+    "pcb_34",
+    "pcb_39",
+    "pcb_4",
+    "pcb_44",
+    "pcb_48",
+    "pcb_64",
+    "pcb_7",
+    "pcb_9",
+    "pcb_97"
+  ],
+  "fpic_fetch_receipt": {
+    "pcb_8f_cc_10": {
+      "board_id": "pcb_8f_cc_10",
+      "crc32": "0xC6AB08FB",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_8f_cc_10.png",
+      "png_sha256": "0cb06578243da6c511592f432b9f063a24ee470a9c0bd1175b122bcecde65ba8",
+      "wh": [
+        8073,
+        4797
+      ]
+    },
+    "pcb_18f_cc_12": {
+      "board_id": "pcb_18f_cc_12",
+      "crc32": "0xC916E0C1",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_18f_cc_12.png",
+      "png_sha256": "849d084aeaad09d933e937fbdc669ded686d555387e8da1c56aadd498f932626",
+      "wh": [
+        5685,
+        5226
+      ]
+    },
+    "pcb_20f_cc_17": {
+      "board_id": "pcb_20f_cc_17",
+      "crc32": "0x34DC79CB",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_20f_cc_17.png",
+      "png_sha256": "33bd1f79c5a7757e10b10342ec9d0a32b7afd8516df15b0c98df269f92e5a9fc",
+      "wh": [
+        7532,
+        3187
+      ]
+    },
+    "pcb_49f_cc_26": {
+      "board_id": "pcb_49f_cc_26",
+      "crc32": "0xFAB27E4F",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_49f_cc_26.png",
+      "png_sha256": "cde34d1499337789b366d3fbda67c4d85b24aca7d3d6f2b621b8e7df109b1abb",
+      "wh": [
+        6676,
+        4159
+      ]
+    },
+    "pcb_90f_cc_34": {
+      "board_id": "pcb_90f_cc_34",
+      "crc32": "0xE438663A",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_90f_cc_34.png",
+      "png_sha256": "7e65324abc7843187a5857f27d28f60b6f30c002af5296139bdcadc7212978aa",
+      "wh": [
+        6962,
+        4050
+      ]
+    },
+    "pcb_19f_cc_12": {
+      "board_id": "pcb_19f_cc_12",
+      "crc32": "0x489C9A20",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_19f_cc_12.png",
+      "png_sha256": "08d51235518128784d95e210462ae96f1e7e917241b8800b9245793313bf5615",
+      "wh": [
+        7990,
+        5226
+      ]
+    },
+    "pcb_1f_cc_10": {
+      "board_id": "pcb_1f_cc_10",
+      "crc32": "0x9FA26470",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_1f_cc_10.png",
+      "png_sha256": "ed282b4a243c7667d9cc7c264ffbb9353886cf1f352611f37dd85b123c43c257",
+      "wh": [
+        4170,
+        3070
+      ]
+    },
+    "pcb_22f_cc_11": {
+      "board_id": "pcb_22f_cc_11",
+      "crc32": "0x9269197D",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_22f_cc_11.png",
+      "png_sha256": "898a51ef807871a0e408e26c4e83f9bda628051d5b9ae380defdf96165daa190",
+      "wh": [
+        4519,
+        3778
+      ]
+    },
+    "pcb_23f_cc_12": {
+      "board_id": "pcb_23f_cc_12",
+      "crc32": "0xAF0309BC",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_23f_cc_12.png",
+      "png_sha256": "246e803871ac4dbd16d8c86e10ac6a0da22bfe60acde1ca47282ca6b36338285",
+      "wh": [
+        6184,
+        5490
+      ]
+    },
+    "pcb_36f_cc_11": {
+      "board_id": "pcb_36f_cc_11",
+      "crc32": "0x8B76448F",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_36f_cc_11.png",
+      "png_sha256": "7a2f3c3de20aa80d244c1a946b2b90e0cae618b9480e00378ee7a7f54409a0ad",
+      "wh": [
+        4902,
+        3313
+      ]
+    },
+    "pcb_40f_cc_21": {
+      "board_id": "pcb_40f_cc_21",
+      "crc32": "0x7BD44C1D",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_40f_cc_21.png",
+      "png_sha256": "6533897874b139c51c7a4729a280f1a3d3dd68268a2de7038f576278c6d355c5",
+      "wh": [
+        7144,
+        5296
+      ]
+    },
+    "pcb_43f_cc_14": {
+      "board_id": "pcb_43f_cc_14",
+      "crc32": "0xF7B57041",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_43f_cc_14.png",
+      "png_sha256": "76570c06d36c5b7e6cdd90dd0180a46c4f2226c3c830444ea005e74739b9d8e4",
+      "wh": [
+        5073,
+        5043
+      ]
+    },
+    "pcb_50f_cc_26": {
+      "board_id": "pcb_50f_cc_26",
+      "crc32": "0xCA18F6F9",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_50f_cc_26.png",
+      "png_sha256": "2e6c229129ef51e2f19924d00101a164804dad69595a4a66eb02643ab9407ac7",
+      "wh": [
+        8229,
+        5010
+      ]
+    },
+    "pcb_83f_cc_34": {
+      "board_id": "pcb_83f_cc_34",
+      "crc32": "0x0A2F9F29",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_83f_cc_34.png",
+      "png_sha256": "eb2a74ffabc387efcb59a63a98e41aba52b86dc23ba3c522dd1f8baaf7d94572",
+      "wh": [
+        7935,
+        4071
+      ]
+    },
+    "pcb_87f_cc_33": {
+      "board_id": "pcb_87f_cc_33",
+      "crc32": "0x37B13D04",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_87f_cc_33.png",
+      "png_sha256": "83b28c580fc8280e43411828f8ac4a5be088cbbb8eab84e99b2752ad09ebecd2",
+      "wh": [
+        5537,
+        5422
+      ]
+    },
+    "pcb_98f_cc_33": {
+      "board_id": "pcb_98f_cc_33",
+      "crc32": "0xC89C553C",
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_98f_cc_33.png",
+      "png_sha256": "99be351402d8ec73f5570f539eaf4b0c99988c473b1be14b933106d845f208de",
+      "wh": [
+        8208,
+        3095
+      ]
+    }
+  },
+  "armA_fpic16_384_lr125e5": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\train_schedule_qwen3_r21_armA_fpic16_384.json",
+    "sha256": "85d535dadec738fb9a484caf76dea2bee5dff60a0ed99172f45e2ced3dce010d",
+    "updates": 192,
+    "samples": 384,
+    "fpic_board_counts": {
+      "pcb_18f_cc_12": 12,
+      "pcb_19f_cc_12": 12,
+      "pcb_1f_cc_10": 12,
+      "pcb_20f_cc_17": 12,
+      "pcb_22f_cc_11": 12,
+      "pcb_23f_cc_12": 12,
+      "pcb_36f_cc_11": 12,
+      "pcb_40f_cc_21": 12,
+      "pcb_43f_cc_14": 12,
+      "pcb_49f_cc_26": 12,
+      "pcb_50f_cc_26": 12,
+      "pcb_83f_cc_34": 12,
+      "pcb_87f_cc_33": 12,
+      "pcb_8f_cc_10": 12,
+      "pcb_90f_cc_34": 12,
+      "pcb_98f_cc_33": 12
+    }
+  },
+  "armB_fpic16_256_lr15e5": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\train_schedule_qwen3_r21_armB_fpic16_256.json",
+    "sha256": "3e7629281fd4f0ff8a0e378108bf910675d2b89a697c6d209e821caec20f4551",
+    "updates": 128,
+    "samples": 256,
+    "fpic_board_counts": {
+      "pcb_18f_cc_12": 7,
+      "pcb_19f_cc_12": 3,
+      "pcb_1f_cc_10": 9,
+      "pcb_20f_cc_17": 8,
+      "pcb_22f_cc_11": 10,
+      "pcb_23f_cc_12": 10,
+      "pcb_36f_cc_11": 9,
+      "pcb_40f_cc_21": 10,
+      "pcb_43f_cc_14": 8,
+      "pcb_49f_cc_26": 8,
+      "pcb_50f_cc_26": 9,
+      "pcb_83f_cc_34": 8,
+      "pcb_87f_cc_33": 7,
+      "pcb_8f_cc_10": 6,
+      "pcb_90f_cc_34": 6,
+      "pcb_98f_cc_33": 10
+    }
+  }
+}

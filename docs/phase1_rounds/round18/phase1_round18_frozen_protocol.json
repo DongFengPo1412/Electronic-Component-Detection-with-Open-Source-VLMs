@@ -1,0 +1,66 @@
+{
+  "schema_version": "phase1_round18_frozen_protocol_v1",
+  "seed": 2026112918,
+  "train_fics_boards": [
+    "s14",
+    "s15",
+    "s18",
+    "s21",
+    "s22",
+    "s25",
+    "s26",
+    "s27",
+    "s8"
+  ],
+  "train_fpic_boards": [
+    "pcb_2f_cc_8",
+    "pcb_8f_cc_10",
+    "pcb_18f_cc_12",
+    "pcb_20f_cc_17",
+    "pcb_49f_cc_26",
+    "pcb_90f_cc_34"
+  ],
+  "blind_holdouts_untouched": [
+    "s1",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s2",
+    "s20",
+    "s24",
+    "s3",
+    "s31",
+    "s4",
+    "pcb_21f_cc_12",
+    "pcb_32f_cc_12",
+    "pcb_33f_cc_11",
+    "pcb_44f_cc_16",
+    "pcb_48f_cc_26",
+    "pcb_4f_cc_10",
+    "pcb_64f_cc_32"
+  ],
+  "total_updates": 192,
+  "samples": 384,
+  "fics_samples": 192,
+  "fpic_samples": 192,
+  "peak_lr": 1.5e-05,
+  "min_lr": 2e-06,
+  "warmup": 10,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round18-20261129\\train_schedule_qwen3_r18_mix384_native.json",
+    "sha256": "4fd5c6f8af4eaf1fa0c1b743f3b66f021cef7dc8a8d80e4377e38ac07cb641be"
+  },
+  "eval_inputs": {
+    "fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round18-20261129\\qwen3_r18_fpic_extra6_inputs_only.json",
+      "sha256": "e254401bcc262a95e9de5f1d8f56858704c46e51044777f20b55f7206af77d1c",
+      "cases": 18
+    },
+    "phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round18-20261129\\qwen3_r18_phone2_inputs_only.json",
+      "sha256": "c8696a2a5c814a185a661db800820006f2e22977fcc90a694296baa63c3e915e",
+      "cases": 6
+    }
+  }
+}

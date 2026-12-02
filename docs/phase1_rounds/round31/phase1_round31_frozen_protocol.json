@@ -1,0 +1,50 @@
+{
+  "schema_version": "phase1_round31_frozen_protocol_v1",
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "micro_steps": 256,
+    "category_counts": {
+      "six": 128,
+      "target": 64,
+      "empty": 64
+    }
+  },
+  "frozen_adapters": {
+    "r30_armA_step128": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\raw\\stage1_qwen3_r30_armA_r30_r32_a64_train_receipt.json",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\adapters\\qwen3_r30_armA_r30_r32_a64_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\adapters\\qwen3_r30_armA_r30_r32_a64_step128\\adapter_model.safetensors",
+      "weights_sha256": "12c78a5487b945c61408da18d811b83d67c3e3756bb90642d54f5c79720f5454",
+      "config_sha256": "f1bb357c5f6477009e0d7a05fa19eeb9e0f9804f57216d8ab706ca666e55c454",
+      "deltaW_fro": 0.88064
+    },
+    "r30_armB_step192": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\raw\\stage1_qwen3_r30_armB_r30_2ep_lr1e5_train_receipt.json",
+      "step_key": "step_192",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\adapters\\qwen3_r30_armB_r30_2ep_lr1e5_step192",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\adapters\\qwen3_r30_armB_r30_2ep_lr1e5_step192\\adapter_model.safetensors",
+      "weights_sha256": "bd4f2b649c026cd918157e8ee6904569d536defa8273ce6b483e8610e48d55b9",
+      "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+      "deltaW_fro": 0.78976
+    }
+  },
+  "arms": {
+    "armA_r31_r32_lr10e5": {
+      "r": 32,
+      "lora_alpha": 64,
+      "peak_lr": 1e-05,
+      "min_lr": 2e-06,
+      "warmup": 8
+    },
+    "armB_r31_r32_lr12e5": {
+      "r": 32,
+      "lora_alpha": 64,
+      "peak_lr": 1.2e-05,
+      "min_lr": 2.4e-06,
+      "warmup": 8
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "phase1_round28_frozen_protocol_v1",
+  "schedules": {
+    "r22_clean256_dense": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+      "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+      "updates": 128,
+      "micro_steps": 256,
+      "category_counts": {
+        "six": 128,
+        "target": 64,
+        "empty": 64
+      }
+    },
+    "r25_rebal256": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\train_schedule_qwen3_r25_rebal256.json",
+      "sha256": "7d06a9d91456340effdb97515fc55a60eb386f007d1c2435e14dfa87961b761a",
+      "updates": 128,
+      "micro_steps": 256,
+      "category_counts": {
+        "six": 128,
+        "target": 64,
+        "empty": 64
+      }
+    }
+  },
+  "frozen_adapters": {
+    "r27_armA_step128": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643",
+      "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+      "deltaW_fro": 0.74474
+    },
+    "r27_armA_step96": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "step_key": "step_96",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step96",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step96\\adapter_model.safetensors",
+      "weights_sha256": "00cf05aadcc5b2c87dd51315c915c37281e7fcb95c16d20008c3f5d3c9753f36",
+      "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+      "deltaW_fro": 0.71139
+    },
+    "r25_armB_step128": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\raw\\stage1_qwen3_r25_armB_r25_rebal_drop10_wd002_train_receipt.json",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\adapters\\qwen3_r25_armB_r25_rebal_drop10_wd002_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\adapters\\qwen3_r25_armB_r25_rebal_drop10_wd002_step128\\adapter_model.safetensors",
+      "weights_sha256": "6383d713d5d589f6638a7f5bb9a748ccfa1abec07f1a8474f54bf32a5f38d4c0",
+      "config_sha256": "d84f1537b0c8a6f89335e10c372269f10f3c07bf98913da7add498b6c2b41f88",
+      "deltaW_fro": 0.74094
+    }
+  },
+  "arms": {
+    "armA_r28_ew125": {
+      "schedule_key": "r22_clean256_dense",
+      "empty_loss_weight": 1.25,
+      "pos_loss_weight": 1.0
+    },
+    "armB_r28_rebal_ew15": {
+      "schedule_key": "r25_rebal256",
+      "empty_loss_weight": 1.5,
+      "pos_loss_weight": 1.0
+    }
+  }
+}

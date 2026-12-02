@@ -1,0 +1,23 @@
+# Phase 1 Pure-VLM Iteration Ledger (R18–R32)
+
+All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false`), strict blind holdout isolation (`s12, s24, s10, s16, s19`, `pcb_2`, `pcb_48f_cc_26`, `pcb_64f_cc_32`, `pcb_21f_cc_12`), and identical evaluation suites (`fics_dev6` 18 cases, `nat6` 18 cases, `fpic12_combined` 36 cases, `phone2` 6 cases).
+
+## Top Checkpoints (R18–R32)
+
+| Role | Checkpoint | `fics_dev6` (F1 / `<48px` / `abs_fp`) | `nat6` (F1 / `abs_fp` / `dups`) | `fpic12_combined` | `gate_pass` |
+|---|---|---:|---:|---:|:---:|
+| Zero-shot Base | `bf16_base` | `9.43%` (`1/15`, `abs=26`) | `25.13%` (`62`, `0`) | `19.30%` (`33/120/156`) | `False` |
+| **`nat6` & `fpic12` Champion** | `r22_armA_step128_ng24` (`ew=1.0`) | `18.39%` (`5/15`, `abs=4`) | **`35.16%`** (`0`, `2`) | **`23.97%`** (`38/90/151`, `abs=4`) | `False` |
+| **`fics_dev6` & `<48px` Champion** | `r27_armA_step128_ng24` (`ew=1.5`) | **`26.67%`** (**`9/15`**, `abs=4`) | `30.60%` (`0`, `6`) | `20.86%` (`34/103/155`, `abs=15`) | `False` |
+| **Strongest `gate_pass=True`** | `r28_armA_step128_ng24` (`ew=1.25`) | **`18.18%`** (`5/15`, `abs=2`) | `26.37%` (`0`, `2`) | `18.52%` (`30/105/159`) | **`True`** |
+| R17 Baseline Gate-Pass | `r17_armB_step128` | `13.46%` (`5/15`, `abs=1`) | `27.55%` (`0`, `1`) | `19.53%` (`33/116/156`) | `True` |
+
+## Key Engineering & Scientific Conclusions (R18–R32)
+1. **Data & Format**: Strict `(y1, x1, y2, x2)` sorting (R19) + clean 11-board high-density `1024/1536->768` FPIC crops with `pcb_2` purged (`clean256_dense`, R22) are essential; adaptive `768px` fallback (R21) and `rebal256` (R25/R28) degraded accuracy.
+2. **Architecture & Trust Region**: LLM Full-7 LoRA (`r=16, alpha=32`) outperforms `attn4` (R22), `r=8` (R24), `r=32` (R30/R31), and visual-merger+ViT LoRA (R29). Optimal `deltaW_fro ∈ [0.71, 0.76]`; post-hoc WiSE scaling (R20/R31) and cross-weight souping (R29) break absent refusal.
+3. **Decoding & Resolution**: `no_repeat_ngram_size=24` (`ng24`, R25) cleanly eliminates duplicate coordinate loops without harming syntax (`parse_fail=0`), whereas `repetition_penalty=1.05` (R23) and `1024`-token visual grids (R32) hurt `nat6` and `<48px`. `576` visual tokens + `@512` output tokens remain optimal.
+
+## Audit Root Causes Targeted in Round 33 (`clean256_all6`)
+1. **Gap between F1 & `gate_pass`**: `r22`/`r27` fail `gate_pass` only on `s28_dev_w2/s29_dev_w2__absent__transistor` (`4` FPs vs `<=2` gate).
+2. **Severe Rare-Class Collapse**: `build_phase1_round22_protocol.py` balanced `target` by board instead of class, yielding `diode=0, transistor=3, inductor=3, ic=3` positives vs `diode=23, inductor=16, transistor=11` empties, causing `0/6` transistor, `0/3` diode, `0/2` inductor, and `2.86%–6.06%` `present` F1.
+3. **Spatial Window Clustering**: `fpic_six` lacked spatial NMS across overlapping 256px-stride windows.

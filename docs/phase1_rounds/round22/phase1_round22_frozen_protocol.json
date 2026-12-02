@@ -1,0 +1,52 @@
+{
+  "schema_version": "phase1_round22_frozen_protocol_v1",
+  "seed": 2026112922,
+  "pcb_2_purged": true,
+  "fpic_boards_11": [
+    "pcb_8f_cc_10",
+    "pcb_18f_cc_12",
+    "pcb_20f_cc_17",
+    "pcb_49f_cc_26",
+    "pcb_83f_cc_34",
+    "pcb_87f_cc_33",
+    "pcb_98f_cc_33",
+    "pcb_19f_cc_12",
+    "pcb_40f_cc_21",
+    "pcb_43f_cc_14",
+    "pcb_50f_cc_26"
+  ],
+  "crop_by_board": {
+    "pcb_8f_cc_10": 1024,
+    "pcb_18f_cc_12": 1536,
+    "pcb_20f_cc_17": 1536,
+    "pcb_49f_cc_26": 1024,
+    "pcb_83f_cc_34": 1024,
+    "pcb_87f_cc_33": 1024,
+    "pcb_98f_cc_33": 1024,
+    "pcb_19f_cc_12": 1536,
+    "pcb_40f_cc_21": 1024,
+    "pcb_43f_cc_14": 1536,
+    "pcb_50f_cc_26": 1024
+  },
+  "fpic_board_counts": {
+    "pcb_18f_cc_12": 6,
+    "pcb_19f_cc_12": 6,
+    "pcb_20f_cc_17": 13,
+    "pcb_40f_cc_21": 6,
+    "pcb_43f_cc_14": 16,
+    "pcb_49f_cc_26": 17,
+    "pcb_50f_cc_26": 6,
+    "pcb_83f_cc_34": 18,
+    "pcb_87f_cc_33": 7,
+    "pcb_8f_cc_10": 17,
+    "pcb_98f_cc_33": 16
+  },
+  "fpic_six_avg_boxes": 11.88,
+  "fpic_six_small_lt48_pct": 73.9,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "samples": 256
+  }
+}

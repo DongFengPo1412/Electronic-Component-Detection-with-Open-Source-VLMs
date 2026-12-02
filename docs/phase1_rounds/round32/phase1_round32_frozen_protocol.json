@@ -1,0 +1,37 @@
+{
+  "schema_version": "phase1_round32_frozen_protocol_v1",
+  "processor_size": {
+    "shortest_edge": 1048576,
+    "longest_edge": 1048576
+  },
+  "expected_merged_visual_tokens": 1024,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "micro_steps": 256,
+    "category_counts": {
+      "six": 128,
+      "target": 64,
+      "empty": 64
+    }
+  },
+  "r22_step128": {
+    "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+    "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+    "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+    "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f",
+    "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+    "deltaW_fro": 0.7461
+  },
+  "arms": {
+    "armA_r32_vis1024_ew10": {
+      "empty_loss_weight": 1.0,
+      "pos_loss_weight": 1.0
+    },
+    "armB_r32_vis1024_ew15": {
+      "empty_loss_weight": 1.5,
+      "pos_loss_weight": 1.0
+    }
+  }
+}

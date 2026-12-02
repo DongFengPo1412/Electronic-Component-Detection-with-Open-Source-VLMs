@@ -1,0 +1,12 @@
+{
+  "schema_version": "phase1_round19_frozen_protocol_v1",
+  "seed": 2026112919,
+  "single_factor": "Strict (y1,x1,y2,x2) box-order sorting & uniform 384-sample interleaving (192 updates)",
+  "reordered_count": 80,
+  "positive_verified": 288,
+  "empty_verified": 96,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round19-20261129\\train_schedule_qwen3_r19_mix384_sorted.json",
+    "sha256": "a1887a166c88aeca1c10350b5543be68ca1aee7a0556156fee4a86fd238cf537"
+  }
+}

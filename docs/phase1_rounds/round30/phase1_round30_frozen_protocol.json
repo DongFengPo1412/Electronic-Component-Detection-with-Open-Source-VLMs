@@ -1,0 +1,65 @@
+{
+  "schema_version": "phase1_round30_frozen_protocol_v1",
+  "schedules": {
+    "r22_clean256_dense": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+      "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+      "updates": 128,
+      "micro_steps": 256
+    },
+    "r30_clean256_2ep": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round30-20261129\\train_schedule_qwen3_r30_clean256_2ep.json",
+      "sha256": "a508b393a065d8235cb40b290b9813cc3e86d302b0dc5d26d41ac6272db8c0fb",
+      "updates": 256,
+      "micro_steps": 512
+    }
+  },
+  "frozen_adapters": {
+    "r22_armA_step128": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f",
+      "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+      "deltaW_fro": 0.7461
+    },
+    "r27_armA_step128": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643",
+      "config_sha256": "0b700fc9915677d2dc1687cfee92217e5c1da265c9b370895cc96ad1c37cae57",
+      "deltaW_fro": 0.74474
+    }
+  },
+  "arms": {
+    "armA_r30_r32_a64": {
+      "schedule_key": "r22_clean256_dense",
+      "r": 32,
+      "lora_alpha": 64,
+      "weight_decay": 0.0,
+      "peak_lr": 1.5e-05,
+      "min_lr": 3e-06,
+      "warmup": 8,
+      "save_steps": [
+        96,
+        128
+      ]
+    },
+    "armB_r30_2ep_lr1e5": {
+      "schedule_key": "r30_clean256_2ep",
+      "r": 16,
+      "lora_alpha": 32,
+      "weight_decay": 0.01,
+      "peak_lr": 1e-05,
+      "min_lr": 1.5e-06,
+      "warmup": 16,
+      "save_steps": [
+        192,
+        256
+      ]
+    }
+  }
+}

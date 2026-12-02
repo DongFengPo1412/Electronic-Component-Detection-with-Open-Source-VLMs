@@ -1,0 +1,19 @@
+{
+  "schema_version": "phase1_round26_frozen_protocol_v1",
+  "seed": 2026112926,
+  "pcb_2_purged": true,
+  "empty_class_counts": {
+    "capacitor": 13,
+    "diode": 12,
+    "ic": 12,
+    "inductor": 12,
+    "resistor": 12,
+    "transistor": 19
+  },
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round26-20261129\\train_schedule_qwen3_r26_clean256_emp80.json",
+    "sha256": "e98a28861c9ae464a31af675ad1e7778be98340fcfd2f770203da6a235a87f65",
+    "updates": 128,
+    "samples": 256
+  }
+}

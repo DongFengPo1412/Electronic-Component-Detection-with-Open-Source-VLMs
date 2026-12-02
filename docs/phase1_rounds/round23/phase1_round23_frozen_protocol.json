@@ -1,0 +1,14 @@
+{
+  "schema_version": "phase1_round23_frozen_protocol_v1",
+  "seed": 2026112923,
+  "pcb_2_purged": true,
+  "fpic_six_avg_boxes": 11.71,
+  "fpic_six_small_lt48_pct": 66.7,
+  "fpic_six_boards": 9,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round23-20261129\\train_schedule_qwen3_r23_clean320_dense.json",
+    "sha256": "176910b4a3659a5df15dad3c38acc6741cd1cee04e112d912b51e2c947b8b605",
+    "updates": 160,
+    "samples": 320
+  }
+}

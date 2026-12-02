@@ -1,0 +1,19 @@
+{
+  "schema_version": "phase1_round25_frozen_protocol_v1",
+  "seed": 2026112925,
+  "pcb_2_purged": true,
+  "empty_class_counts": {
+    "capacitor": 10,
+    "diode": 10,
+    "ic": 10,
+    "inductor": 10,
+    "resistor": 10,
+    "transistor": 14
+  },
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\train_schedule_qwen3_r25_rebal256.json",
+    "sha256": "7d06a9d91456340effdb97515fc55a60eb386f007d1c2435e14dfa87961b761a",
+    "updates": 128,
+    "samples": 256
+  }
+}
