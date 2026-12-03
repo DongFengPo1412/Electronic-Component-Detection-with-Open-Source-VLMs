@@ -1,0 +1,51 @@
+{
+  "schema_version": "phase1_round40_frozen_protocol_v1",
+  "unmerged_peft": true,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "micro_steps": 256
+  },
+  "arms": {
+    "armA_r40_coord15_ew10": {
+      "empty_loss_weight": 1.0,
+      "coord_digit_weight": 1.5,
+      "peak_lr": 1.4e-05,
+      "min_lr": 2.8e-06,
+      "warmup": 8
+    },
+    "armB_r40_coord15_ew15": {
+      "empty_loss_weight": 1.5,
+      "coord_digit_weight": 1.5,
+      "peak_lr": 1.4e-05,
+      "min_lr": 2.8e-06,
+      "warmup": 8
+    }
+  },
+  "ext_champions": {
+    "r22": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "receipt_sha256": "38e96ccce53b124ad0a52d8e347003d55c6048d36e886d1273d1088a7ecd841c",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f"
+    },
+    "r27": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "receipt_sha256": "7d26ff535b38cd863a7af478e1149c0ff097e156c89fab72c2a00c5ac6ae61d7",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643"
+    }
+  },
+  "fastcons85_params": {
+    "six_dedup_iou": 0.85,
+    "single_class_cons_iou": 0.4,
+    "single_class_min_votes": 2,
+    "nms_same_iou": 0.45,
+    "nms_cross_iou": 0.65,
+    "no_repeat_ngram_size": 24,
+    "max_new_tokens": 512
+  }
+}
