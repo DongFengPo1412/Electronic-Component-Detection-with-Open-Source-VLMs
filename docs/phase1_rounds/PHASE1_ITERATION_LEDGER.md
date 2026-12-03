@@ -9,7 +9,8 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 | Zero-shot Base | `bf16_base` | `9.43%` (`1/15`, `abs=26`) | `25.13%` (`62`, `0`) | `19.30%` (`33/120/156`) | `False` |
 | **All-Time FICS & `<48px` Champion (`gate=True`)** | `r27_unm_fastcons85` | **`27.27%`** (**`9/15`**, **`abs=0`**) | `31.46%` (**`0`**, **`0`**) | `21.18%` (`34/98/155`, `abs=2`, `dup=0`) | **`True`** |
 | **All-Time `nat6` & `fpic12` Champion (`gate=True`)** | `r22_unm_fastcons85` | `18.60%` (`5/15`, **`abs=0`**) | **`35.56%`** (**`0`**, **`0`**) | **`24.20%`** (`38/87/151`, **`abs=2`**, **`dup=0`**) | **`True`** |
-| **Balanced `coord15` Champion (`gate=True`)** | `r35B128_unm_fastcons85` | `22.45%` (`8/15`, **`abs=0`**) | `30.51%` (**`0`**, **`0`**) | pending R40 | **`True`** |
+| **Balanced `coord15` Champion (`gate=True`)** | `r35B128_unm_fastcons85` | `22.45%` (`8/15`, **`abs=0`**) | `30.51%` (**`0`**, **`0`**) | `20.82%` (`33/95/156`, `abs=6`, `dup=0`) | **`True`** |
+| **Best Combined 2-Suite (`gate=True`)** | `ens3_unm_cons2` (`r22+r27+r35B`) | `25.00%` (`8/15`, **`abs=0`**) | `34.15%` (**`0`**, **`0`**) | `22.97%` (`34/73/155`, **`abs=2`**, **`dup=0`**) | **`True`** |
 | Single-Pass `nat6` & `fpic12` Ref | `r22_armA_step128_ng24` (`ew=1.0`) | `18.39%` (`5/15`, `abs=4`) | `35.16%` (`0`, `2`) | **`23.97%`** (`38/90/151`, `abs=4`) | `False` |
 | Single-Pass `fics_dev6` Ref | `r27_armA_step128_ng24` (`ew=1.5`) | `26.67%` (`9/15`, `abs=4`) | `30.60%` (`0`, `6`) | `20.86%` (`34/103/155`, `abs=15`) | `False` |
 | Legacy Single-Pass `gate_pass=True` | `r28_armA_step128_ng24` (`ew=1.25`) | `18.18%` (`5/15`, `abs=2`) | `26.37%` (`0`, `2`) | `18.52%` (`30/105/159`) | `True` |
