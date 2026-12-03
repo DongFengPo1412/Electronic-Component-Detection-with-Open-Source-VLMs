@@ -1,0 +1,62 @@
+{
+  "schema_version": "phase1_round35_frozen_protocol_v1",
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "micro_steps": 256,
+    "category_counts": {
+      "six": 128,
+      "target": 64,
+      "empty": 64
+    },
+    "target_class_counts": {
+      "resistor": 28,
+      "capacitor": 27,
+      "inductor": 3,
+      "transistor": 3,
+      "ic": 3
+    },
+    "empty_class_counts": {
+      "diode": 23,
+      "inductor": 16,
+      "ic": 4,
+      "transistor": 11,
+      "capacitor": 7,
+      "resistor": 3
+    },
+    "trans_emp_count": 11,
+    "other_emp_count": 53,
+    "pos_count": 192
+  },
+  "arms": {
+    "armA_r35_ew10_trans25": {
+      "empty_transistor_weight": 2.5,
+      "empty_other_weight": 1.0,
+      "pos_weight": 1.0,
+      "coord_digit_weight": 1.0
+    },
+    "armB_r35_coord15_trans25": {
+      "empty_transistor_weight": 2.5,
+      "empty_other_weight": 1.3,
+      "pos_weight": 1.0,
+      "coord_digit_weight": 1.5
+    }
+  },
+  "frozen_control_receipts": {
+    "r22": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "receipt_sha256": "38e96ccce53b124ad0a52d8e347003d55c6048d36e886d1273d1088a7ecd841c",
+      "step_128_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "step_128_weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "step_128_weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f"
+    },
+    "r27": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "receipt_sha256": "7d26ff535b38cd863a7af478e1149c0ff097e156c89fab72c2a00c5ac6ae61d7",
+      "step_128_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "step_128_weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "step_128_weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643"
+    }
+  }
+}
