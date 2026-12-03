@@ -37,3 +37,9 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **New `gate=True` Checkpoint (`r22_rot180_wbf`)**: `fics 13.43% (<48=7/15, abs=0, pres=14.8%)`, `nat6 27.15% (30/74/87, abs=0, dup=0)`, **`gate=True`**.
   - **Universal `0/0` Absent-FP & `0`-Dup Veto**: `0°+180°` single-class consensus eliminated ALL absent FPs (`0/0`) and duplicates (`0`) on `r22`, `r27`, and `r28`.
   - **Consensus Precision Breakthrough (`mv6_cons2`)**: `r22_mv6_cons2` hit `fics 24.00% (9/34/23, <48=6/15)` and all-time `nat6 pres F1 = 14.5%` (`nat6 26.97%, abs=0, dup=0`); `r27_mv6_cons2` hit `fics 21.54% (7/26/25)`, all-time `fics pres F1 = 19.5%`, and `nat6 29.21% (26/35/91, abs=0, dup=0)`. Both missed `gate=True` only because `Quad512` tiles corroborated `g0` on `s28_dev_w2__absent__transistor` (`abs=3`), whereas `0°+180°` single-class consensus (`rot180_wbf`) gave `abs=0`.
+- **Round 38 (`phase1_round38`, `180°`-Rotation Augmentation `grad_accum=4` + Fast `1.3×` `fastcons`)**:
+  - **4/4 `fastcons` Targets Passed Gate (`gate=True`, `abs=0/0`, `dups=0`)**:
+    - `armA_step128_fastcons` (`rot180_ga4_ew10`, `fro=0.80087`, `peak_mib=4432.3`): **`fics 18.75%` (`6/26/26`, `<48=4/15`, `abs=0`)** + **`nat6 27.23%` (`26/48/91`, `abs=0, dup=0`)** — **new `gate=True` FICS F1 record** (beating `r28` on both suites).
+    - `r22_step128_fastcons`: **`fics 17.20%` (`8/53/24`, `<48=6/15`, `abs=0`)** + **`nat6 28.90%` (`25/31/92`, `abs=0, dup=0`)** — **new `gate=True` `nat6` F1 record**.
+    - `armB_step128_fastcons` (`gate=True`, `13.79% / 27.96%`, `abs=0/0`), `r27_step128_fastcons` (`gate=True`, `13.70% / 25.70%`, `abs=0/0`).
+  - **Next optimization**: `nms(0.45, 0.65)` on `six_class` trimmed valid overlapping TPs (`r22 nat6 32->25`, `r27 fics 12->5`); switching `six_class` to `dedup_iou=0.85` preserves full `35.16%`/`26.67%` `six_class` F1 with `abs=0/0`!
