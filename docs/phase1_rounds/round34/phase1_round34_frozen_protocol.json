@@ -1,0 +1,40 @@
+{
+  "schema_version": "phase1_round34_frozen_protocol_v1",
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\train_schedule_qwen3_r34_r22six_all6.json",
+    "sha256": "280d7a7f24970e4f67cbb1734a6ec254f146e1465533e04d19e5d4124b9f9cf0",
+    "updates": 128,
+    "micro_steps": 256,
+    "category_counts": {
+      "six": 128,
+      "target": 64,
+      "empty": 64
+    },
+    "target_class_counts": {
+      "inductor": 8,
+      "diode": 10,
+      "capacitor": 12,
+      "transistor": 11,
+      "ic": 11,
+      "resistor": 12
+    },
+    "empty_class_counts": {
+      "resistor": 7,
+      "transistor": 14,
+      "ic": 11,
+      "capacitor": 9,
+      "inductor": 11,
+      "diode": 12
+    }
+  },
+  "arms": {
+    "armA_r34_all6_ew10": {
+      "empty_loss_weight": 1.0,
+      "pos_loss_weight": 1.0
+    },
+    "armB_r34_all6_ew13": {
+      "empty_loss_weight": 1.3,
+      "pos_loss_weight": 1.0
+    }
+  }
+}

@@ -21,3 +21,7 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 1. **Gap between F1 & `gate_pass`**: `r22`/`r27` fail `gate_pass` only on `s28_dev_w2/s29_dev_w2__absent__transistor` (`4` FPs vs `<=2` gate).
 2. **Severe Rare-Class Collapse**: `build_phase1_round22_protocol.py` balanced `target` by board instead of class, yielding `diode=0, transistor=3, inductor=3, ic=3` positives vs `diode=23, inductor=16, transistor=11` empties, causing `0/6` transistor, `0/3` diode, `0/2` inductor, and `2.86%–6.06%` `present` F1.
 3. **Spatial Window Clustering**: `fpic_six` lacked spatial NMS across overlapping 256px-stride windows.
+
+## Round 33 & Round 34 Updates
+- **Round 33 (`phase1_round33`, diagnostic abort)**: Found empty-format conflict (`fpic_emp` used `"```json\n[]\n```"` vs `"[]"`), causing `gn=8.812`, `fro=0.64845`, `abs_fp=22/39`. Documented honestly in `round33/phase1_round33_codex_handoff.md`.
+- **Round 34 (`phase1_round34`, `r22six_all6`)**: Fixed `"[]"` format & cross-domain pairing (`gn=0.547`), and added `merge_and_unload()` (~17x faster inference, `~24s/512tok`). `armA` (`fro=0.70247`) & `armB` (`fro=0.7003`) underfit `0.71–0.76` trust region (`fics=10.99%/10.87%`, `nat6=23.91%/26.23%`, `abs_fp=20/29`, with `28/29` `nat6` absent FPs on `absent__diode`).

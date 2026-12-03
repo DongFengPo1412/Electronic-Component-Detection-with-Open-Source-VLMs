@@ -1,0 +1,114 @@
+{
+  "schema_version": "phase1_round34_pre_gt_lock_v1",
+  "gt_read_during_inference": false,
+  "shared_init_adapter_sha256": "68aef9ff25fa670b98b9f4f017de592e2408b3329d9bf113e1ae4ff19a210ed7",
+  "raw_inference_files": {
+    "r34_armA_step128_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armA_step128_ng24_fics_dev6.jsonl",
+      "sha256": "b41a359d6c68d0b1d0fddc6581d33974150f5d562fd931086d8c741833c94aad",
+      "rows": 18
+    },
+    "r34_armA_step128_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armA_step128_ng24_nat6.jsonl",
+      "sha256": "db64685037865cc603f84476fb6476eebc6898e8c10159c7f66d4eb5327d76af",
+      "rows": 18
+    },
+    "r34_armB_step128_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armB_step128_ng24_fics_dev6.jsonl",
+      "sha256": "5549ef8505c1649ba24013e6107a6d115ca1fb5f8c5207ca8896a22d38a19790",
+      "rows": 18
+    },
+    "r34_armB_step128_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armB_step128_ng24_nat6.jsonl",
+      "sha256": "dbd515b35a61d56832c8dde99d14ec75eb283bec3265ddb180fe1ca1cea421b9",
+      "rows": 18
+    },
+    "r34_armA_step96_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armA_step96_ng24_fics_dev6.jsonl",
+      "sha256": "7cf0bc8fe6071ceff1bc73830cda6cd9eb4ed01ca53d062ce98255efe96354f8",
+      "rows": 18
+    },
+    "r34_armA_step96_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armA_step96_ng24_nat6.jsonl",
+      "sha256": "cecb82b7f10bf31a02a508ba2930e975d9b226be0fdc517b9652792bfa6acf5b",
+      "rows": 18
+    },
+    "r34_armB_step96_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armB_step96_ng24_fics_dev6.jsonl",
+      "sha256": "e6d5f9588eb666eb452301a9f23f180c8aa78fab95badf37bcf2154d58af4c60",
+      "rows": 18
+    },
+    "r34_armB_step96_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armB_step96_ng24_nat6.jsonl",
+      "sha256": "62c5b44d4edb1e023a322e8eb6338c77b938c52fbdf81ba40a7e4ec8654c1806",
+      "rows": 18
+    }
+  },
+  "train_receipts": {
+    "armA_r34_all6_ew10": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armA_r34_all6_ew10_train_receipt.json",
+      "sha256": "ab42dad577919cd81f24338503f867dbbfc22746b5d3a720eac44ec51c4d96a0"
+    },
+    "armB_r34_all6_ew13": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round34-20261129\\raw\\stage1_qwen3_r34_armB_r34_all6_ew13_train_receipt.json",
+      "sha256": "d1cb8bcdfdeec1908e590e44c1d73e824bd164e7878ccf8ef0df4e0a0520047a"
+    }
+  },
+  "reused_locked_files": {
+    "r13_qwen3_base_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round13-20261129\\raw\\stage1_qwen3_r13_bf16_base_fics_dev6.jsonl",
+      "sha256": "a0fa590972271b9dc1a864f51dfe73a6913e090ee0734fcd7cf09320cef16e1d",
+      "rows": 18
+    },
+    "r5_qwen3_base_new6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round05-20261128\\raw\\stage1_qwen3_bf16_base_new6_768.jsonl",
+      "sha256": "9ef0c10f786d0266cfa7775601d7a1f58664aa27ee3c9cc6276602ac19d80eec",
+      "rows": 18
+    },
+    "r6_qwen3_base_r6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round06-20261128\\raw\\stage1_qwen3_bf16_base_r6blind_768.jsonl",
+      "sha256": "5a91eaf1b172795d699d9bc20310d71e88717d67f07bbd1f8ec29d4f7463ee30",
+      "rows": 18
+    },
+    "r17_armB_step128_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round17-20261129\\raw\\stage1_qwen3_r17_armB_step128_fics_dev6.jsonl",
+      "sha256": "daa7a58c44aecf971828bbcbfdb5ac338a9c171c01d010f8430e2e1cd80ff401",
+      "rows": 18
+    },
+    "r17_armB_step128_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round17-20261129\\raw\\stage1_qwen3_r17_armB_step128_nat6.jsonl",
+      "sha256": "ee1c9eebd030f0aba7f8b475405b44f5e2f835e5d77618f5b4d9d84315b3655b",
+      "rows": 18
+    },
+    "r22_armA_step128_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\raw\\stage1_qwen3_r25_r22_armA_step128_ng24_fics_dev6.jsonl",
+      "sha256": "22e92f84f61c9f0ba44d9323bda065ac828cf2305b6cef736cf33f7cc3ef891c",
+      "rows": 18
+    },
+    "r22_armA_step128_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round25-20261129\\raw\\stage1_qwen3_r25_r22_armA_step128_ng24_nat6.jsonl",
+      "sha256": "9167963581500113768503ab27744b2a4931023bcee3ae6ee7bbb1f2bc628af5",
+      "rows": 18
+    },
+    "r27_armA_step128_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_step128_ng24_fics_dev6.jsonl",
+      "sha256": "ceeaed7fdc4b5d9172ef0e527ac7109b365c441dc69ae8d4a831943c1d8bbc79",
+      "rows": 18
+    },
+    "r27_armA_step128_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_step128_ng24_nat6.jsonl",
+      "sha256": "5e85785cad118bac9c128337defc0b283ce5d82d75bfc770035dcd86fab2547d",
+      "rows": 18
+    },
+    "r28_armA_step128_ng24_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round28-20261129\\raw\\stage1_qwen3_r28_armA_step128_ng24_fics_dev6.jsonl",
+      "sha256": "af47aa9173d4d0bb7557b5ee7d55cfd78e563e670578a20f0b40f1df0f40125e",
+      "rows": 18
+    },
+    "r28_armA_step128_ng24_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round28-20261129\\raw\\stage1_qwen3_r28_armA_step128_ng24_nat6.jsonl",
+      "sha256": "acd76a4cb5c1cc1f6f0858fc4b00883c7445ab8d8a6baa966929115dfdf11aaf",
+      "rows": 18
+    }
+  }
+}
