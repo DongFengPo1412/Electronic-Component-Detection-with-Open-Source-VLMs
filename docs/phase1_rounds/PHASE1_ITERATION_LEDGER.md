@@ -7,10 +7,12 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 | Role | Checkpoint | `fics_dev6` (F1 / `<48px` / `abs_fp`) | `nat6` (F1 / `abs_fp` / `dups`) | `fpic12_combined` | `gate_pass` |
 |---|---|---:|---:|---:|:---:|
 | Zero-shot Base | `bf16_base` | `9.43%` (`1/15`, `abs=26`) | `25.13%` (`62`, `0`) | `19.30%` (`33/120/156`) | `False` |
-| **`nat6` & `fpic12` Champion** | `r22_armA_step128_ng24` (`ew=1.0`) | `18.39%` (`5/15`, `abs=4`) | **`35.16%`** (`0`, `2`) | **`23.97%`** (`38/90/151`, `abs=4`) | `False` |
-| **`fics_dev6` & `<48px` Champion** | `r27_armA_step128_ng24` (`ew=1.5`) | **`26.67%`** (**`9/15`**, `abs=4`) | `30.60%` (`0`, `6`) | `20.86%` (`34/103/155`, `abs=15`) | `False` |
-| **Strongest `gate_pass=True`** | `r28_armA_step128_ng24` (`ew=1.25`) | **`18.18%`** (`5/15`, `abs=2`) | `26.37%` (`0`, `2`) | `18.52%` (`30/105/159`) | **`True`** |
-| R17 Baseline Gate-Pass | `r17_armB_step128` | `13.46%` (`5/15`, `abs=1`) | `27.55%` (`0`, `1`) | `19.53%` (`33/116/156`) | `True` |
+| **All-Time FICS & `<48px` Champion (`gate=True`)** | `r27_unm_fastcons85` | **`27.27%`** (**`9/15`**, **`abs=0`**) | `31.46%` (**`0`**, **`0`**) | pending R40 | **`True`** |
+| **All-Time `nat6` Champion (`gate=True`)** | `r22_unm_fastcons85` | `18.60%` (`5/15`, **`abs=0`**) | **`35.56%`** (**`0`**, **`0`**) | pending R40 | **`True`** |
+| **Balanced `coord15` Champion (`gate=True`)** | `r35B128_unm_fastcons85` | `22.45%` (`8/15`, **`abs=0`**) | `30.51%` (**`0`**, **`0`**) | pending R40 | **`True`** |
+| Single-Pass `nat6` & `fpic12` Ref | `r22_armA_step128_ng24` (`ew=1.0`) | `18.39%` (`5/15`, `abs=4`) | `35.16%` (`0`, `2`) | **`23.97%`** (`38/90/151`, `abs=4`) | `False` |
+| Single-Pass `fics_dev6` Ref | `r27_armA_step128_ng24` (`ew=1.5`) | `26.67%` (`9/15`, `abs=4`) | `30.60%` (`0`, `6`) | `20.86%` (`34/103/155`, `abs=15`) | `False` |
+| Legacy Single-Pass `gate_pass=True` | `r28_armA_step128_ng24` (`ew=1.25`) | `18.18%` (`5/15`, `abs=2`) | `26.37%` (`0`, `2`) | `18.52%` (`30/105/159`) | `True` |
 
 ## Key Engineering & Scientific Conclusions (R18–R32)
 1. **Data & Format**: Strict `(y1, x1, y2, x2)` sorting (R19) + clean 11-board high-density `1024/1536->768` FPIC crops with `pcb_2` purged (`clean256_dense`, R22) are essential; adaptive `768px` fallback (R21) and `rebal256` (R25/R28) degraded accuracy.

@@ -1,0 +1,73 @@
+{
+  "schema_version": "phase1_round39_frozen_protocol_v1",
+  "unmerged_peft": true,
+  "bfloat16_merge_bug_note": "Calling merge_and_unload() in bfloat16 on deltaW_fro~0.75 causes 82.9% relative error and zeroes 83.3% of entries; R39 runs exact unmerged PeftModel.",
+  "frozen_checkpoints": {
+    "r22_unm": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "receipt_sha256": "38e96ccce53b124ad0a52d8e347003d55c6048d36e886d1273d1088a7ecd841c",
+      "step_key": "step_128",
+      "deltaW_fro": 0.7461,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f"
+    },
+    "r27_unm": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "receipt_sha256": "7d26ff535b38cd863a7af478e1149c0ff097e156c89fab72c2a00c5ac6ae61d7",
+      "step_key": "step_128",
+      "deltaW_fro": 0.74474,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643"
+    },
+    "r38A96_unm": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\raw\\stage1_qwen3_r38_armA_r38_ga4_rot180_ew10_train_receipt.json",
+      "receipt_sha256": "c8dc119aadb7fbf6d6061f2a0dbd859d4601b188c6ab50eb272ea01dbc31d055",
+      "step_key": "step_96",
+      "deltaW_fro": 0.76518,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\adapters\\qwen3_r38_armA_r38_ga4_rot180_ew10_step96",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\adapters\\qwen3_r38_armA_r38_ga4_rot180_ew10_step96\\adapter_model.safetensors",
+      "weights_sha256": "2ba57620e7b446619706be48fcfdb96d4346e023502868f8aea8c354a7092788"
+    },
+    "r38B96_unm": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\raw\\stage1_qwen3_r38_armB_r38_ga4_rot180_ew15_train_receipt.json",
+      "receipt_sha256": "ba6dd58b0814469605d90b245478e3c51ec3f9f208b761be087758a5f6afcc2c",
+      "step_key": "step_96",
+      "deltaW_fro": 0.7619,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\adapters\\qwen3_r38_armB_r38_ga4_rot180_ew15_step96",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\adapters\\qwen3_r38_armB_r38_ga4_rot180_ew15_step96\\adapter_model.safetensors",
+      "weights_sha256": "dacbd6905fbebcf4f9b543f3d71014de416b3b55ba8122f3d9cb0780cf7784f4"
+    },
+    "r35B128_unm": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\raw\\stage1_qwen3_r35_armB_r35_coord15_trans25_train_receipt.json",
+      "receipt_sha256": "16ab7e797866afd1b89a64371157e76889eda553dc2003bab124b6ea934418db",
+      "step_key": "step_128",
+      "deltaW_fro": 0.77079,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\adapters\\qwen3_r35_armB_r35_coord15_trans25_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\adapters\\qwen3_r35_armB_r35_coord15_trans25_step128\\adapter_model.safetensors",
+      "weights_sha256": "cdd5f9a672b484acca68369b9edce4967c3ee34cda87ca1c8d5df1741ce59788"
+    }
+  },
+  "fastcons85_params": {
+    "six_dedup_iou": 0.85,
+    "single_class_cons_iou": 0.4,
+    "single_class_min_votes": 2,
+    "nms_same_iou": 0.45,
+    "nms_cross_iou": 0.65,
+    "no_repeat_ngram_size": 24,
+    "max_new_tokens": 512
+  },
+  "targets": [
+    "r22_unm_ng24",
+    "r22_unm_fastcons85",
+    "r27_unm_ng24",
+    "r27_unm_fastcons85",
+    "r38A96_unm_ng24",
+    "r38A96_unm_fastcons85",
+    "r38B96_unm_ng24",
+    "r38B96_unm_fastcons85",
+    "r35B128_unm_ng24",
+    "r35B128_unm_fastcons85"
+  ]
+}
