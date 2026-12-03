@@ -1,0 +1,44 @@
+{
+  "schema_version": "phase1_round38_frozen_protocol_v1",
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round38-20261129\\train_schedule_qwen3_r38_clean512_rot180_ga4.json",
+    "sha256": "a36188b9d65560de62f2cdc67873f3a64a6f8de1707cf723f8447c89f67c3744",
+    "updates": 128,
+    "micro_steps": 512,
+    "grad_accum": 4,
+    "category_counts": {
+      "six": 256,
+      "target": 128,
+      "empty": 128
+    }
+  },
+  "arms": {
+    "armA_r38_ga4_rot180_ew10": {
+      "empty_loss_weight": 1.0
+    },
+    "armB_r38_ga4_rot180_ew15": {
+      "empty_loss_weight": 1.5
+    }
+  },
+  "frozen_control_receipts": {
+    "r22": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "receipt_sha256": "38e96ccce53b124ad0a52d8e347003d55c6048d36e886d1273d1088a7ecd841c",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f"
+    },
+    "r27": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "receipt_sha256": "7d26ff535b38cd863a7af478e1149c0ff097e156c89fab72c2a00c5ac6ae61d7",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643"
+    }
+  },
+  "fastcons_params": {
+    "nms_same_iou": 0.45,
+    "nms_cross_iou": 0.65,
+    "cons_cluster_iou": 0.4
+  }
+}
