@@ -45,3 +45,12 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
     - `r22_step128_fastcons`: **`fics 17.20%` (`8/53/24`, `<48=6/15`, `abs=0`)** + **`nat6 28.90%` (`25/31/92`, `abs=0, dup=0`)** — **new `gate=True` `nat6` F1 record**.
     - `armB_step128_fastcons` (`gate=True`, `13.79% / 27.96%`, `abs=0/0`), `r27_step128_fastcons` (`gate=True`, `13.70% / 25.70%`, `abs=0/0`).
   - **Next optimization**: `nms(0.45, 0.65)` on `six_class` trimmed valid overlapping TPs (`r22 nat6 32->25`, `r27 fics 12->5`); switching `six_class` to `dedup_iou=0.85` preserves full `35.16%`/`26.67%` `six_class` F1 with `abs=0/0`!
+- **Round 39 (`phase1_round39`, Unmerged `PeftModel` Fix + `fastcons85`)**:
+  - **CRITICAL ENGINEERING RULE**: Never call `merge_and_unload()` in `bfloat16` on low-norm LoRA (`deltaW_fro ≈ 0.75`); it causes `82.9%` relative error and zeroes `83.3%` of `ΔW` entries. Always run exact unmerged `PeftModel`.
+  - With `fastcons85`, all 3 upright checkpoints passed the gate (`0/0` `abs`, `0` `dup`): `r27_unm_fastcons85` (`27.27%` FICS `<48=9/15` / `31.46%` `nat6`), `r22_unm_fastcons85` (`18.60%` FICS / `35.56%` `nat6`), `r35B128_unm_fastcons85` (`22.45%` FICS `<48=8/15` / `30.51%` `nat6`).
+- **Round 40 (`phase1_round40`, 4-Suite Verification + Clean `coord15` @ `lr=1.4e-5`)**:
+  - 4-Suite Benchmark: `r22_unm_fastcons85` hit **`24.20%` `fpic12_combined`** (`38/87/151`, `abs=2`, `dup=0`, all-time record); `r27_unm_fastcons85` hit `21.18%` `fpic12_combined` (`abs=2` down from `15`, `dup=0`). Both `0.00%` (`abs=0`) on `phone2`.
+  - Clean `coord15` @ `1.4e-5` (`fro=0.739`) underfit `nat6` (`18.68%/20.77%`) due to `sel_w.sum()` diluting class-label token gradients.
+- **Round 41 (`phase1_round41`, Semantic Token Weighting `lbl=2.5, coord=1.5, syn=0.5` + Multi-Adapter WBF Ensembles)**:
+  - **New Single-Pass `gate=True` FICS Record (`armB_unm_ng24`)**: `fics 22.22%` (`10/48/22`, `<48=6/15`, `abs=0`), `nat6 25.70%` (`23/39/94`, `abs=0, dup=1`), **`gate=True`** (`+4.04%` over `r28`, zero `fastcons` needed!). `armB_unm_fastcons85`: `22.73% / 25.84%`, `abs=0/0, dup=0`, `gate=True`.
+  - **Highest Combined 2-Suite `gate=True` (`ens3_unm_cons2`)**: `fics 25.00%` (`11/45/21`, `<48=8/15`, `abs=0`) + `nat6 34.15%` (`28/19/89`, `59.6%` prec, `abs=0, dup=0`), `gate=True`. `ens2_r22_r27_union` hit all-time `nat6 TP=33/117` (`33.85%` / `23.08%`, `gate=True`).
