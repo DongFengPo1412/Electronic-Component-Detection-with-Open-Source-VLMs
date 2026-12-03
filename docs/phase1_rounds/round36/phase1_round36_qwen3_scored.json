@@ -1,0 +1,2015 @@
+{
+  "schema_version": "phase1_round36_qwen3_scored_v1",
+  "results": {
+    "bf16_base": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 5,
+          "fp": 69,
+          "fn": 27,
+          "precision": 0.0676,
+          "recall": 0.1562,
+          "f1": 0.0943,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 11,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 11,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 6
+          }
+        },
+        "present": {
+          "tp": 5,
+          "fp": 52,
+          "fn": 16,
+          "precision": 0.0877,
+          "recall": 0.2381,
+          "f1": 0.1282,
+          "present_false_empty": 0,
+          "truncated": 4
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 26,
+          "absent_valid_empty": 0
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 24,
+          "fp": 50,
+          "fn": 93,
+          "precision": 0.3243,
+          "recall": 0.2051,
+          "f1": 0.2513,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 73,
+            "near_miss_0_1_to_0_5": 16,
+            "loc_ok_wrong_class": 4
+          }
+        },
+        "present": {
+          "tp": 2,
+          "fp": 47,
+          "fn": 40,
+          "precision": 0.0408,
+          "recall": 0.0476,
+          "f1": 0.044,
+          "present_false_empty": 0,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 62,
+          "absent_valid_empty": 0
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 5,
+          "fp": 69,
+          "fn": 27,
+          "precision": 0.0676,
+          "recall": 0.1562,
+          "f1": 0.0943,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 11,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 11,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 6
+          }
+        },
+        "nat6_six": {
+          "tp": 24,
+          "fp": 46,
+          "fn": 93,
+          "precision": 0.3429,
+          "recall": 0.2051,
+          "f1": 0.2567,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 73,
+            "near_miss_0_1_to_0_5": 16,
+            "loc_ok_wrong_class": 4
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 39,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 11,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 2,
+            "pred": 25,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 4,
+            "pred": 35,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 6,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 18,
+            "pred": 41,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 8,
+            "low_0.1_0.3": 3,
+            "cls_mismatch_ge_0.5": 7,
+            "bg_lt_0.1": 55
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 7,
+            "low_0.1_0.3": 7,
+            "cls_mismatch_ge_0.5": 5,
+            "bg_lt_0.1": 43
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r17_armB_step128": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 7,
+          "fp": 65,
+          "fn": 25,
+          "precision": 0.0972,
+          "recall": 0.2188,
+          "f1": 0.1346,
+          "truncated": 5,
+          "duplicates": 8,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 10,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 9,
+            "near_miss_0_1_to_0_5": 13,
+            "loc_ok_wrong_class": 3
+          }
+        },
+        "present": {
+          "tp": 4,
+          "fp": 19,
+          "fn": 17,
+          "precision": 0.1739,
+          "recall": 0.1905,
+          "f1": 0.1818,
+          "present_false_empty": 0,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 1,
+          "absent_valid_empty": 5
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 27,
+          "fp": 52,
+          "fn": 90,
+          "precision": 0.3418,
+          "recall": 0.2308,
+          "f1": 0.2755,
+          "truncated": 6,
+          "duplicates": 1,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 3,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 68,
+            "near_miss_0_1_to_0_5": 21,
+            "loc_ok_wrong_class": 1
+          }
+        },
+        "present": {
+          "tp": 2,
+          "fp": 22,
+          "fn": 40,
+          "precision": 0.0833,
+          "recall": 0.0476,
+          "f1": 0.0606,
+          "present_false_empty": 1,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 6
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 7,
+          "fp": 60,
+          "fn": 25,
+          "precision": 0.1045,
+          "recall": 0.2188,
+          "f1": 0.1414,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 10,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 9,
+            "near_miss_0_1_to_0_5": 13,
+            "loc_ok_wrong_class": 3
+          }
+        },
+        "nat6_six": {
+          "tp": 27,
+          "fp": 51,
+          "fn": 90,
+          "precision": 0.3462,
+          "recall": 0.2308,
+          "f1": 0.2769,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 3,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 68,
+            "near_miss_0_1_to_0_5": 21,
+            "loc_ok_wrong_class": 1
+          }
+        }
+      },
+      "gate_pass": true,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 2,
+            "pred": 22,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 5,
+            "pred": 52,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 6,
+            "pred": 25,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 4,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 19,
+            "pred": 56,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 9,
+            "low_0.1_0.3": 4,
+            "cls_mismatch_ge_0.5": 3,
+            "bg_lt_0.1": 52
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 10,
+            "low_0.1_0.3": 10,
+            "cls_mismatch_ge_0.5": 3,
+            "bg_lt_0.1": 35
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r22_armA_step128_ng24": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 8,
+          "fp": 47,
+          "fn": 24,
+          "precision": 0.1455,
+          "recall": 0.25,
+          "f1": 0.1839,
+          "truncated": 3,
+          "duplicates": 1,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 9,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 13,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 1
+          }
+        },
+        "present": {
+          "tp": 4,
+          "fp": 31,
+          "fn": 17,
+          "precision": 0.1143,
+          "recall": 0.1905,
+          "f1": 0.1429,
+          "present_false_empty": 0,
+          "truncated": 2
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 4,
+          "absent_valid_empty": 4
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 32,
+          "fp": 33,
+          "fn": 85,
+          "precision": 0.4923,
+          "recall": 0.2735,
+          "f1": 0.3516,
+          "truncated": 5,
+          "duplicates": 2,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 33,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 68,
+            "near_miss_0_1_to_0_5": 16,
+            "loc_ok_wrong_class": 1
+          }
+        },
+        "present": {
+          "tp": 2,
+          "fp": 22,
+          "fn": 40,
+          "precision": 0.0833,
+          "recall": 0.0476,
+          "f1": 0.0606,
+          "present_false_empty": 1,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 6
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 8,
+          "fp": 46,
+          "fn": 24,
+          "precision": 0.1481,
+          "recall": 0.25,
+          "f1": 0.186,
+          "truncated": 3,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 9,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 13,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 1
+          }
+        },
+        "nat6_six": {
+          "tp": 32,
+          "fp": 31,
+          "fn": 85,
+          "precision": 0.5079,
+          "recall": 0.2735,
+          "f1": 0.3556,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 33,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 68,
+            "near_miss_0_1_to_0_5": 16,
+            "loc_ok_wrong_class": 1
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 17,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 5,
+            "pred": 38,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 4,
+            "pred": 5,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 8,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 25,
+            "pred": 57,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 7,
+            "low_0.1_0.3": 1,
+            "cls_mismatch_ge_0.5": 1,
+            "bg_lt_0.1": 42
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 6,
+            "low_0.1_0.3": 5,
+            "cls_mismatch_ge_0.5": 1,
+            "bg_lt_0.1": 27
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r27_armA_step128_ng24": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 12,
+          "fp": 46,
+          "fn": 20,
+          "precision": 0.2069,
+          "recall": 0.375,
+          "f1": 0.2667,
+          "truncated": 3,
+          "duplicates": 2,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 9,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 15,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 9,
+            "near_miss_0_1_to_0_5": 8,
+            "loc_ok_wrong_class": 3
+          }
+        },
+        "present": {
+          "tp": 4,
+          "fp": 36,
+          "fn": 17,
+          "precision": 0.1,
+          "recall": 0.1905,
+          "f1": 0.1311,
+          "present_false_empty": 0,
+          "truncated": 2
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 4,
+          "absent_valid_empty": 4
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 28,
+          "fp": 38,
+          "fn": 89,
+          "precision": 0.4242,
+          "recall": 0.2393,
+          "f1": 0.306,
+          "truncated": 5,
+          "duplicates": 6,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 32,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 70,
+            "near_miss_0_1_to_0_5": 15,
+            "loc_ok_wrong_class": 4
+          }
+        },
+        "present": {
+          "tp": 1,
+          "fp": 27,
+          "fn": 41,
+          "precision": 0.0357,
+          "recall": 0.0238,
+          "f1": 0.0286,
+          "present_false_empty": 1,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 6
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 12,
+          "fp": 44,
+          "fn": 20,
+          "precision": 0.2143,
+          "recall": 0.375,
+          "f1": 0.2727,
+          "truncated": 3,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 9,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 15,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 9,
+            "near_miss_0_1_to_0_5": 8,
+            "loc_ok_wrong_class": 3
+          }
+        },
+        "nat6_six": {
+          "tp": 28,
+          "fp": 33,
+          "fn": 89,
+          "precision": 0.459,
+          "recall": 0.2393,
+          "f1": 0.3146,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 32,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 70,
+            "near_miss_0_1_to_0_5": 15,
+            "loc_ok_wrong_class": 4
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 2,
+            "pred": 10,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 10,
+            "pred": 53,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 2,
+            "pred": 6,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 10,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 23,
+            "pred": 59,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 6,
+            "low_0.1_0.3": 0,
+            "cls_mismatch_ge_0.5": 3,
+            "bg_lt_0.1": 43
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 9,
+            "low_0.1_0.3": 2,
+            "cls_mismatch_ge_0.5": 4,
+            "bg_lt_0.1": 32
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r28_armA_step128_ng24": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 8,
+          "fp": 48,
+          "fn": 24,
+          "precision": 0.1429,
+          "recall": 0.25,
+          "f1": 0.1818,
+          "truncated": 3,
+          "duplicates": 1,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 10,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 12,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 2
+          }
+        },
+        "present": {
+          "tp": 3,
+          "fp": 37,
+          "fn": 18,
+          "precision": 0.075,
+          "recall": 0.1429,
+          "f1": 0.0984,
+          "present_false_empty": 0,
+          "truncated": 2
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 2,
+          "absent_valid_empty": 4
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 24,
+          "fp": 41,
+          "fn": 93,
+          "precision": 0.3692,
+          "recall": 0.2051,
+          "f1": 0.2637,
+          "truncated": 5,
+          "duplicates": 2,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 71,
+            "near_miss_0_1_to_0_5": 18,
+            "loc_ok_wrong_class": 4
+          }
+        },
+        "present": {
+          "tp": 3,
+          "fp": 22,
+          "fn": 39,
+          "precision": 0.12,
+          "recall": 0.0714,
+          "f1": 0.0896,
+          "present_false_empty": 1,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 6
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 8,
+          "fp": 47,
+          "fn": 24,
+          "precision": 0.1455,
+          "recall": 0.25,
+          "f1": 0.1839,
+          "truncated": 3,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 5,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 10,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 12,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 2
+          }
+        },
+        "nat6_six": {
+          "tp": 24,
+          "fp": 39,
+          "fn": 93,
+          "precision": 0.381,
+          "recall": 0.2051,
+          "f1": 0.2667,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 28,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 71,
+            "near_miss_0_1_to_0_5": 18,
+            "loc_ok_wrong_class": 4
+          }
+        }
+      },
+      "gate_pass": true,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 19,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 5,
+            "pred": 40,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 6,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 11,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 18,
+            "pred": 55,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 4,
+            "low_0.1_0.3": 0,
+            "cls_mismatch_ge_0.5": 2,
+            "bg_lt_0.1": 47
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 7,
+            "low_0.1_0.3": 0,
+            "cls_mismatch_ge_0.5": 4,
+            "bg_lt_0.1": 37
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r28_quad512_wbf": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 11,
+          "fp": 69,
+          "fn": 21,
+          "precision": 0.1375,
+          "recall": 0.3438,
+          "f1": 0.1964,
+          "truncated": 4,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 6,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 23,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 2,
+            "near_miss_0_1_to_0_5": 7,
+            "loc_ok_wrong_class": 12
+          }
+        },
+        "present": {
+          "tp": 3,
+          "fp": 52,
+          "fn": 18,
+          "precision": 0.0545,
+          "recall": 0.1429,
+          "f1": 0.0789,
+          "present_false_empty": 0,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 12,
+          "absent_valid_empty": 3
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 27,
+          "fp": 125,
+          "fn": 90,
+          "precision": 0.1776,
+          "recall": 0.2308,
+          "f1": 0.2007,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 38,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 50,
+            "near_miss_0_1_to_0_5": 29,
+            "loc_ok_wrong_class": 11
+          }
+        },
+        "present": {
+          "tp": 6,
+          "fp": 61,
+          "fn": 36,
+          "precision": 0.0896,
+          "recall": 0.1429,
+          "f1": 0.1101,
+          "present_false_empty": 1,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 5
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 11,
+          "fp": 69,
+          "fn": 21,
+          "precision": 0.1375,
+          "recall": 0.3438,
+          "f1": 0.1964,
+          "truncated": 4,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 6,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 23,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 2,
+            "near_miss_0_1_to_0_5": 7,
+            "loc_ok_wrong_class": 12
+          }
+        },
+        "nat6_six": {
+          "tp": 27,
+          "fp": 125,
+          "fn": 90,
+          "precision": 0.1776,
+          "recall": 0.2308,
+          "f1": 0.2007,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 38,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 50,
+            "near_miss_0_1_to_0_5": 29,
+            "loc_ok_wrong_class": 11
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 35,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 9,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 6,
+            "pred": 39,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 31,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 8,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 21,
+            "pred": 123,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 5,
+            "low_0.1_0.3": 3,
+            "cls_mismatch_ge_0.5": 12,
+            "bg_lt_0.1": 56
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 14,
+            "low_0.1_0.3": 10,
+            "cls_mismatch_ge_0.5": 11,
+            "bg_lt_0.1": 101
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r28_quad448_wbf": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 6,
+          "fp": 67,
+          "fn": 26,
+          "precision": 0.0822,
+          "recall": 0.1875,
+          "f1": 0.1143,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 0,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 15,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 7,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 9
+          }
+        },
+        "present": {
+          "tp": 3,
+          "fp": 55,
+          "fn": 18,
+          "precision": 0.0517,
+          "recall": 0.1429,
+          "f1": 0.0759,
+          "present_false_empty": 0,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 11,
+          "absent_valid_empty": 3
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 39,
+          "fp": 134,
+          "fn": 78,
+          "precision": 0.2254,
+          "recall": 0.3333,
+          "f1": 0.269,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 6,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 54,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 24,
+            "near_miss_0_1_to_0_5": 39,
+            "loc_ok_wrong_class": 15
+          }
+        },
+        "present": {
+          "tp": 4,
+          "fp": 65,
+          "fn": 38,
+          "precision": 0.058,
+          "recall": 0.0952,
+          "f1": 0.0721,
+          "present_false_empty": 1,
+          "truncated": 2
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 4,
+          "absent_valid_empty": 5
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 6,
+          "fp": 67,
+          "fn": 26,
+          "precision": 0.0822,
+          "recall": 0.1875,
+          "f1": 0.1143,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 0,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 15,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 7,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 9
+          }
+        },
+        "nat6_six": {
+          "tp": 39,
+          "fp": 134,
+          "fn": 78,
+          "precision": 0.2254,
+          "recall": 0.3333,
+          "f1": 0.269,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 6,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 54,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 24,
+            "near_miss_0_1_to_0_5": 39,
+            "loc_ok_wrong_class": 15
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 28,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 6,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 7,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 1,
+            "pred": 41,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 5,
+            "pred": 48,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 1,
+            "pred": 2,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 4,
+            "pred": 15,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 29,
+            "pred": 119,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 10,
+            "low_0.1_0.3": 4,
+            "cls_mismatch_ge_0.5": 9,
+            "bg_lt_0.1": 53
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 8,
+            "low_0.1_0.3": 15,
+            "cls_mismatch_ge_0.5": 16,
+            "bg_lt_0.1": 108
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r22_quad512_wbf": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 12,
+          "fp": 92,
+          "fn": 20,
+          "precision": 0.1154,
+          "recall": 0.375,
+          "f1": 0.1765,
+          "truncated": 4,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 7,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 22,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 1,
+            "near_miss_0_1_to_0_5": 9,
+            "loc_ok_wrong_class": 10
+          }
+        },
+        "present": {
+          "tp": 3,
+          "fp": 49,
+          "fn": 18,
+          "precision": 0.0577,
+          "recall": 0.1429,
+          "f1": 0.0822,
+          "present_false_empty": 0,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 12,
+          "absent_valid_empty": 3
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 26,
+          "fp": 109,
+          "fn": 91,
+          "precision": 0.1926,
+          "recall": 0.2222,
+          "f1": 0.2063,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 34,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 49,
+            "near_miss_0_1_to_0_5": 34,
+            "loc_ok_wrong_class": 8
+          }
+        },
+        "present": {
+          "tp": 7,
+          "fp": 60,
+          "fn": 35,
+          "precision": 0.1045,
+          "recall": 0.1667,
+          "f1": 0.1284,
+          "present_false_empty": 1,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 5
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 12,
+          "fp": 92,
+          "fn": 20,
+          "precision": 0.1154,
+          "recall": 0.375,
+          "f1": 0.1765,
+          "truncated": 4,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 7,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 22,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 1,
+            "near_miss_0_1_to_0_5": 9,
+            "loc_ok_wrong_class": 10
+          }
+        },
+        "nat6_six": {
+          "tp": 26,
+          "fp": 109,
+          "fn": 91,
+          "precision": 0.1926,
+          "recall": 0.2222,
+          "f1": 0.2063,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 1,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 34,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 49,
+            "near_miss_0_1_to_0_5": 34,
+            "loc_ok_wrong_class": 8
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 37,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 8,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 4,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 7,
+            "pred": 59,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 3,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 4,
+            "pred": 39,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 8,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 19,
+            "pred": 101,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 7,
+            "low_0.1_0.3": 1,
+            "cls_mismatch_ge_0.5": 10,
+            "bg_lt_0.1": 81
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 16,
+            "low_0.1_0.3": 19,
+            "cls_mismatch_ge_0.5": 8,
+            "bg_lt_0.1": 79
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r27_quad512_wbf": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 15,
+          "fp": 66,
+          "fn": 17,
+          "precision": 0.1852,
+          "recall": 0.4688,
+          "f1": 0.2655,
+          "truncated": 3,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 7,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 20,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 1,
+            "near_miss_0_1_to_0_5": 11,
+            "loc_ok_wrong_class": 5
+          }
+        },
+        "present": {
+          "tp": 6,
+          "fp": 43,
+          "fn": 15,
+          "precision": 0.1224,
+          "recall": 0.2857,
+          "f1": 0.1714,
+          "present_false_empty": 0,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 11,
+          "absent_valid_empty": 3
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 28,
+          "fp": 126,
+          "fn": 89,
+          "precision": 0.1818,
+          "recall": 0.2393,
+          "f1": 0.2066,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 42,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 44,
+            "near_miss_0_1_to_0_5": 31,
+            "loc_ok_wrong_class": 14
+          }
+        },
+        "present": {
+          "tp": 7,
+          "fp": 74,
+          "fn": 35,
+          "precision": 0.0864,
+          "recall": 0.1667,
+          "f1": 0.1138,
+          "present_false_empty": 1,
+          "truncated": 3
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 5
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 15,
+          "fp": 66,
+          "fn": 17,
+          "precision": 0.1852,
+          "recall": 0.4688,
+          "f1": 0.2655,
+          "truncated": 3,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 7,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 20,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 1,
+            "near_miss_0_1_to_0_5": 11,
+            "loc_ok_wrong_class": 5
+          }
+        },
+        "nat6_six": {
+          "tp": 28,
+          "fp": 126,
+          "fn": 89,
+          "precision": 0.1818,
+          "recall": 0.2393,
+          "f1": 0.2066,
+          "truncated": 6,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 2,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 42,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 44,
+            "near_miss_0_1_to_0_5": 31,
+            "loc_ok_wrong_class": 14
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 5,
+            "pred": 33,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 7,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 8,
+            "pred": 43,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 2,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 38,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 3,
+            "pred": 8,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 22,
+            "pred": 118,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 8,
+            "low_0.1_0.3": 0,
+            "cls_mismatch_ge_0.5": 6,
+            "bg_lt_0.1": 58
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 17,
+            "low_0.1_0.3": 16,
+            "cls_mismatch_ge_0.5": 14,
+            "bg_lt_0.1": 90
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    },
+    "r35_armB_step96_ng24": {
+      "fics_dev6": {
+        "six_class": {
+          "tp": 7,
+          "fp": 43,
+          "fn": 25,
+          "precision": 0.14,
+          "recall": 0.2188,
+          "f1": 0.1707,
+          "truncated": 2,
+          "duplicates": 11,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 3,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 11,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 11,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 4
+          }
+        },
+        "present": {
+          "tp": 4,
+          "fp": 30,
+          "fn": 17,
+          "precision": 0.1176,
+          "recall": 0.1905,
+          "f1": 0.1455,
+          "present_false_empty": 0,
+          "truncated": 2
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 3,
+          "absent_valid_empty": 4
+        }
+      },
+      "nat6": {
+        "six_class": {
+          "tp": 23,
+          "fp": 36,
+          "fn": 94,
+          "precision": 0.3898,
+          "recall": 0.1966,
+          "f1": 0.2614,
+          "truncated": 5,
+          "duplicates": 5,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 0,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 24,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 83,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 1
+          }
+        },
+        "present": {
+          "tp": 2,
+          "fp": 28,
+          "fn": 40,
+          "precision": 0.0667,
+          "recall": 0.0476,
+          "f1": 0.0556,
+          "present_false_empty": 1,
+          "truncated": 1
+        },
+        "absent": {
+          "queries": 6,
+          "fp_boxes": 0,
+          "absent_valid_empty": 6
+        }
+      },
+      "diag_dedup_iou85": {
+        "fics_dev6_six": {
+          "tp": 7,
+          "fp": 36,
+          "fn": 25,
+          "precision": 0.1628,
+          "recall": 0.2188,
+          "f1": 0.1867,
+          "truncated": 2,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 3,
+          "small_lt48_total": 15,
+          "geom_1to1_tp": 11,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 11,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 4
+          }
+        },
+        "nat6_six": {
+          "tp": 23,
+          "fp": 31,
+          "fn": 94,
+          "precision": 0.4259,
+          "recall": 0.1966,
+          "f1": 0.269,
+          "truncated": 5,
+          "duplicates": 0,
+          "parse_fail": 0,
+          "small_lt48_strict_tp": 0,
+          "small_lt48_total": 60,
+          "geom_1to1_tp": 24,
+          "miss_ledger": {
+            "no_candidate_iou_lt_0_1": 83,
+            "near_miss_0_1_to_0_5": 10,
+            "loc_ok_wrong_class": 1
+          }
+        }
+      },
+      "gate_pass": false,
+      "per_class_six": {
+        "fics_dev6": {
+          "capacitor": {
+            "tp": 3,
+            "pred": 18,
+            "gt": 13
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          },
+          "ic": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 2
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 1,
+            "gt": 3
+          },
+          "resistor": {
+            "tp": 4,
+            "pred": 34,
+            "gt": 14
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 0
+          }
+        },
+        "nat6": {
+          "capacitor": {
+            "tp": 2,
+            "pred": 12,
+            "gt": 39
+          },
+          "diode": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 3
+          },
+          "ic": {
+            "tp": 2,
+            "pred": 7,
+            "gt": 6
+          },
+          "inductor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 2
+          },
+          "resistor": {
+            "tp": 19,
+            "pred": 47,
+            "gt": 61
+          },
+          "transistor": {
+            "tp": 0,
+            "pred": 0,
+            "gt": 6
+          }
+        }
+      },
+      "fp_breakdown": {
+        "fics_dev6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 9,
+            "low_0.1_0.3": 1,
+            "cls_mismatch_ge_0.5": 4,
+            "bg_lt_0.1": 33
+          },
+          "absent_fp_by_class": {}
+        },
+        "nat6": {
+          "six_fp_iou": {
+            "near_0.3_0.5": 7,
+            "low_0.1_0.3": 8,
+            "cls_mismatch_ge_0.5": 1,
+            "bg_lt_0.1": 27
+          },
+          "absent_fp_by_class": {}
+        }
+      }
+    }
+  }
+}

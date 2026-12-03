@@ -1,0 +1,122 @@
+{
+  "schema_version": "phase1_round36_frozen_protocol_v1",
+  "frozen_checkpoints": {
+    "r22": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\raw\\stage1_qwen3_r22_armA_full7_r16_clean256_train_receipt.json",
+      "receipt_sha256": "38e96ccce53b124ad0a52d8e347003d55c6048d36e886d1273d1088a7ecd841c",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\adapters\\qwen3_r22_armA_full7_r16_clean256_step128\\adapter_model.safetensors",
+      "weights_sha256": "6bdcc5e1f81bae8b86876543b536b4858b0b27ef820ce7c5d24a9084c23ce90f"
+    },
+    "r27": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\raw\\stage1_qwen3_r27_armA_r27_ew15_train_receipt.json",
+      "receipt_sha256": "7d26ff535b38cd863a7af478e1149c0ff097e156c89fab72c2a00c5ac6ae61d7",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round27-20261129\\adapters\\qwen3_r27_armA_r27_ew15_step128\\adapter_model.safetensors",
+      "weights_sha256": "90d309ead51ab940a79b8a5b13aeb63d85117da3a0d9cae0bcbc6be1fade1643"
+    },
+    "r28": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round28-20261129\\raw\\stage1_qwen3_r28_armA_r28_ew125_train_receipt.json",
+      "receipt_sha256": "a3cf82d1ffaf38a94561f93b9231014267dff016c5bf613772e75bb0fac64e2e",
+      "step_key": "step_128",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round28-20261129\\adapters\\qwen3_r28_armA_r28_ew125_step128",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round28-20261129\\adapters\\qwen3_r28_armA_r28_ew125_step128\\adapter_model.safetensors",
+      "weights_sha256": "ef7d98e4739a63f05f9f71694886a87ff58306196ed3a8a27c8a7be21cdc0894"
+    },
+    "r35_armB": {
+      "receipt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\raw\\stage1_qwen3_r35_armB_r35_coord15_trans25_train_receipt.json",
+      "receipt_sha256": "16ab7e797866afd1b89a64371157e76889eda553dc2003bab124b6ea934418db",
+      "step_key": "step_96",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\adapters\\qwen3_r35_armB_r35_coord15_trans25_step96",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round35-20261129\\adapters\\qwen3_r35_armB_r35_coord15_trans25_step96\\adapter_model.safetensors",
+      "weights_sha256": "1f043f23b71e40da8a2f4109d87dae51d9f66427ae8cc3b8eb258bd0f4efb27b"
+    }
+  },
+  "quad_configs": {
+    "quad512": [
+      [
+        0,
+        0,
+        512,
+        512
+      ],
+      [
+        256,
+        0,
+        768,
+        512
+      ],
+      [
+        0,
+        256,
+        512,
+        768
+      ],
+      [
+        256,
+        256,
+        768,
+        768
+      ]
+    ],
+    "quad448": [
+      [
+        0,
+        0,
+        448,
+        448
+      ],
+      [
+        320,
+        0,
+        768,
+        448
+      ],
+      [
+        0,
+        320,
+        448,
+        768
+      ],
+      [
+        320,
+        320,
+        768,
+        768
+      ]
+    ]
+  },
+  "fusion_params": {
+    "cut_margin": 6.0,
+    "global_min_size": 140.0,
+    "tile_max_size": 180.0,
+    "same_iou": 0.45,
+    "cross_iou": 0.65,
+    "no_repeat_ngram_size": 24,
+    "max_new_tokens": 512
+  },
+  "targets": {
+    "r28_quad512_wbf": {
+      "ckpt": "r28",
+      "mode": "quad512"
+    },
+    "r28_quad448_wbf": {
+      "ckpt": "r28",
+      "mode": "quad448"
+    },
+    "r22_quad512_wbf": {
+      "ckpt": "r22",
+      "mode": "quad512"
+    },
+    "r27_quad512_wbf": {
+      "ckpt": "r27",
+      "mode": "quad512"
+    },
+    "r35_armB_step96_ng24": {
+      "ckpt": "r35_armB",
+      "mode": "single"
+    }
+  }
+}
