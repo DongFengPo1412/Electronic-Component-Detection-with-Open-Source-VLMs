@@ -66,3 +66,7 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 - **Round 44 (`phase1_round44`, Multi-Objective 6-Adapter `@768` Consensus + Full 4-Suite Benchmark)**:
   - **New `fpic12_combined` All-Time Record (`ens3_ce_tok768_cons2`, `gate=True`)**: **`26.37%` `fpic12_combined` F1** (`41/81/148`, `abs=2, dup=0` — **+2.17 pts** over R40's `24.20%`), plus `nat6 41.18%` (`35/18/82`, `66.0%` prec, `abs=0, dup=0`), `fics 23.91%` (`<48=7/15, abs=0`), `phone2 abs=0`.
   - `ens5_div_tok768_cons2` hit `fpic12 24.28%` (`42/115/147`, `nat6 38.10%`); `ens6_div_tok768_cons3` hit `nat6 39.53%` (`34/21/83`). Confirmed pure-CE `@768` adapters (`r22, r27, r43A`: `34.31%/32.35%/30.37%` `nat6`) outperform weighted arms (`r35B128, r41B, r42A`: `25.00%–29.85%`).
+- **Round 45 (`phase1_round45`, Unmerged `2×2` Quad-Tile Zoom `448->768` + Multi-Scale Pure-CE Consensus Across All 4 Suites)**:
+  - **New `fpic12_combined` All-Time Record (`ms6_ce_cons4`, `gate=True`)**: **`27.45%` `fpic12_combined` F1** (`35/31/154`, **53.0% precision**, `abs=2, dup=0` — **+1.08 pts** over R44's `26.37%`), plus `nat6 37.27%` (`30/14/87`) and `fics 26.67%` (`8/20/24`).
+  - **Phone2 & `<48px` Extra6 Breakthrough (`ens3_quad448_cons2`, `gate=True`)**: **`phone2 21.31%` F1** (`13/47/49`, `abs=0` — up from `0.00%`!), `fpic_extra6 13.20%` (`<48=7/50`); `r22_unm_quad448` hit `fpic_extra6 15.76%` (`<48=10/50`, up from `0/50`).
+  - **Recall Records**: `ms_scale_router` hit `nat6 TP=42/117` and `fpic12 TP=56/189`; `ms6_ce_cons2` hit `fics TP=15/32`.
