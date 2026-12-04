@@ -63,3 +63,6 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`ens4_tok768_cons2` (`gate=True`)**: **`nat6 41.62%`** (`36/20/81`, **64.3% precision**, `abs=0, dup=0` — **+6.06 pts All-Time Record**!), `fics 23.08%` (`12/60/20`, `<48=8/15`, `abs=0`).
   - **`ens4_tok768_cons3` (`gate=True`)**: **`fics 31.43%`** (`11/27/21`, `<48=7/15`, `abs=0, dup=0` — **+4.16 pts All-Time Record**!), `nat6 34.78%` (`28/16/89`, `abs=0, dup=0`).
   - `ens2_r22_r27_tok768_cons2` (`gate=True`): `nat6 38.04%` (`31/15/86`, `67.4%` prec, `abs=0, dup=0`).
+- **Round 44 (`phase1_round44`, Multi-Objective 6-Adapter `@768` Consensus + Full 4-Suite Benchmark)**:
+  - **New `fpic12_combined` All-Time Record (`ens3_ce_tok768_cons2`, `gate=True`)**: **`26.37%` `fpic12_combined` F1** (`41/81/148`, `abs=2, dup=0` — **+2.17 pts** over R40's `24.20%`), plus `nat6 41.18%` (`35/18/82`, `66.0%` prec, `abs=0, dup=0`), `fics 23.91%` (`<48=7/15, abs=0`), `phone2 abs=0`.
+  - `ens5_div_tok768_cons2` hit `fpic12 24.28%` (`42/115/147`, `nat6 38.10%`); `ens6_div_tok768_cons3` hit `nat6 39.53%` (`34/21/83`). Confirmed pure-CE `@768` adapters (`r22, r27, r43A`: `34.31%/32.35%/30.37%` `nat6`) outperform weighted arms (`r35B128, r41B, r42A`: `25.00%–29.85%`).
