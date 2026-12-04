@@ -55,3 +55,11 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 - **Round 41 (`phase1_round41`, Semantic Token Weighting `lbl=2.5, coord=1.5, syn=0.5` + Multi-Adapter WBF Ensembles)**:
   - **New Single-Pass `gate=True` FICS Record (`armB_unm_ng24`)**: `fics 22.22%` (`10/48/22`, `<48=6/15`, `abs=0`), `nat6 25.70%` (`23/39/94`, `abs=0, dup=1`), **`gate=True`** (`+4.04%` over `r28`, zero `fastcons` needed!). `armB_unm_fastcons85`: `22.73% / 25.84%`, `abs=0/0, dup=0`, `gate=True`.
   - **Highest Combined 2-Suite `gate=True` (`ens3_unm_cons2`)**: `fics 25.00%` (`11/45/21`, `<48=8/15`, `abs=0`) + `nat6 34.15%` (`28/19/89`, `59.6%` prec, `abs=0, dup=0`), `gate=True`. `ens2_r22_r27_union` hit all-time `nat6 TP=33/117` (`33.85%` / `23.08%`, `gate=True`).
+- **Round 42 (`phase1_round42`, 4-Suite Verification of `ens3_unm_cons2` + Calibrated `sem20` @ `fro=0.75154`)**:
+  - `ens3_unm_cons2` 4-Suite: `fpic12_combined 22.97%` (`34/73/155`, `abs=2, dup=0`, `31.8%` prec), `phone2 0.00%` (`0/18/62`, `abs=0`), `gate=True`; `r35B128_unm_fastcons85`: `fpic12 20.82%` (`abs=6, dup=0`).
+  - `armA_r42_sem20_ew125` (`fro=0.75154`): `19.28%` FICS / `27.62%` `nat6` (`abs=0/0, dup=0, gate=True`).
+- **Round 43 (`phase1_round43`, Independent-Seed Diversity + Unmerged `@768` Decode Headroom)**:
+  - Trained 2 independent-seed shuffled-step adapters: `armA_r43_s2027_ew15` (`fro=0.75453`, `4374.3 MiB`) and `armB_r43_s2028_ew10` (`fro=0.75715`, `4373.6 MiB`).
+  - **`ens4_tok768_cons2` (`gate=True`)**: **`nat6 41.62%`** (`36/20/81`, **64.3% precision**, `abs=0, dup=0` — **+6.06 pts All-Time Record**!), `fics 23.08%` (`12/60/20`, `<48=8/15`, `abs=0`).
+  - **`ens4_tok768_cons3` (`gate=True`)**: **`fics 31.43%`** (`11/27/21`, `<48=7/15`, `abs=0, dup=0` — **+4.16 pts All-Time Record**!), `nat6 34.78%` (`28/16/89`, `abs=0, dup=0`).
+  - `ens2_r22_r27_tok768_cons2` (`gate=True`): `nat6 38.04%` (`31/15/86`, `67.4%` prec, `abs=0, dup=0`).
