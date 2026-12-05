@@ -73,3 +73,6 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 - **Round 46 (`phase1_round46`, 5-Seed Pure-CE `ew=1.5` Expansion + 8-View Multi-Scale Consensus)**:
   - Trained `armA_r46_s2029_ew15` (`fro=0.75882`, `4374.2 MiB`) and `armB_r46_s2030_ew15` (`fro=0.74466`, `4373.6 MiB`).
   - **`ms8_ce_cons4` (`gate=True`)**: Balanced 3-suite champion (`fics 27.03%`, `nat6 38.32%`, `fpic12 27.08%`, `abs=0/0/4/0, dup=0`); `ens5_ce_tok768_cons3` hit `fics 27.16% / nat6 37.13%`; `unified_res_ce3_q3` hit `phone2 14.00%` (`7/31, abs=0`).
+- **Round 47 (`phase1_round47`, Unmerged Liberation of Pre-R39 Schedule-Diverse Adapters + `0°+180°` Dual-Scan)**:
+  - Evaluated `r38A`, `r38B`, `r28A`, `r23` unmerged `@768` (`fastcons85` + `rot180` dual-scan on `r38A/r38B`): `ens4_upright_div_cons2` hit `nat6 40.00%` (`35/23/82`, `abs=0, dup=0, gate=True`); `ens6_grand_cons3` hit `21.74% / 39.11%`.
+  - Confirmed R22's 256-sample dense schedule (`30.37%–34.31%` `nat6`) strictly outperforms `r28A`/`r38A`/`r23`/`r38B` (`16.59%–27.75%` `nat6`).
