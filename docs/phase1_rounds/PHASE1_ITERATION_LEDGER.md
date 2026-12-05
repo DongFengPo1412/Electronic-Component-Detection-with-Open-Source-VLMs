@@ -76,3 +76,6 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 - **Round 47 (`phase1_round47`, Unmerged Liberation of Pre-R39 Schedule-Diverse Adapters + `0°+180°` Dual-Scan)**:
   - Evaluated `r38A`, `r38B`, `r28A`, `r23` unmerged `@768` (`fastcons85` + `rot180` dual-scan on `r38A/r38B`): `ens4_upright_div_cons2` hit `nat6 40.00%` (`35/23/82`, `abs=0, dup=0, gate=True`); `ens6_grand_cons3` hit `21.74% / 39.11%`.
   - Confirmed R22's 256-sample dense schedule (`30.37%–34.31%` `nat6`) strictly outperforms `r28A`/`r38A`/`r23`/`r38B` (`16.59%–27.75%` `nat6`).
+- **Round 48 (`phase1_round48`, First Vision + Merger + LLM LoRA)** — negative result:
+  - Arm A (LLM + 4 mergers, `vis_fro=0.146`): `fics 17.19% / nat6 21.15%`. Arm B (LLM + mergers + 24 ViT blocks, `vis_fro=0.625`, `peak 4742 MiB`): `fics 15.79% / nat6 29.49%`. Both lose to LLM-only R27 (`24.53% / 32.35%`).
+  - Best mixed ensemble `ens4_llm_vis_cons2`: `24.24% / 39.11%` (`gate=True`), no new record. Capacitor recall stays at ~2/39 on nat6, so the bottleneck is in the data, not the frozen ViT.

@@ -1,0 +1,123 @@
+{
+  "schema_version": "phase1_round48_frozen_protocol_v1",
+  "unmerged_peft": true,
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b",
+    "updates": 128,
+    "micro_steps": 256
+  },
+  "arms": {
+    "armA_r48_llm_merger_ew15": {
+      "target_modules": ".*(language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)|visual\\.(merger|deepstack_merger_list\\.\\d+)\\.(linear_fc1|linear_fc2))$",
+      "expected_vis_modules": 8,
+      "seed": 20261122,
+      "empty_loss_weight": 1.5,
+      "peak_lr": 1.5e-05,
+      "min_lr": 3e-06,
+      "warmup": 8
+    },
+    "armB_r48_llm_vis_all_ew15": {
+      "target_modules": ".*(language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)|visual\\.(merger|deepstack_merger_list\\.\\d+)\\.(linear_fc1|linear_fc2)|visual\\.blocks\\.\\d+\\.(attn\\.(qkv|proj)|mlp\\.(linear_fc1|linear_fc2)))$",
+      "expected_vis_modules": 104,
+      "seed": 20261122,
+      "empty_loss_weight": 1.5,
+      "peak_lr": 1.5e-05,
+      "min_lr": 3e-06,
+      "warmup": 8
+    }
+  },
+  "fastcons85_tok768_params": {
+    "six_dedup_iou": 0.85,
+    "single_class_cons_iou": 0.4,
+    "single_class_min_votes": 2,
+    "nms_same_iou": 0.45,
+    "nms_cross_iou": 0.65,
+    "no_repeat_ngram_size": 24,
+    "six_max_new_tokens": 768,
+    "single_max_new_tokens": 512
+  },
+  "r43_inputs": {
+    "r22_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_r22_tok768_fc85_fics_dev6.jsonl",
+      "sha256": "57958fc2dff95354e901dc6a92f9d6e59c7dcd673b2bb7b784a84fee7c3024ff"
+    },
+    "r22_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_r22_tok768_fc85_nat6.jsonl",
+      "sha256": "eedf0c367a0258811487c6019c3851d834b609ba47e6e699aa0326131244a968"
+    },
+    "r27_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_r27_tok768_fc85_fics_dev6.jsonl",
+      "sha256": "6ea2df54b1e44cde17bf53c64dea4ecbbfe65afe84f961817d34cc264e45e81a"
+    },
+    "r27_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_r27_tok768_fc85_nat6.jsonl",
+      "sha256": "638020a3a9646364d7dadcd5b408cb846cdb4aba6d91aeb01340db4b6bbec0dc"
+    },
+    "r43A_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_armA_tok768_fc85_fics_dev6.jsonl",
+      "sha256": "e4f8e01881249a9a0c9ae12bddee18b8747f84b25093be7e0e526cebaeb61219"
+    },
+    "r43A_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_armA_tok768_fc85_nat6.jsonl",
+      "sha256": "bbf86c8a23cfd579d762036d5df3457117c009e738050acba11a35725cff750f"
+    }
+  },
+  "ensemble_params": {
+    "cluster_iou": 0.45,
+    "nms_same_iou": 0.45,
+    "nms_cross_iou": 0.65
+  },
+  "ensembles": {
+    "ens2_vis_tok768_cons2": {
+      "members": [
+        "r48A",
+        "r48B"
+      ],
+      "min_votes": 2,
+      "single_min_votes": 2
+    },
+    "ens4_llm_vis_cons2": {
+      "members": [
+        "r22",
+        "r27",
+        "r48A",
+        "r48B"
+      ],
+      "min_votes": 2,
+      "single_min_votes": 2
+    },
+    "ens4_llm_vis_cons3": {
+      "members": [
+        "r22",
+        "r27",
+        "r48A",
+        "r48B"
+      ],
+      "min_votes": 3,
+      "single_min_votes": 2
+    },
+    "ens5_llm_vis_cons2": {
+      "members": [
+        "r22",
+        "r27",
+        "r43A",
+        "r48A",
+        "r48B"
+      ],
+      "min_votes": 2,
+      "single_min_votes": 3
+    },
+    "ens5_llm_vis_cons3": {
+      "members": [
+        "r22",
+        "r27",
+        "r43A",
+        "r48A",
+        "r48B"
+      ],
+      "min_votes": 3,
+      "single_min_votes": 3
+    }
+  }
+}
