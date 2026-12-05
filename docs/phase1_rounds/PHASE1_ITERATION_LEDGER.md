@@ -70,3 +70,6 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **New `fpic12_combined` All-Time Record (`ms6_ce_cons4`, `gate=True`)**: **`27.45%` `fpic12_combined` F1** (`35/31/154`, **53.0% precision**, `abs=2, dup=0` — **+1.08 pts** over R44's `26.37%`), plus `nat6 37.27%` (`30/14/87`) and `fics 26.67%` (`8/20/24`).
   - **Phone2 & `<48px` Extra6 Breakthrough (`ens3_quad448_cons2`, `gate=True`)**: **`phone2 21.31%` F1** (`13/47/49`, `abs=0` — up from `0.00%`!), `fpic_extra6 13.20%` (`<48=7/50`); `r22_unm_quad448` hit `fpic_extra6 15.76%` (`<48=10/50`, up from `0/50`).
   - **Recall Records**: `ms_scale_router` hit `nat6 TP=42/117` and `fpic12 TP=56/189`; `ms6_ce_cons2` hit `fics TP=15/32`.
+- **Round 46 (`phase1_round46`, 5-Seed Pure-CE `ew=1.5` Expansion + 8-View Multi-Scale Consensus)**:
+  - Trained `armA_r46_s2029_ew15` (`fro=0.75882`, `4374.2 MiB`) and `armB_r46_s2030_ew15` (`fro=0.74466`, `4373.6 MiB`).
+  - **`ms8_ce_cons4` (`gate=True`)**: Balanced 3-suite champion (`fics 27.03%`, `nat6 38.32%`, `fpic12 27.08%`, `abs=0/0/4/0, dup=0`); `ens5_ce_tok768_cons3` hit `fics 27.16% / nat6 37.13%`; `unified_res_ce3_q3` hit `phone2 14.00%` (`7/31, abs=0`).
