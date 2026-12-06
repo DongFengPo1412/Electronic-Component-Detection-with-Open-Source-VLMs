@@ -1,0 +1,127 @@
+{
+  "schema_version": "phase1_round50_frozen_protocol_v1",
+  "unmerged_peft": true,
+  "rot_utest": "PASS",
+  "schedule": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round22-20261129\\train_schedule_qwen3_r22_clean256_dense.json",
+    "sha256": "aaef6578e016de8e8fa6483fa279f8ea1c3cf4c259c707df059ebedc4959bd3b"
+  },
+  "crop_params": {
+    "out_size": 256,
+    "context_scale": 2.5,
+    "min_crop_side": 96.0
+  },
+  "arms": {
+    "armA_r50_refiner_vis_s50": {
+      "seed": 50,
+      "manifest": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round50-20261129\\crops_train_s50.json",
+      "target_modules": ".*(language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)|visual\\.(merger|deepstack_merger_list\\.\\d+)\\.(linear_fc1|linear_fc2)|visual\\.blocks\\.\\d+\\.(attn\\.(qkv|proj)|mlp\\.(linear_fc1|linear_fc2)))$",
+      "expected_vis_modules": 104,
+      "grad_accum": 4,
+      "peak_lr": 2.5e-05,
+      "min_lr": 2.5e-06,
+      "warmup": 20
+    },
+    "armB_r50_refiner_vis_s51": {
+      "seed": 51,
+      "manifest": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round50-20261129\\crops_train_s51.json",
+      "target_modules": ".*(language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)|visual\\.(merger|deepstack_merger_list\\.\\d+)\\.(linear_fc1|linear_fc2)|visual\\.blocks\\.\\d+\\.(attn\\.(qkv|proj)|mlp\\.(linear_fc1|linear_fc2)))$",
+      "expected_vis_modules": 104,
+      "grad_accum": 4,
+      "peak_lr": 2.5e-05,
+      "min_lr": 2.5e-06,
+      "warmup": 20
+    }
+  },
+  "r49_verifiers": {
+    "armA_r49_cropver_llm": {
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\adapters\\qwen3_r49_armA_r49_cropver_llm_step300",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\adapters\\qwen3_r49_armA_r49_cropver_llm_step300\\adapter_model.safetensors",
+      "weights_sha256": "4c1d732af4fd6d57aca8f21a37d4df11131fe712adf3a0d735ffc5846796fa72"
+    },
+    "armB_r49_cropver_vis_llm": {
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\adapters\\qwen3_r49_armB_r49_cropver_vis_llm_step300",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\adapters\\qwen3_r49_armB_r49_cropver_vis_llm_step300\\adapter_model.safetensors",
+      "weights_sha256": "d8752ada4a5921ec2821153f86f2b5e2f4cbe4362e837b19775170e08263e500"
+    }
+  },
+  "stage1_files": {
+    "r43_ens4_tok768_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons2_fics_dev6.jsonl",
+      "sha256": "dbdeaa9c0bcea8b3286d45ac3a2869e0afe5178a5331ecf10dd17397bea75ca6"
+    },
+    "r43_ens4_tok768_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons2_nat6.jsonl",
+      "sha256": "1fa1f90630977eb37d2e730161916ad41af92ec58b4519c5411c2e53a36176a6"
+    },
+    "r44_ens3_ce_tok768_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_fics_dev6.jsonl",
+      "sha256": "5630bb8f54264246bf517fb1bda1b7f0b3a928f4c85b20dbacea323c542a04df"
+    },
+    "r45_ens3_quad448_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_fics_dev6.jsonl",
+      "sha256": "8053e739adb892c962f0b5ea413614a2aa98bbdd61bb339d99a0ab858b006d0e"
+    },
+    "r45_ms6_ce_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_fics_dev6.jsonl",
+      "sha256": "67b84e6d82ee840adab453c43529c502d8ab60ace0592154d1e62d9365292847"
+    },
+    "r45_ms_scale_router_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_fics_dev6.jsonl",
+      "sha256": "36d6ea76d5cdbf899b063fc770ad1d44ae78e6dcc1e89e4306fec3fe3b15e1df"
+    },
+    "r44_ens3_ce_tok768_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_nat6.jsonl",
+      "sha256": "51ec6293c03618c16ad72644654092ada3d7d4783454bbc8155fad2c00c31eb7"
+    },
+    "r45_ens3_quad448_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_nat6.jsonl",
+      "sha256": "e57264780e387c10dbe4a96627fecdfe4cdca80f42d69058521cc1be0f1bef5c"
+    },
+    "r45_ms6_ce_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_nat6.jsonl",
+      "sha256": "ae24a05995b171cb738d7443347fe2d0e19aff85ff5f4d900c50406ada0df5a3"
+    },
+    "r45_ms_scale_router_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_nat6.jsonl",
+      "sha256": "37ae0c4fd266280aa5db452ca83a88d8f8fc9f96b20bbad1d11f2003d213fb2d"
+    },
+    "r44_ens3_ce_tok768_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_fpic_extra6.jsonl",
+      "sha256": "803ac487a760bfa79af3693833e18922f1b6b60232c68d28222d04b0ed1577fd"
+    },
+    "r45_ens3_quad448_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_fpic_extra6.jsonl",
+      "sha256": "e1cf5c574523753b8ca67e7970759c1b7655f7e25af79735d84da9b2b2f42498"
+    },
+    "r45_ms6_ce_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_fpic_extra6.jsonl",
+      "sha256": "1ac31d2922b68b6645bff6330c2f10d43a055598f841ee324db4aa8cd51f5099"
+    },
+    "r45_ms_scale_router_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_fpic_extra6.jsonl",
+      "sha256": "d31bd87eae176c1e840f9be6235af9c71dc9f0e77fc2659ffd8a2ebe1ac7bd96"
+    },
+    "r44_ens3_ce_tok768_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_phone2.jsonl",
+      "sha256": "7f164322a0529f09fc2b21d509a32c411148b90540a8d3d702ca53a9d144ac4e"
+    },
+    "r45_ens3_quad448_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_phone2.jsonl",
+      "sha256": "f98475f68cf414107fc1cce0ff1bdf75d45f4f05672dbd0b181cb6492ee344db"
+    },
+    "r45_ms6_ce_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_phone2.jsonl",
+      "sha256": "9acdea1ef6ac2dab3bbe6d1c71aafe0dd2e77dacb651d3191617fdbe2f5404d0"
+    },
+    "r45_ms_scale_router_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_phone2.jsonl",
+      "sha256": "a8c13856a5eb38ad6d18f50805d984242a8c0c2de1bdc1158221005fac4c5229"
+    }
+  },
+  "nms_params": {
+    "same_iou": 0.45,
+    "cross_iou": 0.65,
+    "ref_agree_iou": 0.3
+  }
+}
