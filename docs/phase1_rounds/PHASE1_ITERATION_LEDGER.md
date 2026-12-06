@@ -89,3 +89,10 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`r50_quad_refEns_r49ver` (`gate=True`)**: **`fics_dev6 57.69%`** (`15/5/17`, `75.0%` prec — **+17.69 pts**!), `nat6 45.83%`, `fpic12 41.83%`, `abs=0/0/2/0, dup=0`.
   - **`r50_ms6c2_refEns_r49ver` (`gate=True`)**: **`nat6 47.76%`** (`48/36/69`, `cap=10/39, ic=6/6` — **+5.45 pts**!), `fics 55.17%` (`16/10/16`), `fpic12 42.72%` (`69/65/120`), `abs=0/0/2/0, dup=0`.
   - **`r50_quad_refAgree_r49ver` (`gate=True`)**: **`fpic12_combined 42.86%`** (`60/31/129`, `65.9%` prec — **+4.35 pts**!), `nat6 46.86%` (`70.7%` prec), `fics 53.06%`; `r50_router_refEns_r49ver` hit **`fpic_extra6 36.67%`**.
+- **Round 51 (`phase1_round51`, Zero-Training `union8` Recall Expansion + Pass-2 Refiner + 4-Rot Verifier TTA + Fallback)** — **ALL 4 SUITES SHATTERED AGAIN (`>50%` ON NAT6 & FPIC12)**:
+  - Built class-agnostic `union8` (`min_votes=1` across 8 pure-CE Stage-1 views, `1,260` boxes), ran Pass-1 + Pass-2 (`p2_shift_iou=0.78`) R50 Refiners (`armA + armB`), 4-rotation R49 Verifier TTA (`rot_k ∈ {0,1,2,3}`), and Refiner-Drop Fallback (`fb60`, `votes >= 2`).
+  - **`r51_u8_p1_r49ver` (`gate=True`)**: **`fics_dev6 59.38%`** (`19/13/13`, `<48=7/15`, **+1.69 pts**!), `nat6 47.71%`, `fpic12 45.09%`, `phone2 34.88%`.
+  - **`r51_u8_p2_tta4` (`gate=True`)**: **`nat6 52.53%`** (`57/43/60`, **`cap=18/39`**, **+4.77 pts**!), `fpic12 50.44%` (`86/66/103`), `ex6 46.77%` (`<48=16/50`), `phone2 35.71%`.
+  - **`r51_u8_p1_tta4_p55` (`gate=True`)**: **`fpic12_combined 50.49%`** (`78/42/111`, `65.0%` prec — **+7.63 pts**!), **`fpic_extra6 47.71%`** (`26/11`, **+11.04 pts**!), `nat6 52.00%` (`52/31/65`).
+  - **`r51_u8_p2_fb60_tta4` (`gate=True`)**: **`phone2 36.78%`** (`16/9`, `64.0%` prec — **+8.82 pts**!), `fpic12 49.29%` (`87/77/102`), `ex6 45.80%` (`<48=17/50`), `nat6 51.35%`.
+  - Ablation proofs: `union8` (`v>=1`) > `v>=2` (`+1.5–4.0 pts`); `tta4` > `rot0` (`+1.8–1.9 pts` `nat6/fpic12`); Pass-2 > Pass-1 (`+3.0–3.5 pts` `nat6/fpic12`, `near_0.3_0.5: 21->18`); `fb60` rescues `phone2` (`+1.07 pts`).
