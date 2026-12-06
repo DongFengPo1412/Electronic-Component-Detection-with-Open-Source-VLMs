@@ -1,0 +1,397 @@
+{
+  "schema_version": "phase1_round49_pre_gt_lock_v1",
+  "gt_read_during_inference": false,
+  "unmerged_peft_verified": true,
+  "raw_inference_files": {
+    "crop_scores_armA_r49_cropver_llm": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_armA_r49_cropver_llm_crop_scores.json",
+      "sha256": "9bdab856bd0fef188a9f5235e206c3f9f78d69e55e15b9b7803b1ad205ef9e9b"
+    },
+    "crop_scores_armB_r49_cropver_vis_llm": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_armB_r49_cropver_vis_llm_crop_scores.json",
+      "sha256": "99d1274baca05883c4a934f39d98786ec761aa0784478f4a70d018495517ea02"
+    },
+    "r49_s2_ms6c2_armA_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armA_map_fics_dev6.jsonl",
+      "sha256": "8a9b711f623cb23c5d8231cc9b08c151f690753d5d1515b85e3b024261343914",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armA_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armA_map_nat6.jsonl",
+      "sha256": "b2ebc5557490a55857bd041e9568fe27732e0bd8539fab1c3e83d370d5bfab0e",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armA_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armA_map_fpic_extra6.jsonl",
+      "sha256": "c60b832790050dfb1483c780ef4e4fd2ccfe3a044205e2e95b4b964784a6d875",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armA_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armA_map_phone2.jsonl",
+      "sha256": "1fe2e0eb27cd96f01ab28405d9b70000d4040e3f4bb518ffda379e9656e2d0cd",
+      "rows": 6
+    },
+    "r49_s2_ms6c2_armB_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armB_map_fics_dev6.jsonl",
+      "sha256": "9bd09cddc1d2e469c07c50d083a0bb9116c76a18ada6b3e35272b27977fb1d71",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armB_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armB_map_nat6.jsonl",
+      "sha256": "97eda74a25c867a355adfd33d907db247f3277991c621abb2b8a05868ca06cc1",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armB_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armB_map_fpic_extra6.jsonl",
+      "sha256": "62a662538688f4d32b5af30eca52f21a5c29bc8a313edb7e4358525f490cac9b",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_armB_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_armB_map_phone2.jsonl",
+      "sha256": "1ccf55f66db14fa27426240bd44ce9e5506a58262b3cdcccbac9906663f309dd",
+      "rows": 6
+    },
+    "r49_s2_ms6c2_ens2_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_map_fics_dev6.jsonl",
+      "sha256": "47c3ca2ed2531e16efdbbb49440693b4910cf164310df3b7db038e0cff89eb09",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_map_nat6.jsonl",
+      "sha256": "d66f5a30364fabad27b3e452d39dfd8e1c6ece8b8c664489e7366435efa84963",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_map_fpic_extra6.jsonl",
+      "sha256": "711b78f9369f3cf4c49cfb9b06d39eafd710f1bfa374598811d2d88892b0a3d4",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_map_phone2.jsonl",
+      "sha256": "73e4673deffac871728b4ed5e04497997b62e66c09f80fc053362d46fb2d4e8e",
+      "rows": 6
+    },
+    "r49_s2_ms6c2_ens2_keep_lbl_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_keep_lbl_fics_dev6.jsonl",
+      "sha256": "70025d39b7aee476dcb82a1fafd075792039ce5e9e8fd793144f083d1b591235",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_keep_lbl_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_keep_lbl_nat6.jsonl",
+      "sha256": "afe1fdd65f2d57bdffb33ac4d300451c44a5cb105d365e448f780a87cca87cdb",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_keep_lbl_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_keep_lbl_fpic_extra6.jsonl",
+      "sha256": "92ac102d3e5fd888abda5e1bb6d2879dc43e3cced1ec6357823117638dbd49e6",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_keep_lbl_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_keep_lbl_phone2.jsonl",
+      "sha256": "f555591c69a1cc382790db8507d45785e00109df99c42976289875bc9c879145",
+      "rows": 6
+    },
+    "r49_s2_ms6c2_ens2_p65_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_p65_fics_dev6.jsonl",
+      "sha256": "6813bc988826d61c499fdf4cf71a710bebb49c8bb05902634fee74487a0479b4",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_p65_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_p65_nat6.jsonl",
+      "sha256": "e15ad0d8f1d3c4eed49cb7b2485a0124e42d1f9f3c512e3aa26d41d51ae64bcb",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_p65_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_p65_fpic_extra6.jsonl",
+      "sha256": "217d11ebaa863f30106254d874462ba656f84a83619ed686bbde135a8d9df5c0",
+      "rows": 18
+    },
+    "r49_s2_ms6c2_ens2_p65_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ms6c2_ens2_p65_phone2.jsonl",
+      "sha256": "55a9aadd60796cf7cf3c6e72e058d2ecee101250d063460e0a2249b3d26e599c",
+      "rows": 6
+    },
+    "r49_s2_quad_ens2_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_map_fics_dev6.jsonl",
+      "sha256": "a374a394cd46a2554936b873062f3742e1d043e615bc4685177f3ef87515ace4",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_map_nat6.jsonl",
+      "sha256": "4d5bc1acd9e764736b01c6aece67df4f0a25a6df274a6fc96d07ebf42bb62f41",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_map_fpic_extra6.jsonl",
+      "sha256": "0f731e43307386b7431d678672d41cd9cfda13872d6cc613ac2b0b2351db2eac",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_map_phone2.jsonl",
+      "sha256": "9b29e0ac11d39f91dd1ab8800e39eb2dc24134ed3f7abcd56adf49dc6af0039e",
+      "rows": 6
+    },
+    "r49_s2_quad_ens2_p65_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_p65_fics_dev6.jsonl",
+      "sha256": "5624ac7db3aa56ecd68665e9ddb0c1364a4dad55d561a83826339da0354b4381",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_p65_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_p65_nat6.jsonl",
+      "sha256": "9d38d09113e113477c2637b67892f2c941c6a9aaad3b647de94958fb74e9ddc8",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_p65_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_p65_fpic_extra6.jsonl",
+      "sha256": "2067fc4d9cfbfc258823dc848c2c7128c47ff1f02f5bbeaef958c3e8254554b8",
+      "rows": 18
+    },
+    "r49_s2_quad_ens2_p65_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_quad_ens2_p65_phone2.jsonl",
+      "sha256": "61f1b19c4b7c7ccc86f9569277cbf516d68dd5fe893d9600270981515266df8b",
+      "rows": 6
+    },
+    "r49_s2_router_ens2_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_map_fics_dev6.jsonl",
+      "sha256": "b00b96ac9e47f77f78e0be451a28b028809856acc28b9c01884e3e26bcfa824e",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_map_nat6.jsonl",
+      "sha256": "428dc94b915d156a09531eba2e981415d254e189dd08bd56ab377cea8ec375f4",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_map_fpic_extra6.jsonl",
+      "sha256": "82271543a132a7832c541ddf4024fe76c01061b577d926c76903fad1d9aae552",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_map_phone2.jsonl",
+      "sha256": "378ce01243c9ce2c0cc0b7a9bddf71e70c6c0f0e7d65666207a6a6aa0b80a33a",
+      "rows": 6
+    },
+    "r49_s2_router_ens2_p65_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_p65_fics_dev6.jsonl",
+      "sha256": "1f373f91e4515ec51a52a8ff45de4ad14f16a47bfde289b340b66d6f12662770",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_p65_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_p65_nat6.jsonl",
+      "sha256": "e50a0022592bee09274d55c6a67161d6c17514280eb951e71e0ad0e20c6069fe",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_p65_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_p65_fpic_extra6.jsonl",
+      "sha256": "e736095ab0320f3e94ee9b3f9e1bc6deb0ca70257f27851f22cb7b422c690a47",
+      "rows": 18
+    },
+    "r49_s2_router_ens2_p65_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_router_ens2_p65_phone2.jsonl",
+      "sha256": "50b0a4520897b7926734038fa18229d70fc76af18da2909f06d9382b00017e20",
+      "rows": 6
+    },
+    "r49_s2_ens3ce_ens2_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ens3ce_ens2_map_fics_dev6.jsonl",
+      "sha256": "4666f70152b338bee78e374fd8133b134202ff7bd7b0bc4b89cd69b542533f9c",
+      "rows": 18
+    },
+    "r49_s2_ens3ce_ens2_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ens3ce_ens2_map_nat6.jsonl",
+      "sha256": "fb84373007cbd1c67a3e968bfb2580909c8efad54f2f217c7c7c05339a75e64b",
+      "rows": 18
+    },
+    "r49_s2_ens3ce_ens2_map_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ens3ce_ens2_map_fpic_extra6.jsonl",
+      "sha256": "c17025891a040ba879e17924706291ecef62b71d193dc533cbc876fa35a46d0b",
+      "rows": 18
+    },
+    "r49_s2_ens3ce_ens2_map_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_ens3ce_ens2_map_phone2.jsonl",
+      "sha256": "9d2c47f86d6883f6f55ed0a07bdf1fa6e7e90c7deaae03b23102d9488fcfd37e",
+      "rows": 6
+    },
+    "r49_s2_r43e4c2_ens2_map_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_r43e4c2_ens2_map_fics_dev6.jsonl",
+      "sha256": "a443b20da7184d50c748a38351b89174d2982f67a2ea87c891f62b6f2d31acc9",
+      "rows": 18
+    },
+    "r49_s2_r43e4c2_ens2_map_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_s2_r43e4c2_ens2_map_nat6.jsonl",
+      "sha256": "080c57842b53bab46fe547e81c2565dd0da3a87e4cc777af7107c0bda6bcf99f",
+      "rows": 18
+    }
+  },
+  "train_receipts": {
+    "armA_r49_cropver_llm": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_armA_r49_cropver_llm_train_receipt.json",
+      "sha256": "99623c2abcb79df27d2e09c8e3da4fafd39ef3d4be6f474f80719b0eaf103ff7"
+    },
+    "armB_r49_cropver_vis_llm": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round49-20261129\\raw\\stage1_qwen3_r49_armB_r49_cropver_vis_llm_train_receipt.json",
+      "sha256": "569fbb8d312dd73d1f3a11ad9edba78da1f6ac3bc6e44df7f8f9ce4ae18f03d0"
+    }
+  },
+  "reused_locked_files": {
+    "r13_qwen3_base_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round13-20261129\\raw\\stage1_qwen3_r13_bf16_base_fics_dev6.jsonl",
+      "sha256": "a0fa590972271b9dc1a864f51dfe73a6913e090ee0734fcd7cf09320cef16e1d",
+      "rows": 18
+    },
+    "r5_qwen3_base_new6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round05-20261128\\raw\\stage1_qwen3_bf16_base_new6_768.jsonl",
+      "sha256": "9ef0c10f786d0266cfa7775601d7a1f58664aa27ee3c9cc6276602ac19d80eec",
+      "rows": 18
+    },
+    "r6_qwen3_base_r6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round06-20261128\\raw\\stage1_qwen3_bf16_base_r6blind_768.jsonl",
+      "sha256": "5a91eaf1b172795d699d9bc20310d71e88717d67f07bbd1f8ec29d4f7463ee30",
+      "rows": 18
+    },
+    "r4_qwen3_base_highres": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round04-20261128\\raw\\stage1_qwen3_bf16_base_highres.jsonl",
+      "sha256": "3a5670fda9fb027b7dd77e2c87cc61dee03ef0448b06376df9aad0ab914af139",
+      "rows": 24
+    },
+    "r17_armB_step128_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round17-20261129\\raw\\stage1_qwen3_r17_armB_step128_fics_dev6.jsonl",
+      "sha256": "daa7a58c44aecf971828bbcbfdb5ac338a9c171c01d010f8430e2e1cd80ff401",
+      "rows": 18
+    },
+    "r17_armB_step128_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round17-20261129\\raw\\stage1_qwen3_r17_armB_step128_nat6.jsonl",
+      "sha256": "ee1c9eebd030f0aba7f8b475405b44f5e2f835e5d77618f5b4d9d84315b3655b",
+      "rows": 18
+    },
+    "r17_armB_step128_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round18-20261129\\raw\\stage1_qwen3_r17_armB_step128_ext_fpic_extra6.jsonl",
+      "sha256": "f983ef14844d5517ea75b2a9bf55c2e9b12c0da89a21b8a828cdb90be5599000",
+      "rows": 18
+    },
+    "r17_armB_step128_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round18-20261129\\raw\\stage1_qwen3_r17_armB_step128_ext_phone2.jsonl",
+      "sha256": "bb76bef52a6a841d1e16fd2ae00d432180fa338071aa8f37b1b814d0b410422d",
+      "rows": 6
+    },
+    "r43_ens4_tok768_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons2_fics_dev6.jsonl",
+      "sha256": "dbdeaa9c0bcea8b3286d45ac3a2869e0afe5178a5331ecf10dd17397bea75ca6",
+      "rows": 18
+    },
+    "r43_ens4_tok768_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons2_nat6.jsonl",
+      "sha256": "1fa1f90630977eb37d2e730161916ad41af92ec58b4519c5411c2e53a36176a6",
+      "rows": 18
+    },
+    "r43_ens4_tok768_cons3_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons3_fics_dev6.jsonl",
+      "sha256": "c8c870446c3f69b9afa9d9976ef58e3ba15b1140f0c56587569878c430b36693",
+      "rows": 18
+    },
+    "r43_ens4_tok768_cons3_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round43-20261129\\raw\\stage1_qwen3_r43_ens4_tok768_cons3_nat6.jsonl",
+      "sha256": "6054b692ae990bb90469411bf21ba32bfa30ee525e0bac0fcb4d778ea7cc8c58",
+      "rows": 18
+    },
+    "r44_ens3_ce_tok768_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_fics_dev6.jsonl",
+      "sha256": "5630bb8f54264246bf517fb1bda1b7f0b3a928f4c85b20dbacea323c542a04df",
+      "rows": 18
+    },
+    "r44_ens3_ce_tok768_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_nat6.jsonl",
+      "sha256": "51ec6293c03618c16ad72644654092ada3d7d4783454bbc8155fad2c00c31eb7",
+      "rows": 18
+    },
+    "r44_ens3_ce_tok768_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_fpic_extra6.jsonl",
+      "sha256": "803ac487a760bfa79af3693833e18922f1b6b60232c68d28222d04b0ed1577fd",
+      "rows": 18
+    },
+    "r44_ens3_ce_tok768_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round44-20261129\\raw\\stage1_qwen3_r44_ens3_ce_tok768_cons2_phone2.jsonl",
+      "sha256": "7f164322a0529f09fc2b21d509a32c411148b90540a8d3d702ca53a9d144ac4e",
+      "rows": 6
+    },
+    "r45_ens3_quad448_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_fics_dev6.jsonl",
+      "sha256": "8053e739adb892c962f0b5ea413614a2aa98bbdd61bb339d99a0ab858b006d0e",
+      "rows": 18
+    },
+    "r45_ens3_quad448_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_nat6.jsonl",
+      "sha256": "e57264780e387c10dbe4a96627fecdfe4cdca80f42d69058521cc1be0f1bef5c",
+      "rows": 18
+    },
+    "r45_ens3_quad448_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_fpic_extra6.jsonl",
+      "sha256": "e1cf5c574523753b8ca67e7970759c1b7655f7e25af79735d84da9b2b2f42498",
+      "rows": 18
+    },
+    "r45_ens3_quad448_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ens3_quad448_cons2_phone2.jsonl",
+      "sha256": "f98475f68cf414107fc1cce0ff1bdf75d45f4f05672dbd0b181cb6492ee344db",
+      "rows": 6
+    },
+    "r45_ms6_ce_cons2_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_fics_dev6.jsonl",
+      "sha256": "67b84e6d82ee840adab453c43529c502d8ab60ace0592154d1e62d9365292847",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons2_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_nat6.jsonl",
+      "sha256": "ae24a05995b171cb738d7443347fe2d0e19aff85ff5f4d900c50406ada0df5a3",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons2_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_fpic_extra6.jsonl",
+      "sha256": "1ac31d2922b68b6645bff6330c2f10d43a055598f841ee324db4aa8cd51f5099",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons2_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons2_phone2.jsonl",
+      "sha256": "9acdea1ef6ac2dab3bbe6d1c71aafe0dd2e77dacb651d3191617fdbe2f5404d0",
+      "rows": 6
+    },
+    "r45_ms6_ce_cons4_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons4_fics_dev6.jsonl",
+      "sha256": "a85a22bf2749fb2604b93014f114fe7a10dc1bbca1f261229150a71a286c3fa3",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons4_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons4_nat6.jsonl",
+      "sha256": "c2cee31e6a796dd4fd35100659ac589ff6e100c879761a34cc348609d9f50ae0",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons4_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons4_fpic_extra6.jsonl",
+      "sha256": "08bce4040646fdb4c2a62475f12343385ab30a3001a248ae681338c71e8226dc",
+      "rows": 18
+    },
+    "r45_ms6_ce_cons4_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms6_ce_cons4_phone2.jsonl",
+      "sha256": "db40daffd99907796210daca9b5d4fce57402926f3523c653543e74e9c950328",
+      "rows": 6
+    },
+    "r45_ms_scale_router_fics_dev6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_fics_dev6.jsonl",
+      "sha256": "36d6ea76d5cdbf899b063fc770ad1d44ae78e6dcc1e89e4306fec3fe3b15e1df",
+      "rows": 18
+    },
+    "r45_ms_scale_router_nat6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_nat6.jsonl",
+      "sha256": "37ae0c4fd266280aa5db452ca83a88d8f8fc9f96b20bbad1d11f2003d213fb2d",
+      "rows": 18
+    },
+    "r45_ms_scale_router_fpic_extra6": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_fpic_extra6.jsonl",
+      "sha256": "d31bd87eae176c1e840f9be6235af9c71dc9f0e77fc2659ffd8a2ebe1ac7bd96",
+      "rows": 18
+    },
+    "r45_ms_scale_router_phone2": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round45-20261129\\raw\\stage1_qwen3_r45_ms_scale_router_phone2.jsonl",
+      "sha256": "a8c13856a5eb38ad6d18f50805d984242a8c0c2de1bdc1158221005fac4c5229",
+      "rows": 6
+    }
+  }
+}

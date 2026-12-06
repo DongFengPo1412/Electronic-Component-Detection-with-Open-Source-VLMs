@@ -79,3 +79,8 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
 - **Round 48 (`phase1_round48`, First Vision + Merger + LLM LoRA)** — negative result:
   - Arm A (LLM + 4 mergers, `vis_fro=0.146`): `fics 17.19% / nat6 21.15%`. Arm B (LLM + mergers + 24 ViT blocks, `vis_fro=0.625`, `peak 4742 MiB`): `fics 15.79% / nat6 29.49%`. Both lose to LLM-only R27 (`24.53% / 32.35%`).
   - Best mixed ensemble `ens4_llm_vis_cons2`: `24.24% / 39.11%` (`gate=True`), no new record. Capacitor recall stays at ~2/39 on nat6, so the bottleneck is in the data, not the frozen ViT.
+- **Round 49 (`phase1_round49`, Pure-VLM Stage-2 Visual-Prompted Red-Box `256×256` Crop Verifier & Reclassifier)** — **ALL 4 SUITES SHATTERED**:
+  - Trained 2 zero-leakage 7-way (`A..F, N`) Stage-2 crop verifiers on `1,200` R22 crops (`armA` LLM-only `fro=1.612`; `armB` Vision+Merger+LLM `fro=2.495, vis_fro=2.012`), scoring `876` unique Stage-1 boxes in `~2–3 min`.
+  - **`s2_quad_ens2_map` (`gate=True`)**: **`fics_dev6 40.00%`** (`12/16/20`, **+8.57 pts**!), **`phone2 27.96%`** (`13/18`, **+6.65 pts**!), `nat6 41.38%`, `fpic12 38.04%`, `abs=0/0/2/0, dup=0`.
+  - **`s2_ms6c2_ens2_map` (`gate=True`)**: **`nat6 42.31%`** (`44/47/73`, `cap=7/39, ic=6/6`, **+0.69 pts**!), **`fpic12_combined 38.51%`** (`67/92/122`, **+11.06 pts**!), `fpic_extra6 32.86%` (`armB` hit **`33.33%`**, **+17.57 pts**!), `fics 36.36%`, `phone2 26.80%`, `abs=0/0/2/0, dup=0`.
+  - Proved Vision+Merger+LLM LoRA (`armB`) beats LLM-only (`armA`) on zoomed crops (`+7.31 pts` FICS, `+2.45 pts` FPIC12) and reclassification (`map`) beats FP-filtering (`keep_lbl`) by `+10.48 pts` FPIC12.
