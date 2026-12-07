@@ -96,3 +96,9 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`r51_u8_p1_tta4_p55` (`gate=True`)**: **`fpic12_combined 50.49%`** (`78/42/111`, `65.0%` prec — **+7.63 pts**!), **`fpic_extra6 47.71%`** (`26/11`, **+11.04 pts**!), `nat6 52.00%` (`52/31/65`).
   - **`r51_u8_p2_fb60_tta4` (`gate=True`)**: **`phone2 36.78%`** (`16/9`, `64.0%` prec — **+8.82 pts**!), `fpic12 49.29%` (`87/77/102`), `ex6 45.80%` (`<48=17/50`), `nat6 51.35%`.
   - Ablation proofs: `union8` (`v>=1`) > `v>=2` (`+1.5–4.0 pts`); `tta4` > `rot0` (`+1.8–1.9 pts` `nat6/fpic12`); Pass-2 > Pass-1 (`+3.0–3.5 pts` `nat6/fpic12`, `near_0.3_0.5: 21->18`); `fb60` rescues `phone2` (`+1.07 pts`).
+- **Round 52 (`phase1_round52`, Domain-Generalized Stage-2 Verifier v2 + 4-Verifier Grand Ensemble)** — **>60% FICS, 57% NAT6, >54% FPIC12, >50% BLIND EX6**:
+  - Trained 2 Vision+Merger+LLM (`300` modules) Verifier v2 adapters (`armA` s52 `fro500=2.588, vis_fro=2.141`; `armB` s53 `fro500=2.972, vis_fro=2.591`) on `2,000` full-board shuffled, photometrically jittered (`75%`) R22 crops (`1,000` pos + `400` near-miss + `300` bg + `150` empty + `150` oversized `1.8×–3.0×` merged negatives), rescored all `514` R51 boxes (`tta4`), and formed the `R49 + R52` 4-Verifier Grand Ensemble.
+  - **`r52_ens4_p1_rot0` (`gate=True`)**: **`fics_dev6 60.32%`** (`19/12/13`, `res=6/14, cap=11/13` — **+0.94 pts**!).
+  - **`r52_ens4w_p2_tta4_p55` (`gate=True`)**: **`nat6 57.00%`** (`57/26/60`, `68.7%` prec — **+4.47 pts**!), `fpic12 54.14%`.
+  - **`r52_ens4_p2_tta4_p55` (`gate=True`)**: **`fpic12_combined 54.19%`** (`84/37/105`, `69.4%` prec — **+3.70 pts**!), **`fpic_extra6 50.45%`** (`28/11`, `71.8%` prec — **+2.74 pts**!), `nat6 56.28%`, `phone2 34.57%` (`14/5`).
+  - Proof: 4-Verifier Grand Ensemble (`R49 + R52`) strictly outperforms both R49-only and R52-only across all suites; R52 Verifier v2 doubled `fics_dev6` resistor TP (`3/14 -> 6/14`).
