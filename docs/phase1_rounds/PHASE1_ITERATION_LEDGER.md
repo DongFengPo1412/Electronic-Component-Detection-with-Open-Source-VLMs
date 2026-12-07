@@ -107,3 +107,8 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`r53_u10_ens4_p1_rot0` (`gate=True`)**: **`fics_dev6 60.61%`** (**`20/14/12`**, `<48=7/15` — **+0.29 pts**!).
   - **All-Time Recall Records (`gate=True`)**: `r53_u10_ens4_p2_tta4` hit **`nat6 TP=61/117`** (`cap=19/39, res=37/61`) and **`fpic12 TP=91/189`**; `r53_u10_ens4w_p2_tta4_p55` hit **`ex6 <48=18/50`** (`nat6 56.86%`, `fics 58.18%`, `fpic12 53.33%`).
   - Finding: `z_new` boxes need a stricter confidence gate (`P_z > P_u8`) to keep the `+4–5` TPs without the `+13` FPs on `fpic12`.
+- **Round 54 (`phase1_round54`, Recall-First Domain-Generalized Stage-2 Refiner v2 + `4×4` Grand Pipeline)** — **64.52% FICS, 59.63% NAT6, 56.47% FPIC12, 51.20% BLIND EX6**:
+  - Trained 2 Vision+Merger+LLM (`300` modules) Refiner v2 adapters (`armA` s54 `fro400=2.381, vis_fro=1.803`; `armB` s55 `fro400=2.441, vis_fro=1.829`) on `1,600` recall-first R22 crops (`80%` pos with `2×` `<40px` focus + `75%` photometric aug), doubling valid refinements (`677+551` vs R50 `373+261`), rescored `1,058` new boxes (`4-Ver TTA4`), and formed the `4-Refiner × 4-Verifier` (`R50+R54 × R49+R52`) Grand Pipeline.
+  - **`r54_grand4x4_u10_p2_asym70` (`gate=True`)**: **`fics_dev6 64.52%`** (`20/10/12`, **+3.91 pts**!), **`nat6 59.63%`** (`65/36/52`, `cap=19/39, res=40/61` — **+2.63 pts**!), `fpic12 55.91%` (`97/61/92`), `ex6 <48=20/50`, `phone2 34.88%`.
+  - **`r54_grand4x4_u8_p2_p55` (`gate=True`)**: **`fpic12_combined 56.47%`** (`96/55/93` — **+2.28 pts**!), **`fpic_extra6 51.20%`** (`32/21`, `<48=20/50` — **+0.75 pts**!), `nat6 59.53%`, `fics 62.30%`.
+  - **Max-Recall Check (`r54_ref2_u10_p2_tta4`)**: `nat6 TP=71/117` (`60.7%` recall), `fpic12 TP=103/189` (`54.5%` recall).
