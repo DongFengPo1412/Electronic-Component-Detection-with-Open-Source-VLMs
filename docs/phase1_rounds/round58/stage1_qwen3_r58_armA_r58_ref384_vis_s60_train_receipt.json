@@ -1,0 +1,22 @@
+{
+  "arm": "armA_r58_ref384_vis_s60",
+  "seed": 60,
+  "merged_visual_tokens": 144,
+  "train_crops": 1600,
+  "expected_vis_modules": 104,
+  "vis_nonzero_grads_step1": 104,
+  "base_quantized_weights_unchanged": true,
+  "wall_seconds": 1320.2,
+  "peak_cuda_allocated_mib": 3266.7,
+  "saved_checkpoints": {
+    "step_400": {
+      "step": 400,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round58-20261129\\adapters\\qwen3_r58_armA_r58_ref384_vis_s60_step400",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round58-20261129\\adapters\\qwen3_r58_armA_r58_ref384_vis_s60_step400\\adapter_model.safetensors",
+      "weights_sha256": "b8ccaed278f28a39e47a80914acd4b90051d22d97e0b8b8c9094cf5f67e9ff42",
+      "config_sha256": "c20706d6145a75035478f5de2b77b311faba71e2106e2cf1036748ba2c399eae",
+      "deltaW_fro": 2.45855,
+      "visual_deltaW_fro": 1.86275
+    }
+  }
+}
