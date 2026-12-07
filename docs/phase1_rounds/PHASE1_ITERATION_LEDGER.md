@@ -102,3 +102,8 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`r52_ens4w_p2_tta4_p55` (`gate=True`)**: **`nat6 57.00%`** (`57/26/60`, `68.7%` prec — **+4.47 pts**!), `fpic12 54.14%`.
   - **`r52_ens4_p2_tta4_p55` (`gate=True`)**: **`fpic12_combined 54.19%`** (`84/37/105`, `69.4%` prec — **+3.70 pts**!), **`fpic_extra6 50.45%`** (`28/11`, `71.8%` prec — **+2.74 pts**!), `nat6 56.28%`, `phone2 34.57%` (`14/5`).
   - Proof: 4-Verifier Grand Ensemble (`R49 + R52`) strictly outperforms both R49-only and R52-only across all suites; R52 Verifier v2 doubled `fics_dev6` resistor TP (`3/14 -> 6/14`).
+- **Round 53 (`phase1_round53`, Pure-VLM `3×3` Nine-Tile `2.4×` Ultra-Zoom `320->768` + Incremental Stage-2)** — **60.61% FICS RECORD & ALL-TIME RECALL HIGHS**:
+  - Ran `r22` (`585` boxes) and `r27` (`592` boxes) on `180` `3×3` `320->768` tiles (`t_vis=576`), extracted `323` net-new boxes (`max_IoU < 0.55` vs `union8`), and ran R50 Refiners (`P1+P2`) + 4-Verifier Grand Ensemble (`4-rot TTA`) on those `347` unique boxes.
+  - **`r53_u10_ens4_p1_rot0` (`gate=True`)**: **`fics_dev6 60.61%`** (**`20/14/12`**, `<48=7/15` — **+0.29 pts**!).
+  - **All-Time Recall Records (`gate=True`)**: `r53_u10_ens4_p2_tta4` hit **`nat6 TP=61/117`** (`cap=19/39, res=37/61`) and **`fpic12 TP=91/189`**; `r53_u10_ens4w_p2_tta4_p55` hit **`ex6 <48=18/50`** (`nat6 56.86%`, `fics 58.18%`, `fpic12 53.33%`).
+  - Finding: `z_new` boxes need a stricter confidence gate (`P_z > P_u8`) to keep the `+4–5` TPs without the `+13` FPs on `fpic12`.
