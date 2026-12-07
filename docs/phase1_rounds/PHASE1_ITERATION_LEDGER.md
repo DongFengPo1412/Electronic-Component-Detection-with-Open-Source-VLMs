@@ -121,3 +121,8 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - Scored all `459` tiny (`<42px`) `P2`-final boxes across all 6 frozen verifiers (`4-rot TTA`, `4946.9s`) at `1.8× / 56px` macro zoom.
   - **`r56_dual50_ens4_u10_p50` (`gate=True`)**: **`fics_dev6 64.62%`** (**`21/12/11`**, `<48=8/15` — **+0.10 pts**!).
   - **Negative Result on Uncalibrated Test-Time Crop Scale Shift**: `1.8×/56px` (`macro_only` & `dual50`) degraded `nat6` (`62.86% -> 60.29%/61.39%`) and `fpic12` (`59.33% -> 57.86%`) because all 6 verifiers were trained strictly at `2.5× / 96px`; `r56_std_ens6bal_u10_a65` hit `fpic12 TP=100/189` (`56.82%`).
+- **Round 57 (`phase1_round57`, High-Res `384×384` `144`-Token Verifier v4 + Multi-Res `8×4` Grand Ensemble)** — **54.40% BLIND EX6 RECORD & STRONGEST 4-SUITE BALANCE**:
+  - Trained 2 Vision+Merger+LLM (`300` modules) `@384px` (`144` visual tokens) Verifier v4 arms (`armA` s58 `fro500=2.457, vis_fro=1.911`; `armB` s59 `fro500=2.576, vis_fro=2.030`, `3243.4 MiB`) on `2,000` crops (30% mined / 70% synthetic), rescored `1,075` unique `P2`-final boxes (`4-rot TTA`), and fused with `@256px` verifiers (`R49+R52+R55`).
+  - **`r57_v384_u8_p55` (`gate=True`)**: **`fpic_extra6 54.40%`** (**`34/19`**, `<48=20/50` — **+0.62 pts**!), `fics 62.30%`, `nat6 59.51%`, `fpic12 57.58%`.
+  - **`r57_ens8_u8_p52` (`gate=True`, Multi-Res `8-Ver × 4-Ref`)**: `fics 63.33%` (`19/9`), `nat6 62.56%` (`66/28`), `fpic12 59.10%` (`99/47`), `ex6 53.23%` (`33/19, <48=21/50`), `phone2 33.33%` (`14/8`).
+  - Recall check (`r57_v384_u10_p50_a65`): `nat6 TP=68/117`, `fpic12 TP=102/189`.
