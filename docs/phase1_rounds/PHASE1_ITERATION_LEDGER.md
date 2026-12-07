@@ -117,3 +117,7 @@ All rounds below follow pre-GT SHA-256 locking (`gt_read_during_inference: false
   - **`r55_ens6_u10_p2_asym70` (`gate=True`)**: **`nat6 62.86%`** (`66/27/51`, `71.0%` prec, `cap=21/39`, `near_0.3_0.5: 15->9` — **+3.23 pts**!), `fpic12 58.86%` (`98/46/91`), `ex6 52.03%`, `fics 62.07%`.
   - **`r55_ens6_u8_p2_p55` (`gate=True`)**: **`fpic12_combined 59.33%`** (`97/41/92`, `70.3%` prec — **+2.86 pts**!), **`fpic_extra6 53.78%`** (`32/15`, `<48=20/50` — **+2.58 pts**!), `nat6 62.50%`, `fics 62.07%`.
   - **`r55_ver3_u10_p2_asym70` (v3 alone)**: `nat6 61.14%` (`59/17/58`, `77.6%` prec, `near_0.3_0.5=6`), `fpic12 56.86%` (`87/30`).
+- **Round 56 (`phase1_round56`, Zero-Training `1.8×/56px` Macro-Zoom & Operating-Point Audit)** — **64.62% FICS RECORD + MACRO-ZOOM SCALE FINDING**:
+  - Scored all `459` tiny (`<42px`) `P2`-final boxes across all 6 frozen verifiers (`4-rot TTA`, `4946.9s`) at `1.8× / 56px` macro zoom.
+  - **`r56_dual50_ens4_u10_p50` (`gate=True`)**: **`fics_dev6 64.62%`** (**`21/12/11`**, `<48=8/15` — **+0.10 pts**!).
+  - **Negative Result on Uncalibrated Test-Time Crop Scale Shift**: `1.8×/56px` (`macro_only` & `dual50`) degraded `nat6` (`62.86% -> 60.29%/61.39%`) and `fpic12` (`59.33% -> 57.86%`) because all 6 verifiers were trained strictly at `2.5× / 96px`; `r56_std_ens6bal_u10_a65` hit `fpic12 TP=100/189` (`56.82%`).
