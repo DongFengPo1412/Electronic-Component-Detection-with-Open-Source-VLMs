@@ -1,0 +1,74 @@
+{
+  "r63_tta8_obj_veronly_u14": {
+    "fics_dev6": 45,
+    "nat6": 152,
+    "fpic_extra6": 114,
+    "phone2": 48
+  },
+  "r63_tta8_obj_verref_u14": {
+    "fics_dev6": 44,
+    "nat6": 155,
+    "fpic_extra6": 111,
+    "phone2": 47
+  },
+  "r63_tta8_tribal_u10_p52_a68": {
+    "fics_dev6": 44,
+    "nat6": 136,
+    "fpic_extra6": 96,
+    "phone2": 44
+  },
+  "r63_tta8_tribal_u8_p55": {
+    "fics_dev6": 43,
+    "nat6": 138,
+    "fpic_extra6": 77,
+    "phone2": 38
+  },
+  "r63_tta8_tribal_u14_p52_a68_r62": {
+    "fics_dev6": 44,
+    "nat6": 153,
+    "fpic_extra6": 110,
+    "phone2": 48
+  },
+  "r63_tta8_tribal_u14_hr_p50": {
+    "fics_dev6": 46,
+    "nat6": 155,
+    "fpic_extra6": 111,
+    "phone2": 52
+  },
+  "r63_tta8_trispec_u14_p52": {
+    "fics_dev6": 44,
+    "nat6": 154,
+    "fpic_extra6": 108,
+    "phone2": 49
+  },
+  "r63_tta8_trispec_u14_hr_p48": {
+    "fics_dev6": 45,
+    "nat6": 152,
+    "fpic_extra6": 105,
+    "phone2": 52
+  },
+  "r63_tta12_tribal_u14_p52": {
+    "fics_dev6": 47,
+    "nat6": 159,
+    "fpic_extra6": 104,
+    "phone2": 48
+  },
+  "r63_tta12_tribal_u14_hr_p48": {
+    "fics_dev6": 48,
+    "nat6": 156,
+    "fpic_extra6": 107,
+    "phone2": 52
+  },
+  "r63_tta12_trispec_u14_p52": {
+    "fics_dev6": 48,
+    "nat6": 160,
+    "fpic_extra6": 104,
+    "phone2": 49
+  },
+  "r63_tta8_joint_tribal_u14_p46": {
+    "fics_dev6": 30,
+    "nat6": 109,
+    "fpic_extra6": 60,
+    "phone2": 20
+  }
+}
