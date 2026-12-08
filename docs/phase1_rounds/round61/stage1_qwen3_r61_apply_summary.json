@@ -1,0 +1,74 @@
+{
+  "r61_v5_u10_v3_p48_a65": {
+    "fics_dev6": 26,
+    "nat6": 92,
+    "fpic_extra6": 41,
+    "phone2": 24
+  },
+  "r61_v5_u14_v3_p48_a65_r58": {
+    "fics_dev6": 26,
+    "nat6": 100,
+    "fpic_extra6": 46,
+    "phone2": 24
+  },
+  "r61_ver384x4_u10_v3_p48_a65": {
+    "fics_dev6": 29,
+    "nat6": 101,
+    "fpic_extra6": 54,
+    "phone2": 24
+  },
+  "r61_ver384x4_u14_v3_p48_a65_r58": {
+    "fics_dev6": 29,
+    "nat6": 110,
+    "fpic_extra6": 57,
+    "phone2": 24
+  },
+  "r61_ens10_u10_v3_p48_a65": {
+    "fics_dev6": 31,
+    "nat6": 105,
+    "fpic_extra6": 55,
+    "phone2": 24
+  },
+  "r61_ens10_u10_v2_u8only_p52": {
+    "fics_dev6": 32,
+    "nat6": 104,
+    "fpic_extra6": 49,
+    "phone2": 22
+  },
+  "r61_ens10_u14_v3_p48_a65_r58": {
+    "fics_dev6": 31,
+    "nat6": 111,
+    "fpic_extra6": 58,
+    "phone2": 24
+  },
+  "r61_ens10hr_u10_v3_p46_a62": {
+    "fics_dev6": 31,
+    "nat6": 105,
+    "fpic_extra6": 57,
+    "phone2": 24
+  },
+  "r61_ens10hr_u14_v3_p48_a65_r58": {
+    "fics_dev6": 31,
+    "nat6": 111,
+    "fpic_extra6": 58,
+    "phone2": 24
+  },
+  "r61_ens10hr_u14_v4_p45_a60_r55": {
+    "fics_dev6": 31,
+    "nat6": 110,
+    "fpic_extra6": 61,
+    "phone2": 24
+  },
+  "r61_ens10hr_u14_v3_p46_a62_r55": {
+    "fics_dev6": 31,
+    "nat6": 112,
+    "fpic_extra6": 60,
+    "phone2": 24
+  },
+  "r61_ens10hr_u8only_v3_p50": {
+    "fics_dev6": 30,
+    "nat6": 102,
+    "fpic_extra6": 49,
+    "phone2": 24
+  }
+}
