@@ -1,0 +1,26 @@
+{
+  "arm": "armA_r65_ver384_kd_s70",
+  "seed": 70,
+  "merged_visual_tokens": 144,
+  "train_crops": 2200,
+  "kd_temp": 2.0,
+  "alpha_ce": 0.55,
+  "alpha_kd": 0.45,
+  "expected_vis_modules": 104,
+  "vis_nonzero_grads_step1": 104,
+  "init_adapter_sha256": "3c825e41c88eda36fe289e82cf1cc5df112cccd232b95a764dadf1c11d7899fa",
+  "base_quantized_weights_unchanged": true,
+  "wall_seconds": 2888.204,
+  "peak_cuda_allocated_mib": 3219.2,
+  "saved_checkpoints": {
+    "step_550": {
+      "step": 550,
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round65-20261129\\adapters\\qwen3_r65_armA_r65_ver384_kd_s70_step550",
+      "weights_file": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round65-20261129\\adapters\\qwen3_r65_armA_r65_ver384_kd_s70_step550\\adapter_model.safetensors",
+      "weights_sha256": "b34db6e6b6b96e29e98f1896debb22bf05fc62fe7366749238211d091ba3a6dc",
+      "config_sha256": "c20706d6145a75035478f5de2b77b311faba71e2106e2cf1036748ba2c399eae",
+      "deltaW_fro": 2.85047,
+      "visual_deltaW_fro": 2.44076
+    }
+  }
+}
