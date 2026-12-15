@@ -1,0 +1,77 @@
+{
+  "round": "phase1_round76",
+  "seed": 76,
+  "objective": "Track A: Qwen3 448px lossless-vision Crop7-v3 (1080 crops, context=1.8) + Track B: Qwen2 600-tile Stage-1 + frozen qwen2_crop7_v2",
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "train_pool_sides": 19,
+  "crop7_v3_train": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\corpus\\crop7_v3_train_1080.json",
+    "sha256": "7f6feeb393788ec1bb10a4046ec688ddb9fb7d15a299b54c744bec98b8708763",
+    "stats": {
+      "total": 1080,
+      "out_size": 448,
+      "context_scale": 1.8,
+      "min_side": 96.0,
+      "class_counts": {
+        "background": 220,
+        "capacitor": 220,
+        "diode": 120,
+        "ic": 120,
+        "inductor": 80,
+        "resistor": 220,
+        "transistor": 100
+      },
+      "family_counts": {
+        "FICS_KIN_IBM36_S21_S22_S23": 178,
+        "FICS_KIN_LATTICE_ISPLSI_S14_S15": 270,
+        "FICS_KIN_TRACO_TES2N_S27_S28_S29": 54,
+        "FICS_UNIQ_S18": 66,
+        "FICS_UNIQ_S25": 145,
+        "FICS_UNIQ_S26": 296,
+        "FICS_UNIQ_S8": 71
+      }
+    }
+  },
+  "r76_q3_eval_inputs_only": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\corpus\\r76_q3_eval_inputs_only.json",
+    "sha256": "9fd6e2572ca8f4ce540a64a87566a5445b1be61b4fefae77c3cd9eee9ffccbcb",
+    "proposals": 113,
+    "diag": 141,
+    "gt_included": false
+  },
+  "qwen2_s1_train_600_source": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\corpus\\q3_s1_train_600.json",
+    "sha256": "ee97af3db18294362d9dbf8ce95ccf344fc00e4466dd986856d31bd53e0d4b81"
+  },
+  "r75_q3_s1_600_proposals_source": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\raw\\r75_qwen3_s1_600_proposals.json",
+    "sha256": "11c247a1f8359c91c12148e136bdc6efbfbb44a6ee79f94ef1e8eadebc8e1e3b"
+  },
+  "r74_qwen2_crop7_v2_adapter": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\adapters\\qwen2_crop7_v2",
+  "arms": [
+    "qwen3_r76_s1_600_crop7v3_pure",
+    "qwen2_r76_s1_600",
+    "qwen2_r76_s1_600_2stage_pure"
+  ],
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "ed3ba402139b349a150ec3f82109ffb86a887758658edd9992211d014c64fb59",
+    "calls.jsonl": "1e440845ef4aac10e8b2fdb0b2a0f5c9ec590c5383760e155f402dacdfad92d3",
+    "predictions.jsonl": "eb84c1ac6b39bcfefe196ecc35491c01ca658226a96746a69f392a36ce86a67e",
+    "results.csv": "cfc149a18ea11274e2ec9c4017733e17e1c221c6110b2314c23848500a7b936f",
+    "costs.csv": "05f193e23ffb5d4e50dd75b2152b1c73619508ed2fa708bf7be8a5b36d5ad189",
+    "matches.csv": "da7b79f165b7c66cb292885a99b1c22f14d2bcffc93c1302652c90084cc0d328",
+    "crop7v3_qwen3_diag_r76.json": "4d622c5892d00abb0792476177ccd130a44b7abc702f3c0112edc983eb880cff",
+    "r76_summary.json": "6a0469dbae7be281cb46256928fb97589a0aa666af98cb156c6f2a7ebdda25e7",
+    "handoff.md": "44fc5c1a20b99fec93632e6c26becb394a31441dbe5332d2e6b5562b87a993c2"
+  }
+}

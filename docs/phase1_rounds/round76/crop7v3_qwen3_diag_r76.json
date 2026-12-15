@@ -1,0 +1,116 @@
+{
+  "schema_version": "r76_crop7v3_diag_v1",
+  "qwen3_crop7_v3": {
+    "total_crops": 141,
+    "accuracy_7way": 0.8582,
+    "hits_7way": "121/141",
+    "component_macro_f1_6cls": 0.5542,
+    "background_specificity": 0.9667,
+    "parse_fail": 0,
+    "per_class": {
+      "capacitor": {
+        "gt": 42,
+        "pred": 40,
+        "tp": 37,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.925,
+        "recall": 0.880952,
+        "f1": 0.902439
+      },
+      "resistor": {
+        "gt": 47,
+        "pred": 49,
+        "tp": 44,
+        "fp": 5,
+        "fn": 3,
+        "precision": 0.897959,
+        "recall": 0.93617,
+        "f1": 0.916667
+      },
+      "inductor": {
+        "gt": 3,
+        "pred": 9,
+        "tp": 1,
+        "fp": 8,
+        "fn": 2,
+        "precision": 0.111111,
+        "recall": 0.333333,
+        "f1": 0.166667
+      },
+      "diode": {
+        "gt": 9,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.555556,
+        "f1": 0.714286
+      },
+      "transistor": {
+        "gt": 2,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ic": {
+        "gt": 8,
+        "pred": 8,
+        "tp": 5,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1": 0.625
+      },
+      "background": {
+        "gt": 30,
+        "pred": 29,
+        "tp": 29,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.966667,
+        "f1": 0.983051
+      }
+    },
+    "confusion": {
+      "capacitor": {
+        "inductor": 3,
+        "capacitor": 37,
+        "resistor": 2
+      },
+      "resistor": {
+        "resistor": 44,
+        "inductor": 2,
+        "capacitor": 1
+      },
+      "inductor": {
+        "capacitor": 2,
+        "inductor": 1
+      },
+      "diode": {
+        "diode": 5,
+        "resistor": 2,
+        "ic": 1,
+        "transistor": 1
+      },
+      "transistor": {
+        "ic": 2
+      },
+      "ic": {
+        "inductor": 3,
+        "ic": 5
+      },
+      "background": {
+        "background": 29,
+        "resistor": 1
+      }
+    }
+  }
+}

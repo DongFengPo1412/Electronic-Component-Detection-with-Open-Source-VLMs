@@ -1,0 +1,2 @@
+round,arm,model_name,mode,scope,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,iou75_tp,iou75_f1,geom_1to1_tp,dual_match_exact,calls,trunc_count,patch_embed_float_calls
+phase1_round71,qwen2_r71_native_sft,Qwen2-VL-2B-Instruct,T,s20_front,111,10,136,101,0.068493,0.09009,0.077821,0.052547,2,0.015564,27,True,35,18,35

@@ -1,0 +1,4 @@
+phase,calls,wall_s,peak_vram_mib
+r84_v4_rot4_infer,2428,566.708,5192.6
+r84_crop7v5_train,1680,3978.838,5415.8
+r84_v5_rot4_infer,2428,689.268,5650.8

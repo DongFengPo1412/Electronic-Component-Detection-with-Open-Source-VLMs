@@ -1,0 +1,5 @@
+round,arm,train_wall_s,train_peak_vram_mib,loss_first,loss_last,infer_calls,infer_gpu_s,infer_peak_vram_mib
+phase1_round73,qwen3_crop7,1478.703,3124.8,0.8722,0.0908,260,230.248,4155.5
+phase1_round73,qwen2_crop7,1415.365,5284.5,1.4012,0.1548,287,233.487,4371.0
+phase1_round73,ds_crop7,862.265,5088.5,2.0783,0.0557,141,81.785,4015.2
+phase1_round73,ds_l3_grid4x4,798.066,5118.2,1.026,0.1017,28,26.018,4020.4

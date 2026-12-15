@@ -1,0 +1,74 @@
+{
+  "r67_fast_tierS_r62rot0_v9_rot0": {
+    "fics_dev6": 13,
+    "nat6": 68,
+    "fpic_extra6": 36,
+    "phone2": 21
+  },
+  "r67_fast_tierS_r62rot0_v9_tta4": {
+    "fics_dev6": 11,
+    "nat6": 64,
+    "fpic_extra6": 27,
+    "phone2": 18
+  },
+  "r67_fast_tierS2_dualref0_v9_tta2": {
+    "fics_dev6": 12,
+    "nat6": 67,
+    "fpic_extra6": 27,
+    "phone2": 19
+  },
+  "r67_fast_tierM_med10_v9_tta4": {
+    "fics_dev6": 17,
+    "nat6": 74,
+    "fpic_extra6": 26,
+    "phone2": 18
+  },
+  "r67_v9_only_u14_v3_rot0": {
+    "fics_dev6": 15,
+    "nat6": 91,
+    "fpic_extra6": 47,
+    "phone2": 25
+  },
+  "r67_v9_only_u14_v3_p48": {
+    "fics_dev6": 15,
+    "nat6": 84,
+    "fpic_extra6": 34,
+    "phone2": 21
+  },
+  "r67_v9_plus_v6_u14_v3_p48": {
+    "fics_dev6": 26,
+    "nat6": 100,
+    "fpic_extra6": 47,
+    "phone2": 26
+  },
+  "r67_ens12v9_u8_v2_p52": {
+    "fics_dev6": 30,
+    "nat6": 106,
+    "fpic_extra6": 51,
+    "phone2": 22
+  },
+  "r67_ens14hr_u8only_v3_p50": {
+    "fics_dev6": 30,
+    "nat6": 102,
+    "fpic_extra6": 52,
+    "phone2": 23
+  },
+  "r67_ens14all_u14_v3_p48_a65_r58": {
+    "fics_dev6": 30,
+    "nat6": 114,
+    "fpic_extra6": 61,
+    "phone2": 24
+  },
+  "r67_ens14hr_distinct12_u14_v4": {
+    "fics_dev6": 34,
+    "nat6": 116,
+    "fpic_extra6": 66,
+    "phone2": 25
+  },
+  "r67_ens14hr_distinct12_u16strict_v3": {
+    "fics_dev6": 31,
+    "nat6": 115,
+    "fpic_extra6": 61,
+    "phone2": 26
+  }
+}

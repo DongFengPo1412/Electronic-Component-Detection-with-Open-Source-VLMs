@@ -1,0 +1,349 @@
+{
+  "schema_version": "r74_crop7v2_diag_v1",
+  "models": {
+    "qwen3_crop7_v2": {
+      "total_crops": 141,
+      "accuracy_7way": 0.695,
+      "hits_7way": "98/141",
+      "component_macro_f1_6cls": 0.6016,
+      "background_specificity": 0.9667,
+      "parse_fail": 0,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 18,
+          "tp": 17,
+          "fp": 25,
+          "fn": 25,
+          "precision": 0.404762,
+          "recall": 0.404762,
+          "f1": 0.404762
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 66,
+          "tp": 39,
+          "fp": 8,
+          "fn": 8,
+          "precision": 0.829787,
+          "recall": 0.829787,
+          "f1": 0.829787
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 13,
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 3,
+          "tp": 3,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.333333,
+          "recall": 0.333333,
+          "f1": 0.333333
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 3,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 9,
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "background": {
+          "gt": 30,
+          "pred": 29,
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.966667,
+          "recall": 0.966667,
+          "f1": 0.966667
+        }
+      },
+      "confusion": {
+        "capacitor": {
+          "capacitor": 17,
+          "resistor": 21,
+          "inductor": 4
+        },
+        "resistor": {
+          "resistor": 39,
+          "inductor": 7,
+          "capacitor": 1
+        },
+        "inductor": {
+          "inductor": 2,
+          "resistor": 1
+        },
+        "diode": {
+          "resistor": 3,
+          "diode": 3,
+          "transistor": 2,
+          "ic": 1
+        },
+        "transistor": {
+          "ic": 1,
+          "transistor": 1
+        },
+        "ic": {
+          "resistor": 1,
+          "ic": 7
+        },
+        "background": {
+          "background": 29,
+          "resistor": 1
+        }
+      }
+    },
+    "qwen2_crop7_v2": {
+      "total_crops": 141,
+      "accuracy_7way": 0.7518,
+      "hits_7way": "106/141",
+      "component_macro_f1_6cls": 0.59,
+      "background_specificity": 0.9,
+      "parse_fail": 0,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 54,
+          "tp": 39,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.928571,
+          "recall": 0.928571,
+          "f1": 0.928571
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 42,
+          "tp": 32,
+          "fp": 15,
+          "fn": 15,
+          "precision": 0.680851,
+          "recall": 0.680851,
+          "f1": 0.680851
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 6,
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.333333,
+          "recall": 0.333333,
+          "f1": 0.333333
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 3,
+          "tp": 2,
+          "fp": 7,
+          "fn": 7,
+          "precision": 0.222222,
+          "recall": 0.222222,
+          "f1": 0.222222
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 6,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 3,
+          "tp": 3,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.375,
+          "recall": 0.375,
+          "f1": 0.375
+        },
+        "background": {
+          "gt": 30,
+          "pred": 27,
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        }
+      },
+      "confusion": {
+        "capacitor": {
+          "capacitor": 39,
+          "resistor": 3
+        },
+        "resistor": {
+          "resistor": 32,
+          "capacitor": 12,
+          "inductor": 2,
+          "transistor": 1
+        },
+        "inductor": {
+          "capacitor": 2,
+          "inductor": 1
+        },
+        "diode": {
+          "diode": 2,
+          "resistor": 3,
+          "inductor": 2,
+          "transistor": 2
+        },
+        "transistor": {
+          "transistor": 2
+        },
+        "ic": {
+          "resistor": 2,
+          "diode": 1,
+          "inductor": 1,
+          "ic": 3,
+          "transistor": 1
+        },
+        "background": {
+          "background": 27,
+          "resistor": 2,
+          "capacitor": 1
+        }
+      }
+    },
+    "deepseek_crop7_v2": {
+      "total_crops": 141,
+      "accuracy_7way": 0.8085,
+      "hits_7way": "114/141",
+      "component_macro_f1_6cls": 0.6994,
+      "background_specificity": 0.9,
+      "parse_fail": 0,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 32,
+          "tp": 32,
+          "fp": 10,
+          "fn": 10,
+          "precision": 0.761905,
+          "recall": 0.761905,
+          "f1": 0.761905
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 51,
+          "tp": 40,
+          "fp": 7,
+          "fn": 7,
+          "precision": 0.851064,
+          "recall": 0.851064,
+          "f1": 0.851064
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 3,
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 16,
+          "tp": 6,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 7,
+          "tp": 6,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "background": {
+          "gt": 30,
+          "pred": 27,
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        }
+      },
+      "confusion": {
+        "capacitor": {
+          "resistor": 9,
+          "capacitor": 32,
+          "diode": 1
+        },
+        "resistor": {
+          "resistor": 40,
+          "diode": 6,
+          "inductor": 1
+        },
+        "inductor": {
+          "inductor": 2,
+          "resistor": 1
+        },
+        "diode": {
+          "diode": 6,
+          "transistor": 3
+        },
+        "transistor": {
+          "ic": 1,
+          "transistor": 1
+        },
+        "ic": {
+          "resistor": 1,
+          "ic": 6,
+          "transistor": 1
+        },
+        "background": {
+          "background": 27,
+          "diode": 3
+        }
+      }
+    }
+  }
+}

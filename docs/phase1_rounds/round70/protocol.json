@@ -1,0 +1,123 @@
+{
+  "schema_version": "r70_protocol_v1",
+  "round": "phase1_round70",
+  "track": "TableA_W_6Board_Calibration_And_DeepSeek_L1_L2",
+  "hypotheses": {
+    "H1_TableA_W_roi": "Complete all 3 base VLMs on 6-family DSLR_DEV_6FAM W_roi (583 GT, max_new_tokens=1024) for fair Table A W-mode comparison.",
+    "H2_Qwen3_Compact1024": "Compact single-line JSON + max_new_tokens=1024 on s20_front T_768 (35 tiles) eliminates R69's 65.7% truncation on s20_front and recovers FN boxes.",
+    "H3_Qwen2_576Tok_JSON": "Capping Qwen2 max_pixels=451584 (576 visual tokens matching Qwen3 & DeepSeek) + compact JSON eliminates WDDM shared-memory spill (cutting >40s/tile) and tests whether JSON breaks R69's 1-box-6-labels collapse.",
+    "H4_DeepSeek_Boundary": "Establish whether DeepSeek-VL-1.3B-Chat responds to 1-shot JSON / <|ref|><|det|> prompts on 10 dense tiles and quantify its L1 presence & L2 flip-quadrant spatial ceiling."
+  },
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s24",
+      "s31",
+      "s31_front"
+    ],
+    "sealed_opened": false
+  },
+  "models": {
+    "Qwen2-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen2-VL-2B-Instruct",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\Qwen--Qwen2-VL-2B-Instruct\\snapshots\\master",
+      "overlay": null,
+      "runtime_transformers": "4.46.3",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 3988609112,
+          "sha256": "994ac2b03f97de8bc647d0fe5eba2e4b632b3e28dc03574c29bdfc36cf47e1b9"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 429441656,
+          "sha256": "92540d8353c8d226a589a3b179bdb33851c970ee2cc2ac7ba035f79425e7b833"
+        }
+      ]
+    },
+    "DeepSeek-VL-1.3B-Chat": {
+      "hf_id": "deepseek-ai/deepseek-vl-1.3b-chat",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\deepseek-ai--deepseek-vl-1.3b-chat\\snapshots\\master",
+      "overlay": "C:\\workspace\\Electronic-Component-Detection-with-Open-Source-VLMs\\src\\deepseek_vl",
+      "runtime_transformers": "4.46.3",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 3950537560,
+          "sha256": "b1c382c6dcecbc3e17c1648253e5086523626719e05e52e905fbfd113694e65e"
+        }
+      ]
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\models\\Qwen--Qwen3-VL-2B-Instruct\\89644892e4d85e24eaac8bacfd4f463576704203",
+      "overlay": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\dependency-overlay",
+      "runtime_transformers": "4.57.6",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 4255140312,
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      ]
+    }
+  },
+  "prompts": {
+    "w_roi_prompts": {
+      "Qwen2-VL-2B-Instruct": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "DeepSeek-VL-1.3B-Chat": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "Qwen3-VL-2B-Instruct": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible."
+    },
+    "compact_t768_prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a single-line compact JSON array with NO markdown fences and NO whitespace indentation: [{\"bbox_2d\":[x1,y1,x2,y2],\"label\":\"class_name\"}] with integer coordinates in [0,1000], or [] if none.",
+    "deepseek_1shot_json": "Detect electronic components in this PCB tile (classes: capacitor, resistor, inductor, diode, transistor, ic). Follow this exact JSON output format:\nExample: [{\"bbox_2d\": [120, 340, 210, 405], \"label\": \"resistor\"}, {\"bbox_2d\": [500, 100, 680, 290], \"label\": \"ic\"}]\nNow analyze the given image and output ONLY a valid JSON array with integer coordinates in [0, 1000], or []:",
+    "deepseek_ref_det": "Detect all electronic components (capacitor, resistor, inductor, diode, transistor, ic) in this PCB image. Locate each component with grounding tags strictly in this format: <|ref|>class_name<|/ref|><|det|>[[x1,y1,x2,y2]]<|/det|> using integer coordinates in [0,1000].",
+    "l1_presence_template": "Does this PCB image contain any {cls}? Answer with a single word: Yes or No.",
+    "l2_quadrant_template": "In which quadrant is the {cls} located? Answer strictly one of: top-left, top-right, bottom-left, bottom-right, or none."
+  },
+  "call_budgets": {
+    "qwen3": {
+      "w_roi": 6,
+      "s20_t768_compact1024": 35,
+      "total": 41
+    },
+    "qwen2": {
+      "w_roi": 6,
+      "s20_t768_576tok_json": 35,
+      "total": 41
+    },
+    "deepseek": {
+      "w_roi": 6,
+      "dense10_probe": 20,
+      "l1_presence": 28,
+      "l2_quadrant": 28,
+      "total": 82
+    }
+  },
+  "artifacts": {
+    "inputs_only_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round70-20261213\\r70_inputs_only.json",
+    "sealed_gt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round70-20261213\\sealed_gt\\r70_gt_sealed.json"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "r69_parser_addendum.json": "36710d17b3a0c339a98b4c9e81faeecb6d92f0efcc62b5825294059abbba0a37",
+    "pre_gt_lock.json": "a2173d30e32636729c46251fddb2346e94bbaf73d4ebf6b0bbb2c46afa55a09b",
+    "calls.jsonl": "5cc621c3ca18796609bf7b75096934398c1ba5da37ea8ac39cd62630081d9fa0",
+    "predictions.jsonl": "d5a9ab562d6543952fb1f1e22e3ce8bd2df6abccb115b4cd8fc629f5b140a4fe",
+    "results.csv": "1f57f62294d2d21c47f74f7e631aa67078b30daa05b6a15f95c59cf185ecd83d",
+    "costs.csv": "defbd405049ac6fd948ce99866c0d071f982c449e2cd4be559d283d59750efc7",
+    "matches.csv": "7736fb17184348d2292bba7cfb81f8df6c5d81335f93a0a01bc81bd6e5df9f6d",
+    "deepseek_boundary_probe.json": "2c0043f44e884c694abd9d0c47cc8c22c97cce6a8f4dc3942c2e1e53945dc2fc",
+    "r70_summary.json": "d3674c9750c5574551f5382741bd57c0175768b79563f660eb96988869501c56",
+    "handoff.md": "13508389497ba18c23a730adf6aae98a860e54251b71b2366260cb3fec31c723"
+  }
+}

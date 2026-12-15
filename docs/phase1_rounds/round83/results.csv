@@ -1,0 +1,9 @@
+round,split,arm,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,micro_ap50,macro_map50,macro_map50_95,geom_1to1_tp,dual_match_exact
+phase1_round83,5board_fresh_472gt,qwen3_r83_nf4llm_bf16vis_b4_b8,472,352,103,120,0.773626,0.745763,0.759439,0.463469,0.705,0.4001,0.2221,395,True
+phase1_round83,6board_dslr_dev_6fam_583gt,qwen3_r83_nf4llm_bf16vis_b4_b8,583,432,138,151,0.757895,0.740995,0.74935,0.512214,0.6965,0.4491,0.2463,488,True
+phase1_round83,s1_front,qwen3_r83_nf4llm_bf16vis_b4_b8,85,77,19,8,0.802083,0.905882,0.850829,0.78077,0.8818,0.5001,0.2353,79,True
+phase1_round83,s2_front,qwen3_r83_nf4llm_bf16vis_b4_b8,58,47,9,11,0.839286,0.810345,0.824561,0.715801,0.7989,0.4528,0.227,51,True
+phase1_round83,s3_front,qwen3_r83_nf4llm_bf16vis_b4_b8,52,45,15,7,0.75,0.865385,0.803571,0.507209,0.8269,0.4379,0.2607,48,True
+phase1_round83,s4_front,qwen3_r83_nf4llm_bf16vis_b4_b8,52,34,17,18,0.666667,0.653846,0.660194,0.376453,0.6048,0.4056,0.2669,42,True
+phase1_round83,s20_front,qwen3_r83_nf4llm_bf16vis_b4_b8,111,80,35,31,0.695652,0.720721,0.707965,0.572796,0.6432,0.5272,0.2855,93,True
+phase1_round83,s30_front,qwen3_r83_nf4llm_bf16vis_b4_b8,225,149,43,76,0.776042,0.662222,0.714628,0.60957,0.6132,0.3501,0.248,175,True

@@ -1,0 +1,29 @@
+{
+  "schema_version": "r85_pre_gt_lock_v1",
+  "round": "phase1_round85",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_new_calls_locked": 1650,
+  "artifacts": {
+    "r85_q2_rot3_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round85-20261213\\raw\\r85_q2_rot3_calls.jsonl",
+      "bytes": 948628,
+      "sha256": "0bd6d4f7e3623f40509f6980f0b5084be227d0f73eaabb1968672ce5b63553e2"
+    },
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round85-20261213\\calls.jsonl",
+      "bytes": 948628,
+      "sha256": "0bd6d4f7e3623f40509f6980f0b5084be227d0f73eaabb1968672ce5b63553e2"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round85-20261213\\predictions.jsonl",
+      "bytes": 195606,
+      "sha256": "cac5a4eb77030c509fcdefdf18b1dbdeea0ef519040aa22523a796dec1580bbe"
+    },
+    "nl_predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round85-20261213\\nl_predictions.jsonl",
+      "bytes": 82898,
+      "sha256": "be552a7035dff80c06bbaa6d4d4a953c30f914e7c8e98fe7f9312fd098345def"
+    }
+  }
+}

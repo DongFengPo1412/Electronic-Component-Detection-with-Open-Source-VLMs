@@ -1,0 +1,639 @@
+{
+  "schema_version": "r71_deepseek_l1_l2_ablation_v1",
+  "r70_base_zero_shot": {
+    "l1_presence": {
+      "total_calls": 28,
+      "real_tile_accuracy": 0.5,
+      "real_tile_pos_recall": 1.0,
+      "real_tile_neg_specificity": 0.0,
+      "real_tile_balanced_acc": 0.5,
+      "confusion_real": {
+        "tp": 12,
+        "fp": 12,
+        "tn": 0,
+        "fn": 0
+      },
+      "blank_control_pass": "0/4",
+      "invalid_answers": 0,
+      "answer_hist": {
+        "yes": 28
+      },
+      "per_class": {
+        "ic": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 0
+        },
+        "resistor": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 0
+        },
+        "capacitor": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 0
+        },
+        "diode": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 0
+        }
+      }
+    },
+    "l2_quadrant": {
+      "total_calls": 28,
+      "real_or_flip_accuracy": 0.2917,
+      "real_or_flip_hits": "7/24",
+      "blank_control_none": "1/4",
+      "paired_3way_consistent": "0/8",
+      "paired_hflip_ok": "0/8",
+      "paired_vflip_ok": "0/8",
+      "constant_collapse_pairs": "0/8",
+      "answer_hist": {
+        "bottom-right": 11,
+        "top-right": 15,
+        "top-left": 1,
+        "none": 1
+      },
+      "pairs_detail": {
+        "L2_P01_s20_front_T002_diode": {
+          "target_class": "diode",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P02_s1_front_T016_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P03_s1_front_T056_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "top-right",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "top-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "vflip": {
+            "expected": "bottom-right",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P04_s4_front_T004_transistor": {
+          "target_class": "transistor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P05_s20_front_T000_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-right",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "vflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          }
+        },
+        "L2_P06_s20_front_T011_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P07_s20_front_T029_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          }
+        },
+        "L2_P08_s1_front_T022_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        }
+      }
+    }
+  },
+  "ds_llm_only": {
+    "l1_presence": {
+      "real_tile_accuracy": 0.5833,
+      "pos_recall": 0.5833,
+      "neg_specificity": 0.5833,
+      "balanced_accuracy": 0.5833,
+      "confusion": {
+        "tp": 7,
+        "fp": 5,
+        "tn": 7,
+        "fn": 5
+      },
+      "blank_control_pass": "4/4",
+      "invalid": 0,
+      "answer_hist": {
+        "yes": 12,
+        "no": 16
+      },
+      "per_class": {
+        "ic": {
+          "pos_total": 3,
+          "pos_hit": 2,
+          "neg_total": 3,
+          "neg_hit": 1,
+          "blank_ok": 1
+        },
+        "resistor": {
+          "pos_total": 3,
+          "pos_hit": 2,
+          "neg_total": 3,
+          "neg_hit": 2,
+          "blank_ok": 1
+        },
+        "capacitor": {
+          "pos_total": 3,
+          "pos_hit": 2,
+          "neg_total": 3,
+          "neg_hit": 2,
+          "blank_ok": 1
+        },
+        "diode": {
+          "pos_total": 3,
+          "pos_hit": 1,
+          "neg_total": 3,
+          "neg_hit": 2,
+          "blank_ok": 1
+        }
+      }
+    },
+    "l2_quadrant": {
+      "real_flip_accuracy": 0.6667,
+      "real_flip_hits": "16/24",
+      "paired_3way_consistent": "2/8",
+      "paired_hflip_ok": "2/8",
+      "paired_vflip_ok": "3/8",
+      "constant_collapse_pairs": "0/8",
+      "blank_control_none": "4/4",
+      "answer_hist": {
+        "bottom-left": 4,
+        "bottom-right": 7,
+        "top-left": 7,
+        "top-right": 6,
+        "none": 4
+      },
+      "pairs_detail": {
+        "L2_P01_s20_front_T002_diode": {
+          "target_class": "diode",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P02_s1_front_T016_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P03_s1_front_T056_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "vflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          }
+        },
+        "L2_P04_s4_front_T004_transistor": {
+          "target_class": "transistor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-left",
+            "hit": false
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P05_s20_front_T000_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          }
+        },
+        "L2_P06_s20_front_T011_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P07_s20_front_T029_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          }
+        },
+        "L2_P08_s1_front_T022_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        }
+      }
+    }
+  },
+  "ds_aligner_llm": {
+    "l1_presence": {
+      "real_tile_accuracy": 0.5417,
+      "pos_recall": 0.8333,
+      "neg_specificity": 0.25,
+      "balanced_accuracy": 0.5416,
+      "confusion": {
+        "tp": 10,
+        "fp": 9,
+        "tn": 3,
+        "fn": 2
+      },
+      "blank_control_pass": "4/4",
+      "invalid": 0,
+      "answer_hist": {
+        "yes": 19,
+        "no": 9
+      },
+      "per_class": {
+        "ic": {
+          "pos_total": 3,
+          "pos_hit": 2,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 1
+        },
+        "resistor": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 2,
+          "blank_ok": 1
+        },
+        "capacitor": {
+          "pos_total": 3,
+          "pos_hit": 3,
+          "neg_total": 3,
+          "neg_hit": 1,
+          "blank_ok": 1
+        },
+        "diode": {
+          "pos_total": 3,
+          "pos_hit": 2,
+          "neg_total": 3,
+          "neg_hit": 0,
+          "blank_ok": 1
+        }
+      }
+    },
+    "l2_quadrant": {
+      "real_flip_accuracy": 0.7917,
+      "real_flip_hits": "19/24",
+      "paired_3way_consistent": "4/8",
+      "paired_hflip_ok": "4/8",
+      "paired_vflip_ok": "4/8",
+      "constant_collapse_pairs": "0/8",
+      "blank_control_none": "4/4",
+      "answer_hist": {
+        "bottom-left": 4,
+        "bottom-right": 8,
+        "top-left": 7,
+        "top-right": 5,
+        "none": 4
+      },
+      "pairs_detail": {
+        "L2_P01_s20_front_T002_diode": {
+          "target_class": "diode",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P02_s1_front_T016_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P03_s1_front_T056_inductor": {
+          "target_class": "inductor",
+          "orig": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          }
+        },
+        "L2_P04_s4_front_T004_transistor": {
+          "target_class": "transistor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          }
+        },
+        "L2_P05_s20_front_T000_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          }
+        },
+        "L2_P06_s20_front_T011_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "top-left",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        },
+        "L2_P07_s20_front_T029_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "top-left",
+            "pred": "top-right",
+            "hit": false
+          },
+          "hflip": {
+            "expected": "top-right",
+            "pred": "top-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          }
+        },
+        "L2_P08_s1_front_T022_capacitor": {
+          "target_class": "capacitor",
+          "orig": {
+            "expected": "bottom-left",
+            "pred": "bottom-left",
+            "hit": true
+          },
+          "hflip": {
+            "expected": "bottom-right",
+            "pred": "bottom-right",
+            "hit": true
+          },
+          "vflip": {
+            "expected": "top-left",
+            "pred": "top-left",
+            "hit": true
+          }
+        }
+      }
+    }
+  }
+}

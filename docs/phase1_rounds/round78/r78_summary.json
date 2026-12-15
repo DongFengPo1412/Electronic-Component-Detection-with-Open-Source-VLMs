@@ -1,0 +1,579 @@
+{
+  "schema_version": "r78_summary_v1",
+  "round": "phase1_round78",
+  "all_dual_scorers_exact": true,
+  "arms": {
+    "qwen3_base_zeroshot_nl": {
+      "label": "Qwen3-VL-2B (Base Zero-Shot)",
+      "mode": "true_vlm_reinfer",
+      "overall": {
+        "tp": 73,
+        "fp": 346,
+        "fn": 178,
+        "precision": 0.174224,
+        "recall": 0.290837,
+        "f1": 0.21791
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 27,
+          "fp": 143,
+          "fn": 78,
+          "precision": 0.158824,
+          "recall": 0.257143,
+          "f1": 0.196364
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 8,
+          "fp": 25,
+          "fn": 17,
+          "precision": 0.242424,
+          "recall": 0.32,
+          "f1": 0.275862
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 3,
+          "true_empty_rate": 0.25,
+          "fp": 10
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 11,
+          "fp": 85,
+          "fn": 23,
+          "precision": 0.114583,
+          "recall": 0.323529,
+          "f1": 0.169231
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 17,
+          "fp": 42,
+          "fn": 15,
+          "precision": 0.288136,
+          "recall": 0.53125,
+          "f1": 0.373626
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 10,
+          "fp": 41,
+          "fn": 45,
+          "precision": 0.196078,
+          "recall": 0.181818,
+          "f1": 0.188679
+        }
+      },
+      "unauth_leaks": 80,
+      "unauth_leak_rate": 0.3213,
+      "switch_rate": 1.0,
+      "parse_ok": "60/60"
+    },
+    "qwen3_r75_s1_600_nl": {
+      "label": "Qwen3-VL-2B (R75 Fixed-Prompt S1)",
+      "mode": "true_vlm_reinfer",
+      "overall": {
+        "tp": 110,
+        "fp": 244,
+        "fn": 141,
+        "precision": 0.310734,
+        "recall": 0.438247,
+        "f1": 0.363636
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 51,
+          "fp": 47,
+          "fn": 54,
+          "precision": 0.520408,
+          "recall": 0.485714,
+          "f1": 0.502463
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 16,
+          "fp": 58,
+          "fn": 9,
+          "precision": 0.216216,
+          "recall": 0.64,
+          "f1": 0.323232
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 3,
+          "true_empty_rate": 0.25,
+          "fp": 27
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 7,
+          "fp": 46,
+          "fn": 27,
+          "precision": 0.132075,
+          "recall": 0.205882,
+          "f1": 0.16092
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 22,
+          "fp": 12,
+          "fn": 10,
+          "precision": 0.647059,
+          "recall": 0.6875,
+          "f1": 0.666667
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 14,
+          "fp": 54,
+          "fn": 41,
+          "precision": 0.205882,
+          "recall": 0.254545,
+          "f1": 0.227642
+        }
+      },
+      "unauth_leaks": 153,
+      "unauth_leak_rate": 0.5977,
+      "switch_rate": 1.0,
+      "parse_ok": "60/60"
+    },
+    "qwen3_r78_nl_inst": {
+      "label": "Qwen3-VL-2B (R78 NL-Instruction-Tuned)",
+      "mode": "true_vlm_reinfer",
+      "overall": {
+        "tp": 83,
+        "fp": 72,
+        "fn": 168,
+        "precision": 0.535484,
+        "recall": 0.330677,
+        "f1": 0.408867
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 51,
+          "fp": 36,
+          "fn": 54,
+          "precision": 0.586207,
+          "recall": 0.485714,
+          "f1": 0.53125
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 2,
+          "fp": 2,
+          "fn": 23,
+          "precision": 0.5,
+          "recall": 0.08,
+          "f1": 0.137931
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 12,
+          "true_empty_rate": 1.0,
+          "fp": 0
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 6,
+          "fp": 1,
+          "fn": 28,
+          "precision": 0.857143,
+          "recall": 0.176471,
+          "f1": 0.292683
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 20,
+          "fp": 13,
+          "fn": 12,
+          "precision": 0.606061,
+          "recall": 0.625,
+          "f1": 0.615385
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 4,
+          "fp": 20,
+          "fn": 51,
+          "precision": 0.166667,
+          "recall": 0.072727,
+          "f1": 0.101266
+        }
+      },
+      "unauth_leaks": 10,
+      "unauth_leak_rate": 0.1471,
+      "switch_rate": 0.9792,
+      "parse_ok": "60/60"
+    },
+    "qwen2_r76_s1_600_nl": {
+      "label": "Qwen2-VL-2B (R76 Fixed-Prompt S1)",
+      "mode": "true_vlm_reinfer",
+      "overall": {
+        "tp": 40,
+        "fp": 250,
+        "fn": 211,
+        "precision": 0.137931,
+        "recall": 0.159363,
+        "f1": 0.147874
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 20,
+          "fp": 44,
+          "fn": 85,
+          "precision": 0.3125,
+          "recall": 0.190476,
+          "f1": 0.236686
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 7,
+          "fp": 46,
+          "fn": 18,
+          "precision": 0.132075,
+          "recall": 0.28,
+          "f1": 0.179487
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 1,
+          "true_empty_rate": 0.0833,
+          "fp": 49
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 0,
+          "fp": 44,
+          "fn": 34,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 7,
+          "fp": 18,
+          "fn": 25,
+          "precision": 0.28,
+          "recall": 0.21875,
+          "f1": 0.245614
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 6,
+          "fp": 49,
+          "fn": 49,
+          "precision": 0.109091,
+          "recall": 0.109091,
+          "f1": 0.109091
+        }
+      },
+      "unauth_leaks": 143,
+      "unauth_leak_rate": 0.6327,
+      "switch_rate": 0.7917,
+      "parse_ok": "60/60"
+    },
+    "deepseek_r75_sub384_nl": {
+      "label": "DeepSeek-VL-1.3B (R75 Fixed-Prompt sub384)",
+      "mode": "true_vlm_reinfer",
+      "overall": {
+        "tp": 1,
+        "fp": 114,
+        "fn": 250,
+        "precision": 0.008696,
+        "recall": 0.003984,
+        "f1": 0.005464
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 1,
+          "fp": 48,
+          "fn": 104,
+          "precision": 0.020408,
+          "recall": 0.009524,
+          "f1": 0.012987
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 0,
+          "fp": 15,
+          "fn": 25,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 0,
+          "true_empty_rate": 0.0,
+          "fp": 15
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 0,
+          "fp": 8,
+          "fn": 34,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 0,
+          "fp": 7,
+          "fn": 32,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 0,
+          "fp": 21,
+          "fn": 55,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "unauth_leaks": 35,
+      "unauth_leak_rate": 0.5303,
+      "switch_rate": 1.0,
+      "parse_ok": "60/60"
+    },
+    "qwen3_r76_2stage_cpu_filter": {
+      "label": "Qwen3-VL-2B (R76 2-Stage + CPU Filter)",
+      "mode": "cpu_filter_control",
+      "overall": {
+        "tp": 156,
+        "fp": 64,
+        "fn": 95,
+        "precision": 0.709091,
+        "recall": 0.621514,
+        "f1": 0.66242
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 67,
+          "fp": 21,
+          "fn": 38,
+          "precision": 0.761364,
+          "recall": 0.638095,
+          "f1": 0.694301
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 15,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.714286,
+          "recall": 0.6,
+          "f1": 0.652174
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 10,
+          "true_empty_rate": 0.8333,
+          "fp": 3
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 22,
+          "fp": 9,
+          "fn": 12,
+          "precision": 0.709677,
+          "recall": 0.647059,
+          "f1": 0.676923
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 22,
+          "fp": 5,
+          "fn": 10,
+          "precision": 0.814815,
+          "recall": 0.6875,
+          "f1": 0.745763
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 30,
+          "fp": 20,
+          "fn": 25,
+          "precision": 0.6,
+          "recall": 0.545455,
+          "f1": 0.571429
+        }
+      },
+      "unauth_leaks": 14,
+      "unauth_leak_rate": 0.1061,
+      "switch_rate": 0.8958,
+      "parse_ok": "60/60"
+    },
+    "qwen2_r76_2stage_cpu_filter": {
+      "label": "Qwen2-VL-2B (R76 2-Stage + CPU Filter)",
+      "mode": "cpu_filter_control",
+      "overall": {
+        "tp": 55,
+        "fp": 95,
+        "fn": 196,
+        "precision": 0.366667,
+        "recall": 0.219124,
+        "f1": 0.274314
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 25,
+          "fp": 37,
+          "fn": 80,
+          "precision": 0.403226,
+          "recall": 0.238095,
+          "f1": 0.299401
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 6,
+          "fp": 16,
+          "fn": 19,
+          "precision": 0.272727,
+          "recall": 0.24,
+          "f1": 0.255319
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 11,
+          "true_empty_rate": 0.9167,
+          "fp": 1
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 8,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.444444,
+          "recall": 0.235294,
+          "f1": 0.307692
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 9,
+          "fp": 10,
+          "fn": 23,
+          "precision": 0.473684,
+          "recall": 0.28125,
+          "f1": 0.352941
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 7,
+          "fp": 21,
+          "fn": 48,
+          "precision": 0.25,
+          "recall": 0.127273,
+          "f1": 0.168675
+        }
+      },
+      "unauth_leaks": 6,
+      "unauth_leak_rate": 0.0682,
+      "switch_rate": 0.875,
+      "parse_ok": "60/60"
+    }
+  },
+  "costs": [
+    {
+      "round": "phase1_round78",
+      "arm": "qwen3_r78_nl_inst",
+      "train_wall_s": 2687.107,
+      "train_peak_vram_mib": 7371.0,
+      "infer_calls": 60,
+      "infer_gpu_s": 1304.462,
+      "infer_peak_vram_mib": 4375.5
+    },
+    {
+      "round": "phase1_round78",
+      "arm": "qwen3_r75_s1_600_nl",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "infer_calls": 60,
+      "infer_gpu_s": 2657.837,
+      "infer_peak_vram_mib": 4375.5
+    },
+    {
+      "round": "phase1_round78",
+      "arm": "qwen3_base_zeroshot_nl",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "infer_calls": 60,
+      "infer_gpu_s": 2858.012,
+      "infer_peak_vram_mib": 4305.6
+    },
+    {
+      "round": "phase1_round78",
+      "arm": "qwen2_r76_s1_600_nl",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "infer_calls": 60,
+      "infer_gpu_s": 2184.61,
+      "infer_peak_vram_mib": 5469.0
+    },
+    {
+      "round": "phase1_round78",
+      "arm": "deepseek_r75_sub384_nl",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "infer_calls": 60,
+      "infer_gpu_s": 628.011,
+      "infer_peak_vram_mib": 4036.9
+    }
+  ]
+}

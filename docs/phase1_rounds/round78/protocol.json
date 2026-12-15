@@ -1,0 +1,61 @@
+{
+  "round": "phase1_round78",
+  "seed": 78,
+  "objective": "3-Model Natural-Language Instruction Detection Benchmark & Instruction-Tuned Qwen3 (720 NL pairs) vs Fixed-Prompt SFT & CPU Filter (60 queries across 6 families)",
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "nl_train_720": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\corpus\\q3_nl_train_720.json",
+    "sha256": "855f7d208dd0fe3b67e586501d629aaac2210fb631c2e855a70ebfaaa7f8387f",
+    "stats": {
+      "total": 720,
+      "query_type_counts": {
+        "absent_null": 120,
+        "all_6class": 180,
+        "exclusion": 75,
+        "multi_subset": 70,
+        "region_half": 140,
+        "single_present": 135
+      },
+      "lang_counts": {
+        "en": 483,
+        "zh": 237
+      },
+      "empty_targets": 215,
+      "total_target_boxes": 1753
+    }
+  },
+  "nl_eval_60_inputs": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\corpus\\r78_nl_eval_60_inputs_only.json",
+    "sha256": "ffd2d3c24f704cee89ff89f65accb9f38bb4302c5b6bfeddb6ff7c3965d0c6e4",
+    "gt_included": false,
+    "total_queries": 60
+  },
+  "arms": [
+    "qwen3_base_zeroshot_nl",
+    "qwen3_r75_s1_600_nl",
+    "qwen3_r78_nl_inst",
+    "qwen2_r76_s1_600_nl",
+    "deepseek_r75_sub384_nl",
+    "qwen3_r76_2stage_cpu_filter",
+    "qwen2_r76_2stage_cpu_filter"
+  ],
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "0b5566cca4fc56a8e654df5dae0e59f3685d1149354cb8ecb0d8c42cc37d50c7",
+    "calls.jsonl": "64a280fb5fd8986800c42255ba24630377cf78f0691a668dfb912563a4294998",
+    "predictions.jsonl": "2f1e108945cd87f41f31aa2b9f7e2b906b42b3b65b520f1b0eed27a5052d7610",
+    "results.csv": "42f1068a43fa8f5b45632c97f71bc4c2d59e445bb51a758dc51bb7bbc2dfa67b",
+    "costs.csv": "b1f9de70130bcd2206df10174823ea0a6e92c466a894f8184b950ef51a98a048",
+    "r78_summary.json": "6a1f845567ff3b9423dc84d89a23294cbb2f1359aa87df618fc3250c4b9fbb2d",
+    "handoff.md": "41b775187522ad49dc30d4a5844ef9b31cb5712a96e4e5cca7a564068c89d143"
+  }
+}

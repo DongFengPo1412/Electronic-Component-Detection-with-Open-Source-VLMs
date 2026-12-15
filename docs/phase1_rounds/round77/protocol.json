@@ -1,0 +1,62 @@
+{
+  "round": "phase1_round77",
+  "objective": "Zero-training frozen-checkpoint 6-family DSLR_DEV_6FAM generalization validation (5 fresh boards + s20_front = 583 GT)",
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "fresh_sides": [
+    "s1_front",
+    "s2_front",
+    "s3_front",
+    "s4_front",
+    "s30_front"
+  ],
+  "full_6fam_sides": [
+    "s1_front",
+    "s2_front",
+    "s3_front",
+    "s4_front",
+    "s20_front",
+    "s30_front"
+  ],
+  "inputs": {
+    "r77_5board_t768_inputs_only": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round77-20261213\\inputs\\r77_5board_t768_inputs_only.json",
+      "sha256": "e92331e3dec046893c4d6c5b1f25a05d0c1a0000a8dc0cfd0c8efa148a0739ab",
+      "total_tiles": 471,
+      "gt_included": false
+    },
+    "r77_s4_sub384_inputs_only": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round77-20261213\\inputs\\r77_s4_sub384_inputs_only.json",
+      "sha256": "8e4e0665bd526cf1fe567fc73131bcce7eb99a35daaf320348bd979f94546f73",
+      "tile_count": 264,
+      "gt_included": false
+    }
+  },
+  "frozen_adapters": {
+    "qwen3_s1": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\qwen3_s1_600",
+    "qwen3_s2": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\adapters\\qwen3_crop7_v3",
+    "qwen2_s1": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\adapters\\qwen2_s1_600",
+    "qwen2_s2": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\adapters\\qwen2_crop7_v2",
+    "deepseek_s1": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\ds_sub384_s1",
+    "deepseek_s2": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\adapters\\ds_crop7_v2"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "5ec1a7491abead097aa97cf3456c46ce3d02766f6e430fc779e47244ab53d793",
+    "calls.jsonl": "05b321ac893025c1cefe959ab0b434b744580c75b6982bc62beda57cfebf0afb",
+    "predictions.jsonl": "403719cb73298ab40bf6fadd7c157fd8de5dd2abeb991d404a8846e2a4e715bf",
+    "results.csv": "7ee9d29cd17fe8e6d956a71459283c97cfb3b3492a4b05fb2f90f3ecf1d2e0fe",
+    "costs.csv": "32e6c2e60e34fc7eb087e51352f5e4f5c55dcdf8bf1a5864ca96a4c5ccc4ddf4",
+    "matches.csv": "b39d47cd10401eeb45c4bf8e463157a4671825991d317df30e1bd41ba25de2bf",
+    "r77_summary.json": "ddc12a5b7e80cc2fe61ba388b811ad5852c8ea73ad3fc9d71cf9871a2161a534",
+    "handoff.md": "8712e154d732513f755908077d522b754e0430f205d7d359f6504db636698fc8"
+  }
+}

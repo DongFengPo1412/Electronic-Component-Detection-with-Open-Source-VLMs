@@ -1,0 +1,1641 @@
+{
+  "schema_version": "phase1_round68_3model_asset_index_v1",
+  "sealed_holdout_gt_opened": false,
+  "models_verified": {
+    "Qwen2-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen2-VL-2B-Instruct",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\Qwen--Qwen2-VL-2B-Instruct\\snapshots\\master",
+      "overlay": null,
+      "overlay_exists": true,
+      "runtime_transformers": "4.46.3",
+      "config_hashes": {
+        "config.json": {
+          "bytes": 1196,
+          "sha256": "422adefa19e62dd175961cec85bc0400344fe5bf9b22bd1182e05aaae78556e0"
+        },
+        "preprocessor_config.json": {
+          "bytes": 347,
+          "sha256": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc"
+        },
+        "tokenizer_config.json": {
+          "bytes": 4190,
+          "sha256": "ff5c4fd898fe8c39591eb70e5d39d2782802d4204d6ae9ba1223252f354842a0"
+        },
+        "generation_config.json": {
+          "bytes": 272,
+          "sha256": "d2864bf1edea5863d331edfff48106b586a366f5a2c41aa77731fadc53aa25d2"
+        }
+      },
+      "weight_shards": [
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 3988609112,
+          "sha256": "994ac2b03f97de8bc647d0fe5eba2e4b632b3e28dc03574c29bdfc36cf47e1b9"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 429441656,
+          "sha256": "92540d8353c8d226a589a3b179bdb33851c970ee2cc2ac7ba035f79425e7b833"
+        }
+      ],
+      "total_weight_gb": 4.115,
+      "verified_intact": true
+    },
+    "DeepSeek-VL-1.3B-Chat": {
+      "hf_id": "deepseek-ai/deepseek-vl-1.3b-chat",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\deepseek-ai--deepseek-vl-1.3b-chat\\snapshots\\master",
+      "overlay": "C:\\workspace\\Electronic-Component-Detection-with-Open-Source-VLMs\\src\\deepseek_vl",
+      "overlay_exists": true,
+      "runtime_transformers": "4.46.3",
+      "config_hashes": {
+        "config.json": {
+          "bytes": 1029,
+          "sha256": "f6f16e140df8cc1a8d837771111a5dc4c276caa3db1acaf12d0ed100e7e9b9e0"
+        },
+        "preprocessor_config.json": {
+          "bytes": 347,
+          "sha256": "181260bd4970b8d2a93f8f2478197fdbcbaea987dd1c3dddd95936b4eea9c3b3"
+        },
+        "tokenizer_config.json": {
+          "bytes": 3244,
+          "sha256": "71a5c3230829f7940778341be2d250be7c71bb5c18f6497f0767a9157ec9a476"
+        }
+      },
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 3950537560,
+          "sha256": "b1c382c6dcecbc3e17c1648253e5086523626719e05e52e905fbfd113694e65e"
+        }
+      ],
+      "total_weight_gb": 3.679,
+      "verified_intact": true
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\models\\Qwen--Qwen3-VL-2B-Instruct\\89644892e4d85e24eaac8bacfd4f463576704203",
+      "overlay": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\dependency-overlay",
+      "overlay_exists": true,
+      "runtime_transformers": "4.57.6",
+      "config_hashes": {
+        "config.json": {
+          "bytes": 1505,
+          "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+        },
+        "preprocessor_config.json": {
+          "bytes": 390,
+          "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+        },
+        "tokenizer_config.json": {
+          "bytes": 10868,
+          "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+        },
+        "generation_config.json": {
+          "bytes": 269,
+          "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4"
+        }
+      },
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 4255140312,
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      ],
+      "total_weight_gb": 3.963,
+      "verified_intact": true
+    }
+  },
+  "last_phase1_round_by_model": {
+    "Qwen2-VL-2B-Instruct": 14,
+    "DeepSeek-VL-1.3B-Chat": 15,
+    "Qwen3-VL-2B-Instruct": 67
+  },
+  "total_phase1_rounds_indexed": 67,
+  "phase1_round_participation": [
+    {
+      "round": "phase1_round01",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round01-20261128",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round02",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round02-20261128",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round03",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round03-20261128",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round04",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round04-20261128",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round05",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round05-20261128",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round06",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round06-20261128",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round07",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round07-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round08",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round08-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round09",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round09-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round10",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round10-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round11",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round11-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round12",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round12-20261129",
+      "qwen2": true,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round13",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round13-20261129",
+      "qwen2": true,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round14",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round14-20261129",
+      "qwen2": true,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round15",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round15-20261129",
+      "qwen2": false,
+      "deepseek": true,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round16",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round16-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round17",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round17-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round18",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round18-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round19",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round19-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round20",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round20-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round21",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round21-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round22",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round22-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round23",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round23-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round24",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round24-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round25",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round25-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round26",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round26-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round27",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round27-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round28",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round28-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round29",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round29-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round30",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round30-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round31",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round31-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round32",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round32-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round33",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round33-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round34",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round34-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round35",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round35-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round36",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round36-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round37",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round37-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round38",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round38-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round39",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round39-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round40",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round40-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round41",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round41-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round42",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round42-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round43",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round43-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round44",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round44-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round45",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round45-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round46",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round46-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round47",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round47-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round48",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round48-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round49",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round49-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round50",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round50-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round51",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round51-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round52",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round52-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round53",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round53-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round54",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round54-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round55",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round55-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round56",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round56-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round57",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round57-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round58",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round58-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round59",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round59-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round60",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round60-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round61",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round61-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round62",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round62-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round63",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round63-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round64",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round64-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round65",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round65-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round66",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round66-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    },
+    {
+      "round": "phase1_round67",
+      "artifact_dir": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round67-20261129",
+      "qwen2": false,
+      "deepseek": false,
+      "qwen3": true
+    }
+  ],
+  "local_non_sealed_fics_dslr_whole_boards_count": 31,
+  "local_non_sealed_fics_dslr_whole_boards": [
+    {
+      "board_id": "s18",
+      "side_id": "s18_front",
+      "family_id": "FICS_UNIQ_S18",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-s18-audit-20261114\\extracted\\s18\\DSLR\\img\\s18_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-s18-audit-20261114\\extracted\\s18\\DSLR\\annotation\\s18_front.csv",
+      "gt_6class_total": 36,
+      "per_class": {
+        "capacitor": 18,
+        "resistor": 13,
+        "ic": 3,
+        "diode": 1,
+        "inductor": 1
+      }
+    },
+    {
+      "board_id": "s27",
+      "side_id": "s27_front",
+      "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-unobserved-validation-20261115\\extracted\\s27\\s27\\DSLR\\img\\s27_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-unobserved-validation-20261115\\extracted\\s27\\s27\\DSLR\\annotation\\s27_front.csv",
+      "gt_6class_total": 22,
+      "per_class": {
+        "resistor": 5,
+        "ic": 3,
+        "capacitor": 10,
+        "inductor": 3,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "s28",
+      "side_id": "s28_front",
+      "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s28-dev-20261114\\extracted\\s28\\DSLR\\img\\s28_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s28-dev-20261114\\extracted\\s28\\DSLR\\annotation\\s28_front.csv",
+      "gt_6class_total": 28,
+      "per_class": {
+        "resistor": 8,
+        "ic": 3,
+        "capacitor": 12,
+        "inductor": 3,
+        "transistor": 1,
+        "diode": 1
+      }
+    },
+    {
+      "board_id": "s29",
+      "side_id": "s29_front",
+      "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-unobserved-resume-20261115\\extracted\\s29\\s29\\DSLR\\img\\s29_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-fics-unobserved-resume-20261115\\extracted\\s29\\s29\\DSLR\\annotation\\s29_front.csv",
+      "gt_6class_total": 19,
+      "per_class": {
+        "resistor": 6,
+        "ic": 3,
+        "capacitor": 8,
+        "inductor": 1,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "s8",
+      "side_id": "s8_front",
+      "family_id": "FICS_UNIQ_S8",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s8\\DSLR\\img\\s8_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s8\\DSLR\\annotation\\s8_front.csv",
+      "gt_6class_total": 21,
+      "per_class": {
+        "transistor": 3,
+        "resistor": 9,
+        "diode": 1,
+        "capacitor": 8
+      }
+    },
+    {
+      "board_id": "s8",
+      "side_id": "s8_back",
+      "family_id": "FICS_UNIQ_S8",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s8\\DSLR\\img\\s8_back.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s8\\DSLR\\annotation\\s8_back.csv",
+      "gt_6class_total": 13,
+      "per_class": {
+        "resistor": 7,
+        "capacitor": 5,
+        "ic": 1
+      }
+    },
+    {
+      "board_id": "s21",
+      "side_id": "s21_front",
+      "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s21\\DSLR\\img\\s21_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s21\\DSLR\\annotation\\s21_front.csv",
+      "gt_6class_total": 230,
+      "per_class": {
+        "capacitor": 104,
+        "diode": 3,
+        "ic": 5,
+        "resistor": 113,
+        "transistor": 5
+      }
+    },
+    {
+      "board_id": "s22",
+      "side_id": "s22_front",
+      "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s22\\DSLR\\img\\s22_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s22\\DSLR\\annotation\\s22_front.csv",
+      "gt_6class_total": 218,
+      "per_class": {
+        "capacitor": 95,
+        "resistor": 97,
+        "ic": 10,
+        "diode": 2,
+        "transistor": 14
+      }
+    },
+    {
+      "board_id": "s30",
+      "side_id": "s30_front",
+      "family_id": "FICS_UNIQ_S30",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s30\\DSLR\\img\\s30_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s30\\DSLR\\annotation\\s30_front.csv",
+      "gt_6class_total": 225,
+      "per_class": {
+        "resistor": 68,
+        "capacitor": 138,
+        "ic": 10,
+        "inductor": 9
+      }
+    },
+    {
+      "board_id": "s3",
+      "side_id": "s3_front",
+      "family_id": "FICS_UNIQ_S3",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s3\\DSLR\\img\\s3_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s3\\DSLR\\annotation\\s3_front.csv",
+      "gt_6class_total": 52,
+      "per_class": {
+        "diode": 2,
+        "ic": 9,
+        "capacitor": 22,
+        "resistor": 18,
+        "inductor": 1
+      }
+    },
+    {
+      "board_id": "s2",
+      "side_id": "s2_front",
+      "family_id": "FICS_UNIQ_S2",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s2\\DSLR\\img\\s2_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s2\\DSLR\\annotation\\s2_front.csv",
+      "gt_6class_total": 58,
+      "per_class": {
+        "capacitor": 11,
+        "ic": 6,
+        "resistor": 33,
+        "diode": 8
+      }
+    },
+    {
+      "board_id": "s2",
+      "side_id": "s2_back",
+      "family_id": "FICS_UNIQ_S2",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s2\\DSLR\\img\\s2_back.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s2\\DSLR\\annotation\\s2_back.csv",
+      "gt_6class_total": 48,
+      "per_class": {
+        "capacitor": 10,
+        "diode": 2,
+        "resistor": 31,
+        "ic": 5
+      }
+    },
+    {
+      "board_id": "s14",
+      "side_id": "s14_front1",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\img\\s14_front1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\annotation\\s14_front1.csv",
+      "gt_6class_total": 103,
+      "per_class": {
+        "capacitor": 35,
+        "resistor": 38,
+        "transistor": 4,
+        "diode": 5,
+        "inductor": 3,
+        "ic": 18
+      }
+    },
+    {
+      "board_id": "s14",
+      "side_id": "s14_front2",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\img\\s14_front2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\annotation\\s14_front2.csv",
+      "gt_6class_total": 78,
+      "per_class": {
+        "capacitor": 22,
+        "inductor": 5,
+        "diode": 7,
+        "ic": 14,
+        "resistor": 30
+      }
+    },
+    {
+      "board_id": "s14",
+      "side_id": "s14_back1",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\img\\s14_back1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\annotation\\s14_back1.csv",
+      "gt_6class_total": 170,
+      "per_class": {
+        "capacitor": 73,
+        "resistor": 93,
+        "inductor": 1,
+        "ic": 3
+      }
+    },
+    {
+      "board_id": "s14",
+      "side_id": "s14_back2",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\img\\s14_back2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s14\\DSLR\\annotation\\s14_back2.csv",
+      "gt_6class_total": 196,
+      "per_class": {
+        "capacitor": 76,
+        "resistor": 115,
+        "inductor": 1,
+        "ic": 4
+      }
+    },
+    {
+      "board_id": "s15",
+      "side_id": "s15_front1",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\img\\s15_front1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\annotation\\s15_front1.csv",
+      "gt_6class_total": 56,
+      "per_class": {
+        "capacitor": 12,
+        "resistor": 20,
+        "diode": 6,
+        "ic": 16,
+        "inductor": 2
+      }
+    },
+    {
+      "board_id": "s15",
+      "side_id": "s15_front2",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\img\\s15_front2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\annotation\\s15_front2.csv",
+      "gt_6class_total": 99,
+      "per_class": {
+        "capacitor": 35,
+        "diode": 6,
+        "resistor": 37,
+        "transistor": 4,
+        "ic": 17
+      }
+    },
+    {
+      "board_id": "s15",
+      "side_id": "s15_back1",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\img\\s15_back1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\annotation\\s15_back1.csv",
+      "gt_6class_total": 135,
+      "per_class": {
+        "capacitor": 74,
+        "resistor": 57,
+        "ic": 4
+      }
+    },
+    {
+      "board_id": "s15",
+      "side_id": "s15_back2",
+      "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\img\\s15_back2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s15\\DSLR\\annotation\\s15_back2.csv",
+      "gt_6class_total": 206,
+      "per_class": {
+        "capacitor": 90,
+        "ic": 22,
+        "resistor": 90,
+        "transistor": 4
+      }
+    },
+    {
+      "board_id": "s26",
+      "side_id": "s26_front1",
+      "family_id": "FICS_UNIQ_S26",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\img\\s26_front1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\annotation\\s26_front1.csv",
+      "gt_6class_total": 207,
+      "per_class": {
+        "capacitor": 31,
+        "resistor": 105,
+        "inductor": 6,
+        "transistor": 38,
+        "diode": 9,
+        "ic": 18
+      }
+    },
+    {
+      "board_id": "s26",
+      "side_id": "s26_front2",
+      "family_id": "FICS_UNIQ_S26",
+      "r68_role": "train_pool",
+      "wh": [
+        8214,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\img\\s26_front2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\annotation\\s26_front2.csv",
+      "gt_6class_total": 176,
+      "per_class": {
+        "capacitor": 27,
+        "diode": 5,
+        "ic": 22,
+        "inductor": 6,
+        "resistor": 91,
+        "transistor": 25
+      }
+    },
+    {
+      "board_id": "s26",
+      "side_id": "s26_back1",
+      "family_id": "FICS_UNIQ_S26",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\img\\s26_back1.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\annotation\\s26_back1.csv",
+      "gt_6class_total": 138,
+      "per_class": {
+        "capacitor": 81,
+        "resistor": 57
+      }
+    },
+    {
+      "board_id": "s26",
+      "side_id": "s26_back2",
+      "family_id": "FICS_UNIQ_S26",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\img\\s26_back2.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s26\\DSLR\\annotation\\s26_back2.csv",
+      "gt_6class_total": 141,
+      "per_class": {
+        "capacitor": 85,
+        "resistor": 56
+      }
+    },
+    {
+      "board_id": "s25",
+      "side_id": "s25_front",
+      "family_id": "FICS_UNIQ_S25",
+      "r68_role": "train_pool",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s25\\DSLR\\img\\s25_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s25\\DSLR\\annotation\\s25_front.csv",
+      "gt_6class_total": 305,
+      "per_class": {
+        "capacitor": 174,
+        "diode": 2,
+        "ic": 22,
+        "resistor": 107
+      }
+    },
+    {
+      "board_id": "s23",
+      "side_id": "s23_front",
+      "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+      "r68_role": "candidate_clean_dev_or_cv_kinship_downgraded",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s23\\DSLR\\img\\s23_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration17-20261124\\fetched_fics_boards\\s23\\DSLR\\annotation\\s23_front.csv",
+      "gt_6class_total": 173,
+      "per_class": {
+        "capacitor": 77,
+        "ic": 8,
+        "resistor": 87,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "s1",
+      "side_id": "s1_front",
+      "family_id": "FICS_UNIQ_S1",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s1\\DSLR\\img\\s1_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration08-20261122\\extracted_new\\s1\\DSLR\\annotation\\s1_front.csv",
+      "gt_6class_total": 85,
+      "per_class": {
+        "resistor": 43,
+        "capacitor": 34,
+        "ic": 6,
+        "inductor": 2
+      }
+    },
+    {
+      "board_id": "s20",
+      "side_id": "s20_front",
+      "family_id": "FICS_UNIQ_S20",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s20\\DSLR\\img\\s20_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s20\\DSLR\\annotation\\s20_front.csv",
+      "gt_6class_total": 111,
+      "per_class": {
+        "capacitor": 42,
+        "resistor": 47,
+        "diode": 9,
+        "ic": 8,
+        "inductor": 3,
+        "transistor": 2
+      }
+    },
+    {
+      "board_id": "s31",
+      "side_id": "s31_front",
+      "family_id": "FICS_UNIQ_S31",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s31\\DSLR\\img\\s31_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s31\\DSLR\\annotation\\s31_front.csv",
+      "gt_6class_total": 64,
+      "per_class": {
+        "capacitor": 14,
+        "diode": 10,
+        "ic": 6,
+        "resistor": 30,
+        "transistor": 4
+      }
+    },
+    {
+      "board_id": "s4",
+      "side_id": "s4_front",
+      "family_id": "FICS_UNIQ_S4",
+      "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s4\\DSLR\\img\\s4_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s4\\DSLR\\annotation\\s4_front.csv",
+      "gt_6class_total": 52,
+      "per_class": {
+        "ic": 4,
+        "capacitor": 22,
+        "inductor": 3,
+        "transistor": 4,
+        "resistor": 18,
+        "diode": 1
+      }
+    },
+    {
+      "board_id": "s9",
+      "side_id": "s9_front",
+      "family_id": "FICS_OVERLAP_WACV2019_EXCLUDED",
+      "r68_role": "excluded_wacv_overlap",
+      "wh": [
+        8256,
+        5504
+      ],
+      "tif_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s9\\DSLR\\img\\s9_front.tif",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-final-dev-expansion-20261116\\extracted\\s9\\DSLR\\annotation\\s9_front.csv",
+      "gt_6class_total": 131,
+      "per_class": {
+        "diode": 11,
+        "ic": 4,
+        "capacitor": 76,
+        "resistor": 40
+      }
+    }
+  ],
+  "local_non_sealed_fpic_whole_boards_count": 23,
+  "local_non_sealed_fpic_whole_boards": [
+    {
+      "board_id": "pcb_33f_cc_11",
+      "family_id": "FPIC_pcb_33f_cc_11",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        4028,
+        2397
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round05-20261128\\raw_fpic\\pcb_33f_cc_11.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_33f_cc_11_smd.csv",
+      "gt_6class_total": 54,
+      "per_class": {
+        "capacitor": 25,
+        "resistor": 20,
+        "diode": 3,
+        "ic": 2,
+        "inductor": 4
+      }
+    },
+    {
+      "board_id": "pcb_44f_cc_16",
+      "family_id": "FPIC_pcb_44f_cc_16",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        6136,
+        5504
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round05-20261128\\raw_fpic\\pcb_44f_cc_16.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_44f_cc_16_smd.csv",
+      "gt_6class_total": 71,
+      "per_class": {
+        "ic": 9,
+        "transistor": 8,
+        "resistor": 41,
+        "capacitor": 10,
+        "diode": 3
+      }
+    },
+    {
+      "board_id": "pcb_32f_cc_12",
+      "family_id": "FPIC_pcb_32f_cc_12",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        6558,
+        5474
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round06-20261128\\raw_fpic\\pcb_32f_cc_12.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_32f_cc_12_smd.csv",
+      "gt_6class_total": 96,
+      "per_class": {
+        "inductor": 5,
+        "capacitor": 33,
+        "resistor": 31,
+        "ic": 23,
+        "transistor": 4
+      }
+    },
+    {
+      "board_id": "pcb_4f_cc_10",
+      "family_id": "FPIC_pcb_4f_cc_10",
+      "r68_role": "exposed_dev_regression",
+      "wh": [
+        2355,
+        3314
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round06-20261128\\raw_fpic\\pcb_4f_cc_10.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_4f_cc_10_smd.csv",
+      "gt_6class_total": 74,
+      "per_class": {
+        "capacitor": 31,
+        "resistor": 34,
+        "inductor": 3,
+        "ic": 3,
+        "diode": 2,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "pcb_18f_cc_12",
+      "family_id": "FPIC_pcb_18f_cc_12",
+      "r68_role": "train_pool",
+      "wh": [
+        5685,
+        5226
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_18f_cc_12.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_18f_cc_12_smd.csv",
+      "gt_6class_total": 102,
+      "per_class": {
+        "transistor": 7,
+        "capacitor": 22,
+        "diode": 18,
+        "ic": 2,
+        "resistor": 51,
+        "inductor": 2
+      }
+    },
+    {
+      "board_id": "pcb_20f_cc_17",
+      "family_id": "FPIC_pcb_20f_cc_17",
+      "r68_role": "train_pool",
+      "wh": [
+        7532,
+        3187
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_20f_cc_17.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_20f_cc_17_smd.csv",
+      "gt_6class_total": 313,
+      "per_class": {
+        "resistor": 140,
+        "capacitor": 111,
+        "diode": 3,
+        "ic": 12,
+        "inductor": 37,
+        "transistor": 10
+      }
+    },
+    {
+      "board_id": "pcb_2f_cc_8",
+      "family_id": "FPIC_pcb_2f_cc_8",
+      "r68_role": "unknown",
+      "wh": [
+        4420,
+        3483
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_2f_cc_8.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_2f_cc_8_smd.csv",
+      "gt_6class_total": 153,
+      "per_class": {
+        "capacitor": 56,
+        "resistor": 65,
+        "inductor": 15,
+        "transistor": 3,
+        "ic": 7,
+        "diode": 7
+      }
+    },
+    {
+      "board_id": "pcb_49f_cc_26",
+      "family_id": "FPIC_pcb_49f_cc_26",
+      "r68_role": "train_pool",
+      "wh": [
+        6676,
+        4159
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_49f_cc_26.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_49f_cc_26_smd.csv",
+      "gt_6class_total": 189,
+      "per_class": {
+        "inductor": 7,
+        "diode": 12,
+        "transistor": 12,
+        "ic": 14,
+        "resistor": 82,
+        "capacitor": 62
+      }
+    },
+    {
+      "board_id": "pcb_8f_cc_10",
+      "family_id": "FPIC_pcb_8f_cc_10",
+      "r68_role": "train_pool",
+      "wh": [
+        8073,
+        4797
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_8f_cc_10.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_8f_cc_10_smd.csv",
+      "gt_6class_total": 184,
+      "per_class": {
+        "resistor": 70,
+        "inductor": 13,
+        "capacitor": 40,
+        "transistor": 42,
+        "ic": 19
+      }
+    },
+    {
+      "board_id": "pcb_90f_cc_34",
+      "family_id": "FPIC_pcb_90f_cc_34",
+      "r68_role": "train_pool",
+      "wh": [
+        6962,
+        4050
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round15-20261129\\raw_fpic\\pcb_90f_cc_34.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_90f_cc_34_smd.csv",
+      "gt_6class_total": 519,
+      "per_class": {
+        "ic": 16,
+        "resistor": 221,
+        "capacitor": 223,
+        "diode": 7,
+        "transistor": 16,
+        "inductor": 36
+      }
+    },
+    {
+      "board_id": "pcb_19f_cc_12",
+      "family_id": "FPIC_pcb_19f_cc_12",
+      "r68_role": "train_pool",
+      "wh": [
+        7990,
+        5226
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_19f_cc_12.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_19f_cc_12_smd.csv",
+      "gt_6class_total": 124,
+      "per_class": {
+        "resistor": 61,
+        "ic": 8,
+        "capacitor": 50,
+        "inductor": 1,
+        "transistor": 4
+      }
+    },
+    {
+      "board_id": "pcb_1f_cc_10",
+      "family_id": "FPIC_pcb_1f_cc_10",
+      "r68_role": "train_pool",
+      "wh": [
+        4170,
+        3070
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_1f_cc_10.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_1f_cc_10_smd.csv",
+      "gt_6class_total": 119,
+      "per_class": {
+        "capacitor": 48,
+        "ic": 7,
+        "transistor": 6,
+        "resistor": 57,
+        "diode": 1
+      }
+    },
+    {
+      "board_id": "pcb_22f_cc_11",
+      "family_id": "FPIC_pcb_22f_cc_11",
+      "r68_role": "train_pool",
+      "wh": [
+        4519,
+        3778
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_22f_cc_11.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_22f_cc_11_smd.csv",
+      "gt_6class_total": 83,
+      "per_class": {
+        "capacitor": 34,
+        "resistor": 33,
+        "inductor": 3,
+        "ic": 11,
+        "transistor": 2
+      }
+    },
+    {
+      "board_id": "pcb_23f_cc_12",
+      "family_id": "FPIC_pcb_23f_cc_12",
+      "r68_role": "train_pool",
+      "wh": [
+        6184,
+        5490
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_23f_cc_12.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_23f_cc_12_smd.csv",
+      "gt_6class_total": 48,
+      "per_class": {
+        "ic": 14,
+        "capacitor": 16,
+        "diode": 1,
+        "resistor": 16,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "pcb_36f_cc_11",
+      "family_id": "FPIC_pcb_36f_cc_11",
+      "r68_role": "train_pool",
+      "wh": [
+        4902,
+        3313
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_36f_cc_11.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_36f_cc_11_smd.csv",
+      "gt_6class_total": 87,
+      "per_class": {
+        "capacitor": 41,
+        "resistor": 37,
+        "ic": 7,
+        "transistor": 1,
+        "diode": 1
+      }
+    },
+    {
+      "board_id": "pcb_40f_cc_21",
+      "family_id": "FPIC_pcb_40f_cc_21",
+      "r68_role": "train_pool",
+      "wh": [
+        7144,
+        5296
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_40f_cc_21.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_40f_cc_21_smd.csv",
+      "gt_6class_total": 70,
+      "per_class": {
+        "resistor": 46,
+        "ic": 4,
+        "capacitor": 14,
+        "transistor": 6
+      }
+    },
+    {
+      "board_id": "pcb_43f_cc_14",
+      "family_id": "FPIC_pcb_43f_cc_14",
+      "r68_role": "train_pool",
+      "wh": [
+        5073,
+        5043
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_43f_cc_14.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_43f_cc_14_smd.csv",
+      "gt_6class_total": 57,
+      "per_class": {
+        "capacitor": 10,
+        "resistor": 33,
+        "transistor": 1,
+        "inductor": 3,
+        "ic": 10
+      }
+    },
+    {
+      "board_id": "pcb_50f_cc_26",
+      "family_id": "FPIC_pcb_50f_cc_26",
+      "r68_role": "train_pool",
+      "wh": [
+        8229,
+        5010
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_50f_cc_26.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_50f_cc_26_smd.csv",
+      "gt_6class_total": 46,
+      "per_class": {
+        "capacitor": 25,
+        "resistor": 3,
+        "inductor": 8,
+        "ic": 10
+      }
+    },
+    {
+      "board_id": "pcb_83f_cc_34",
+      "family_id": "FPIC_pcb_83f_cc_34",
+      "r68_role": "train_pool",
+      "wh": [
+        7935,
+        4071
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_83f_cc_34.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_83f_cc_34_smd.csv",
+      "gt_6class_total": 749,
+      "per_class": {
+        "transistor": 31,
+        "ic": 29,
+        "capacitor": 245,
+        "resistor": 433,
+        "inductor": 11
+      }
+    },
+    {
+      "board_id": "pcb_87f_cc_33",
+      "family_id": "FPIC_pcb_87f_cc_33",
+      "r68_role": "train_pool",
+      "wh": [
+        5537,
+        5422
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_87f_cc_33.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_87f_cc_33_smd.csv",
+      "gt_6class_total": 162,
+      "per_class": {
+        "ic": 14,
+        "capacitor": 53,
+        "transistor": 11,
+        "resistor": 60,
+        "diode": 8,
+        "inductor": 16
+      }
+    },
+    {
+      "board_id": "pcb_98f_cc_33",
+      "family_id": "FPIC_pcb_98f_cc_33",
+      "r68_role": "train_pool",
+      "wh": [
+        8208,
+        3095
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round21-20261129\\raw_fpic\\pcb_98f_cc_33.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_98f_cc_33_smd.csv",
+      "gt_6class_total": 128,
+      "per_class": {
+        "capacitor": 66,
+        "resistor": 52,
+        "inductor": 4,
+        "ic": 5,
+        "transistor": 1
+      }
+    },
+    {
+      "board_id": "pcb_91f_cc_34",
+      "family_id": "FPIC_pcb_91f_cc_34",
+      "r68_role": "exposed_r24_yolo",
+      "wh": [
+        5231,
+        4441
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration24-20261125\\images\\pcb_91f_cc_34.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_91f_cc_34_smd.csv",
+      "gt_6class_total": 245,
+      "per_class": {
+        "resistor": 101,
+        "capacitor": 94,
+        "transistor": 12,
+        "diode": 17,
+        "inductor": 3,
+        "ic": 18
+      }
+    },
+    {
+      "board_id": "pcb_92f_cc_33",
+      "family_id": "FPIC_pcb_92f_cc_33",
+      "r68_role": "exposed_r24_yolo",
+      "wh": [
+        8256,
+        5504
+      ],
+      "png_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-detection-iteration24-20261125\\images\\pcb_92f_cc_33.png",
+      "csv_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-dataset-alignment-20261114\\fpic_official\\smd_annotation\\smd_annotation\\pcb_92f_cc_33_smd.csv",
+      "gt_6class_total": 337,
+      "per_class": {
+        "capacitor": 156,
+        "resistor": 138,
+        "transistor": 9,
+        "inductor": 8,
+        "ic": 12,
+        "diode": 14
+      }
+    }
+  ]
+}

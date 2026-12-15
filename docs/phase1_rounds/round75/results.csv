@@ -1,0 +1,5 @@
+round,arm,model_name,scope,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,iou75_tp,geom_1to1_tp,dual_match_exact,dropped_bg,relabeled,final_preds
+phase1_round75,deepseek_r75_sub384_s1,DeepSeek-VL-1.3B-Chat,s20_front,111,2,75,109,0.025974,0.018018,0.021277,0.029657,0,3,True,0,0,77
+phase1_round75,deepseek_r75_sub384_2stage_pure,DeepSeek-VL-1.3B-Chat,s20_front,111,3,37,108,0.075,0.027027,0.039735,0.042245,0,3,True,37,20,40
+phase1_round75,qwen3_r75_s1_600,Qwen3-VL-2B-Instruct,s20_front,111,42,71,69,0.371681,0.378378,0.375,0.254692,10,81,True,0,0,113
+phase1_round75,qwen3_r75_s1_600_2stage_pure,Qwen3-VL-2B-Instruct,s20_front,111,41,71,70,0.366071,0.369369,0.367713,0.290333,16,80,True,1,38,112

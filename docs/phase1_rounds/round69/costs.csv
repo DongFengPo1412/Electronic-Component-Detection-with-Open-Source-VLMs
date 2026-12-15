@@ -1,0 +1,7 @@
+round,config_id,model_name,mode,calls,load_s,gpu_s_total,avg_gpu_s_per_call,vis_tokens_total,gen_tokens_total,eos_hit_count,trunc_512_count,trunc_512_rate,peak_vram_mib,proj_tableA_6board_calls,proj_tableA_6board_min,pstate_start,pstate_end
+phase1_round69,deepseek__T_768,DeepSeek-VL-1.3B-Chat,T,53,9.729,795.135,15.003,30528,9539,49,4,0.0755,4011.8,506,126.68,P5,P3
+phase1_round69,deepseek__W_roi,DeepSeek-VL-1.3B-Chat,W,2,9.729,88.234,44.117,1152,1024,0,2,1.0,4011.8,6,4.57,P5,P3
+phase1_round69,qwen2__T_768,Qwen2-VL-2B-Instruct,T,53,9.345,2474.496,46.689,38637,5401,50,3,0.0566,6066.0,506,393.9,P4,P0
+phase1_round69,qwen2__W_roi,Qwen2-VL-2B-Instruct,W,2,9.345,63.077,31.538,1433,518,1,1,0.5,6066.0,6,3.31,P4,P0
+phase1_round69,qwen3__T_768,Qwen3-VL-2B-Instruct,T,53,11.381,1514.776,28.581,30528,20106,21,32,0.6038,4296.0,506,241.22,P5,P0
+phase1_round69,qwen3__W_roi,Qwen3-VL-2B-Instruct,W,2,11.381,68.548,34.274,1084,1024,0,2,1.0,4296.0,6,3.62,P5,P0

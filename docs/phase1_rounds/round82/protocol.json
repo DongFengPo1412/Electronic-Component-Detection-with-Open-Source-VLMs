@@ -1,0 +1,35 @@
+{
+  "schema_version": "r82_protocol_v1",
+  "round": "phase1_round82",
+  "title": "Full-Res 768px Batched Stage-1 Speedup & Pure FICS-DSLR -> FPIC12 Zero-Shot Cross-Domain 3-Model Benchmark",
+  "status": "COMPLETED",
+  "gt_read_during_prepare": false,
+  "frozen_inputs": {
+    "s20_35tiles": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\inputs\\r82_s20_35tiles_inputs_only.json",
+      "sha256": "7dac3d883a9a266adb7d845b0695eeac2f2eaae3c309982f9ac698657f8c68fd"
+    },
+    "fpic12_inputs": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\inputs\\r82_fpic12_inputs_only.json",
+      "sha256": "2eb2f8728351127649369233cf6b32f3a6a7480176db260e082d4de17cf45ccf"
+    }
+  },
+  "frozen_adapters": {
+    "qwen3_s1_600": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\qwen3_s1_600",
+    "qwen3_crop7_v4_s101": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s101",
+    "qwen2_s1_600": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\adapters\\qwen2_s1_600",
+    "qwen2_r81_crop7v4": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\adapters\\qwen2_r81_crop7v4",
+    "ds_sub384_s1": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\ds_sub384_s1",
+    "ds_crop7_v2": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\adapters\\ds_crop7_v2"
+  },
+  "prep_wall_s": 2.642,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "5672398cd5c130f4f48dce504789e201b09a32cc28a385f13295c7f38958f888",
+    "calls.jsonl": "34560f3f07784fb9177670d346d629a20650695a9e542407af0b384c9840640f",
+    "predictions.jsonl": "9026086fd2ff75ce9587a5ece609395d652d2557533eb63f62d82f44c77f7caf",
+    "results.csv": "8c3a814fe141d48d54ba01632ec37c029f3b259e82140b363440904fa237b076",
+    "costs.csv": "7704b6528e38eabd09775fa0bfe07056a16a194a8dfe57c806df62786c8b97a8",
+    "phase1_round82_score_report.json": "4b8ddb3f0c8a6b215560fee35301c32f42954966aaad4a1a956d5ffd56aef50e",
+    "phase1_round82_summary.md": "1521bd30658676778f2666d00d8816d41bb0db957929278c0d75787a2ba37176"
+  }
+}

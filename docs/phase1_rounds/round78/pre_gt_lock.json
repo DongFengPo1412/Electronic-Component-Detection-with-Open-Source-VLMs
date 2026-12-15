@@ -1,0 +1,19 @@
+{
+  "schema_version": "r78_pre_gt_lock_v1",
+  "round": "phase1_round78",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_calls_locked": 300,
+  "artifacts": {
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round78-20261213\\calls.jsonl",
+      "bytes": 379811,
+      "sha256": "64a280fb5fd8986800c42255ba24630377cf78f0691a668dfb912563a4294998"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round78-20261213\\predictions.jsonl",
+      "bytes": 215089,
+      "sha256": "2f1e108945cd87f41f31aa2b9f7e2b906b42b3b65b520f1b0eed27a5052d7610"
+    }
+  }
+}

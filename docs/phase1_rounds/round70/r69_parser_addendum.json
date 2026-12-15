@@ -1,0 +1,54 @@
+{
+  "schema_version": "r70_r69_parser_addendum_v1",
+  "r69_calls_audited": 165,
+  "r69_files_mutated": false,
+  "old_status_by_model": {
+    "qwen2": {
+      "parse_fail": 18,
+      "ok": 22,
+      "explicit_empty": 15
+    },
+    "deepseek": {
+      "parse_fail": 55
+    },
+    "qwen3": {
+      "partial_recovered": 34,
+      "ok": 21
+    }
+  },
+  "new_status_by_model": {
+    "qwen2": {
+      "explicit_empty": 17,
+      "ok": 22,
+      "parse_fail": 16
+    },
+    "deepseek": {
+      "parse_fail": 55
+    },
+    "qwen3": {
+      "partial_recovered": 34,
+      "ok": 21
+    }
+  },
+  "changed_calls_count": 2,
+  "changed_examples_sample": [
+    {
+      "call_id": "s18_front__W",
+      "model_key": "qwen2",
+      "old_status": "parse_fail",
+      "new_status": "explicit_empty",
+      "old_items": 0,
+      "new_items": 0,
+      "snippet": "```python\n[]\n```"
+    },
+    {
+      "call_id": "s18_front__T_003",
+      "model_key": "qwen2",
+      "old_status": "parse_fail",
+      "new_status": "explicit_empty",
+      "old_items": 0,
+      "new_items": 0,
+      "snippet": "```python\n[]\n```"
+    }
+  ]
+}

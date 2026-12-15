@@ -1,0 +1,4 @@
+round,arm,train_wall_s,train_peak_vram_mib,loss_first,loss_last,infer_calls,infer_gpu_s,infer_peak_vram_mib
+phase1_round72,ds_l3_single_box,455.514,5135.7,1.728,0.8534,28,103.55,4019.1
+phase1_round72,deepseek_tableB_240,533.02,6356.4,1.2732,0.6499,35,843.665,4080.3
+phase1_round72,qwen3_tableB_240,893.662,6226.0,1.3007,0.3926,35,1567.005,4363.2

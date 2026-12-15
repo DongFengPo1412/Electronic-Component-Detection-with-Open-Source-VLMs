@@ -1,0 +1,280 @@
+{
+  "total_calls": 28,
+  "exact_cell_accuracy": 0.7083,
+  "exact_cell_hits": "17/24",
+  "manhattan1_accuracy": 0.9583,
+  "manhattan1_hits": "23/24",
+  "paired_3way_consistent": "2/8",
+  "paired_hflip_ok": "4/8",
+  "paired_vflip_ok": "5/8",
+  "constant_collapse_pairs": "0/8",
+  "blank_control_none": "4/4",
+  "pearson_r_col_hflip": 0.6596,
+  "pearson_r_row_vflip": 0.7884,
+  "pairs_detail": {
+    "L3_TE_P01_s1_front_T060_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r1c1",
+        "pred": "r1c1",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          1
+        ]
+      },
+      "hflip": {
+        "expected": "r1c2",
+        "pred": "r1c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      },
+      "vflip": {
+        "expected": "r2c1",
+        "pred": "r1c1",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          1,
+          1
+        ]
+      }
+    },
+    "L3_TE_P02_s20_front_T010_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r1c2",
+        "pred": "r1c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      },
+      "hflip": {
+        "expected": "r1c1",
+        "pred": "r1c1",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          1
+        ]
+      },
+      "vflip": {
+        "expected": "r2c2",
+        "pred": "r2c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          2
+        ]
+      }
+    },
+    "L3_TE_P03_s20_front_T023_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r2c0",
+        "pred": "r2c0",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          0
+        ]
+      },
+      "hflip": {
+        "expected": "r2c3",
+        "pred": "r2c3",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          3
+        ]
+      },
+      "vflip": {
+        "expected": "r1c0",
+        "pred": "r0c0",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          0,
+          0
+        ]
+      }
+    },
+    "L3_TE_P04_s2_front_T038_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r2c2",
+        "pred": "r2c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          2
+        ]
+      },
+      "hflip": {
+        "expected": "r2c1",
+        "pred": "r2c1",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          1
+        ]
+      },
+      "vflip": {
+        "expected": "r1c2",
+        "pred": "r1c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      }
+    },
+    "L3_TE_P05_s3_front_T065_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r2c1",
+        "pred": "r2c1",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          1
+        ]
+      },
+      "hflip": {
+        "expected": "r2c2",
+        "pred": "r2c1",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          2,
+          1
+        ]
+      },
+      "vflip": {
+        "expected": "r1c1",
+        "pred": "r1c2",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      }
+    },
+    "L3_TE_P06_s3_front_T013_diode": {
+      "target_class": "diode",
+      "orig": {
+        "expected": "r1c2",
+        "pred": "r1c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      },
+      "hflip": {
+        "expected": "r1c1",
+        "pred": "r1c0",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          1,
+          0
+        ]
+      },
+      "vflip": {
+        "expected": "r2c2",
+        "pred": "r2c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          2
+        ]
+      }
+    },
+    "L3_TE_P07_s4_front_T014_ic": {
+      "target_class": "ic",
+      "orig": {
+        "expected": "r1c2",
+        "pred": "r1c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      },
+      "hflip": {
+        "expected": "r1c1",
+        "pred": "r1c2",
+        "hit": false,
+        "manhattan1": true,
+        "rc": [
+          1,
+          2
+        ]
+      },
+      "vflip": {
+        "expected": "r2c2",
+        "pred": "r2c2",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          2
+        ]
+      }
+    },
+    "L3_TE_P08_s4_front_T020_diode": {
+      "target_class": "diode",
+      "orig": {
+        "expected": "r1c3",
+        "pred": "r1c3",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          1,
+          3
+        ]
+      },
+      "hflip": {
+        "expected": "r1c0",
+        "pred": "r0c1",
+        "hit": false,
+        "manhattan1": false,
+        "rc": [
+          0,
+          1
+        ]
+      },
+      "vflip": {
+        "expected": "r2c3",
+        "pred": "r2c3",
+        "hit": true,
+        "manhattan1": true,
+        "rc": [
+          2,
+          3
+        ]
+      }
+    }
+  }
+}

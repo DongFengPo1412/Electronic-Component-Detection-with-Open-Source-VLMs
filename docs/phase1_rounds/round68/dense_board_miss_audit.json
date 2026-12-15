@@ -1,0 +1,653 @@
+{
+  "schema_version": "phase1_round68_funnel_audit_v1",
+  "r68_hypothesis_verdict": {
+    "rare_class_total_fpic12": 17,
+    "rare_class_s1_u16_iou30": 17,
+    "rare_class_s1_u16_iou50": 16,
+    "rare_class_refined_any_iou50": 15,
+    "rare_class_refined_v3_iou50": 15,
+    "hyp_part1_ge9_of_17_refined": true,
+    "pcb_4f_cc_10_gt": 75,
+    "pcb_4f_cc_10_r67_misses": 56,
+    "pcb_4f_cc_10_miss_u16_lt50": 47,
+    "pcb_4f_cc_10_miss_u16_lt30": 36,
+    "hyp_part2_ge28_of_56_s1_u16_miss": true,
+    "rare_class_loss_breakdown_r67": {
+      "L5_final_box_wrong_class(capacitor)": 1,
+      "L5_final_box_wrong_class(ic)": 2,
+      "L4_verifier_below_threshold": 3,
+      "L4_verifier_predicted_none": 2,
+      "L5_final_box_wrong_class(resistor)": 1,
+      "L3_dropped_or_degraded_by_refiner": 5,
+      "L5_verifier_misclassified(resistor)": 1,
+      "L5_verifier_misclassified(transistor)": 2
+    },
+    "rare_class_loss_breakdown_r64": {
+      "L5_final_box_wrong_class(capacitor)": 1,
+      "L5_final_box_wrong_class(ic)": 2,
+      "L4_verifier_below_threshold": 4,
+      "L1_no_s1_proposal_iou_lt_0_30": 7,
+      "L5_final_box_wrong_class(resistor)": 1,
+      "L4_verifier_predicted_none": 1,
+      "L5_verifier_misclassified(resistor)": 1
+    }
+  },
+  "per_board_funnel": {
+    "pcb_33f_cc_11": {
+      "gt_total": 24,
+      "size_small_lt48": 8,
+      "size_med_48_96": 14,
+      "size_large_ge96": 2,
+      "r45_truncated_windows": 0,
+      "s1_fast5_iou50": 12,
+      "s1_u8_iou30": 22,
+      "s1_u8_iou50": 11,
+      "s1_u14_iou50": 17,
+      "s1_u16_iou30": 22,
+      "s1_u16_iou50": 17,
+      "ref_u16_iou50_anyv": 23,
+      "ref_u16_iou50_v3": 23,
+      "r60_tp": 21,
+      "r64_tp": 20,
+      "r67_tp": 21,
+      "r64_loss_stages": {
+        "SURVIVED_STRICT_TP": 20,
+        "L2_s1_near_miss_0_30_to_0_50_unrefined": 1,
+        "L4_verifier_below_threshold": 1,
+        "L1_no_s1_proposal_iou_lt_0_30": 1,
+        "L5_final_box_wrong_class(ic)": 1
+      },
+      "r67_loss_stages": {
+        "SURVIVED_STRICT_TP": 21,
+        "L4_verifier_below_threshold": 1,
+        "L1_no_s1_proposal_iou_lt_0_30": 1,
+        "L5_final_box_wrong_class(ic)": 1
+      }
+    },
+    "pcb_44f_cc_16": {
+      "gt_total": 47,
+      "size_small_lt48": 0,
+      "size_med_48_96": 13,
+      "size_large_ge96": 34,
+      "r45_truncated_windows": 2,
+      "s1_fast5_iou50": 40,
+      "s1_u8_iou30": 42,
+      "s1_u8_iou50": 42,
+      "s1_u14_iou50": 47,
+      "s1_u16_iou30": 47,
+      "s1_u16_iou50": 47,
+      "ref_u16_iou50_anyv": 44,
+      "ref_u16_iou50_v3": 44,
+      "r60_tp": 37,
+      "r64_tp": 36,
+      "r67_tp": 36,
+      "r64_loss_stages": {
+        "L3_dropped_or_degraded_by_refiner": 1,
+        "SURVIVED_STRICT_TP": 36,
+        "L1_no_s1_proposal_iou_lt_0_30": 5,
+        "L5_final_box_wrong_class(resistor)": 1,
+        "L4_verifier_below_threshold": 1,
+        "L4_verifier_predicted_none": 2,
+        "L5_verifier_misclassified(resistor)": 1
+      },
+      "r67_loss_stages": {
+        "L3_dropped_or_degraded_by_refiner": 5,
+        "SURVIVED_STRICT_TP": 36,
+        "L4_verifier_predicted_none": 3,
+        "L5_final_box_wrong_class(resistor)": 1,
+        "L4_verifier_below_threshold": 1,
+        "L5_verifier_misclassified(resistor)": 1
+      }
+    },
+    "pcb_32f_cc_12": {
+      "gt_total": 43,
+      "size_small_lt48": 35,
+      "size_med_48_96": 3,
+      "size_large_ge96": 5,
+      "r45_truncated_windows": 2,
+      "s1_fast5_iou50": 27,
+      "s1_u8_iou30": 39,
+      "s1_u8_iou50": 24,
+      "s1_u14_iou50": 31,
+      "s1_u16_iou30": 42,
+      "s1_u16_iou50": 32,
+      "ref_u16_iou50_anyv": 41,
+      "ref_u16_iou50_v3": 41,
+      "r60_tp": 39,
+      "r64_tp": 37,
+      "r67_tp": 38,
+      "r64_loss_stages": {
+        "SURVIVED_STRICT_TP": 37,
+        "L1_no_s1_proposal_iou_lt_0_30": 3,
+        "L5_final_box_wrong_class(capacitor)": 1,
+        "L5_final_box_wrong_class(ic)": 1,
+        "L3_dropped_or_degraded_by_refiner": 1
+      },
+      "r67_loss_stages": {
+        "SURVIVED_STRICT_TP": 38,
+        "L6_killed_by_nms": 1,
+        "L5_final_box_wrong_class(capacitor)": 1,
+        "L5_final_box_wrong_class(ic)": 1,
+        "L3_dropped_or_degraded_by_refiner": 1,
+        "L1_no_s1_proposal_iou_lt_0_30": 1
+      }
+    },
+    "pcb_4f_cc_10": {
+      "gt_total": 75,
+      "size_small_lt48": 67,
+      "size_med_48_96": 6,
+      "size_large_ge96": 2,
+      "r45_truncated_windows": 3,
+      "s1_fast5_iou50": 8,
+      "s1_u8_iou30": 19,
+      "s1_u8_iou50": 8,
+      "s1_u14_iou50": 14,
+      "s1_u16_iou30": 31,
+      "s1_u16_iou50": 14,
+      "ref_u16_iou50_anyv": 43,
+      "ref_u16_iou50_v3": 40,
+      "r60_tp": 20,
+      "r64_tp": 18,
+      "r67_tp": 19,
+      "r64_loss_stages": {
+        "SURVIVED_STRICT_TP": 18,
+        "L1_no_s1_proposal_iou_lt_0_30": 47,
+        "L4_verifier_below_threshold": 4,
+        "L2_s1_near_miss_0_30_to_0_50_unrefined": 3,
+        "L4_verifier_predicted_none": 1,
+        "L5_final_box_wrong_class(ic)": 2
+      },
+      "r67_loss_stages": {
+        "SURVIVED_STRICT_TP": 19,
+        "L1_no_s1_proposal_iou_lt_0_30": 39,
+        "L4_verifier_below_threshold": 5,
+        "L2_s1_near_miss_0_30_to_0_50_unrefined": 4,
+        "L4_verifier_predicted_none": 2,
+        "L5_final_box_wrong_class(ic)": 2,
+        "L6_killed_by_nms": 1,
+        "L5_verifier_misclassified(transistor)": 2,
+        "L3_dropped_or_degraded_by_refiner": 1
+      }
+    }
+  },
+  "r63_extra_fp_forensics": {
+    "recovered_rare_gts": [
+      {
+        "window_id": "pcb_32f_cc_12_w1",
+        "gt_id": 17,
+        "label": "inductor",
+        "side_px_768": 36.5,
+        "spec6_true_p": 0.9642,
+        "ens14hr_true_p": 0.1586,
+        "r67_loss_stage": "L5_final_box_wrong_class(capacitor)"
+      },
+      {
+        "window_id": "pcb_4f_cc_10_w1",
+        "gt_id": 6,
+        "label": "inductor",
+        "side_px_768": 39.0,
+        "spec6_true_p": 0.6808,
+        "ens14hr_true_p": 0.0679,
+        "r67_loss_stage": "L4_verifier_below_threshold"
+      },
+      {
+        "window_id": "pcb_4f_cc_10_w2",
+        "gt_id": 16,
+        "label": "inductor",
+        "side_px_768": 68.2,
+        "spec6_true_p": 0.994,
+        "ens14hr_true_p": 0.3086,
+        "r67_loss_stage": "L4_verifier_below_threshold"
+      }
+    ],
+    "extra_fps_by_class": {
+      "resistor": 60,
+      "ic": 5,
+      "inductor": 8,
+      "capacitor": 2,
+      "transistor": 2,
+      "diode": 1
+    },
+    "extra_fps_sample": [
+      {
+        "case_id": "pcb_32f_cc_12_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          363.4,
+          475.24,
+          388.99,
+          528.77
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          57.77,
+          734.22,
+          73.36,
+          751.83
+        ],
+        "best_gt_iou_any_class": 0.578,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "ic",
+        "bbox_xyxy": [
+          0.1,
+          0.0,
+          54.65,
+          37.42
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          560.33,
+          493.94,
+          598.32,
+          509.25
+        ],
+        "best_gt_iou_any_class": 0.697,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "inductor",
+        "bbox_xyxy": [
+          555.2,
+          626.53,
+          627.95,
+          656.62
+        ],
+        "best_gt_iou_any_class": 0.747,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          5.14,
+          493.69,
+          22.15,
+          508.51
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          6.67,
+          633.12,
+          24.31,
+          647.45
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          37.17,
+          210.97,
+          53.86,
+          222.64
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w2__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          4.6,
+          527.88,
+          21.24,
+          543.24
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w3__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          454.59,
+          686.76,
+          480.7,
+          741.21
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w3__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          128.21,
+          334.02,
+          145.19,
+          346.83
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w3__six_class",
+        "pred_label": "inductor",
+        "bbox_xyxy": [
+          476.14,
+          266.71,
+          548.05,
+          297.88
+        ],
+        "best_gt_iou_any_class": 0.705,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w3__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          435.02,
+          280.47,
+          451.15,
+          298.38
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_32f_cc_12_w3__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          202.12,
+          393.95,
+          216.69,
+          407.12
+        ],
+        "best_gt_iou_any_class": 0.002,
+        "nearest_gt_label": "ic"
+      },
+      {
+        "case_id": "pcb_33f_cc_11_w1__six_class",
+        "pred_label": "capacitor",
+        "bbox_xyxy": [
+          44.66,
+          569.49,
+          80.56,
+          633.83
+        ],
+        "best_gt_iou_any_class": 0.476,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_33f_cc_11_w1__six_class",
+        "pred_label": "inductor",
+        "bbox_xyxy": [
+          590.14,
+          243.82,
+          642.02,
+          330.19
+        ],
+        "best_gt_iou_any_class": 0.583,
+        "nearest_gt_label": "diode"
+      },
+      {
+        "case_id": "pcb_33f_cc_11_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          458.2,
+          246.6,
+          497.92,
+          327.36
+        ],
+        "best_gt_iou_any_class": 0.388,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_44f_cc_16_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          559.67,
+          89.0,
+          618.29,
+          119.86
+        ],
+        "best_gt_iou_any_class": 0.0,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_44f_cc_16_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          650.38,
+          623.02,
+          706.09,
+          663.94
+        ],
+        "best_gt_iou_any_class": 0.374,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_44f_cc_16_w1__six_class",
+        "pred_label": "capacitor",
+        "bbox_xyxy": [
+          10.31,
+          387.68,
+          53.62,
+          447.56
+        ],
+        "best_gt_iou_any_class": 0.691,
+        "nearest_gt_label": "transistor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "ic",
+        "bbox_xyxy": [
+          200.85,
+          362.63,
+          284.55,
+          396.65
+        ],
+        "best_gt_iou_any_class": 0.018,
+        "nearest_gt_label": "ic"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          118.24,
+          493.92,
+          143.38,
+          510.82
+        ],
+        "best_gt_iou_any_class": 0.666,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          361.75,
+          121.63,
+          377.8,
+          151.88
+        ],
+        "best_gt_iou_any_class": 0.667,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          119.05,
+          578.84,
+          139.09,
+          627.65
+        ],
+        "best_gt_iou_any_class": 0.313,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          671.24,
+          475.04,
+          696.14,
+          503.28
+        ],
+        "best_gt_iou_any_class": 0.738,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          500.49,
+          605.5,
+          522.5,
+          654.38
+        ],
+        "best_gt_iou_any_class": 0.276,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          597.5,
+          520.37,
+          636.01,
+          559.17
+        ],
+        "best_gt_iou_any_class": 0.385,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          28.82,
+          597.06,
+          48.78,
+          625.9
+        ],
+        "best_gt_iou_any_class": 0.271,
+        "nearest_gt_label": "resistor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          665.26,
+          346.78,
+          695.13,
+          379.29
+        ],
+        "best_gt_iou_any_class": 0.631,
+        "nearest_gt_label": "capacitor"
+      },
+      {
+        "case_id": "pcb_4f_cc_10_w1__six_class",
+        "pred_label": "resistor",
+        "bbox_xyxy": [
+          539.25,
+          701.69,
+          579.9,
+          720.54
+        ],
+        "best_gt_iou_any_class": 0.437,
+        "nearest_gt_label": "resistor"
+      }
+    ]
+  },
+  "frozen_score_counterfactuals": [
+    {
+      "variant": "baseline_ens14hr_u14_v3",
+      "diagnostic_counterfactual_only": true,
+      "tp": 111,
+      "fp": 36,
+      "fn": 78,
+      "f1": 0.6607,
+      "rare_tp_of_17": 0
+    },
+    {
+      "variant": "disable_cross_class_nms",
+      "diagnostic_counterfactual_only": true,
+      "tp": 111,
+      "fp": 36,
+      "fn": 78,
+      "f1": 0.6607,
+      "rare_tp_of_17": 0
+    },
+    {
+      "variant": "drop_ref_vote_gate_v2",
+      "diagnostic_counterfactual_only": true,
+      "tp": 111,
+      "fp": 42,
+      "fn": 78,
+      "f1": 0.6491,
+      "rare_tp_of_17": 0
+    },
+    {
+      "variant": "lower_thresh_p35",
+      "diagnostic_counterfactual_only": true,
+      "tp": 121,
+      "fp": 82,
+      "fn": 68,
+      "f1": 0.6173,
+      "rare_tp_of_17": 0
+    },
+    {
+      "variant": "specialist6_rare_rescue",
+      "diagnostic_counterfactual_only": true,
+      "tp": 104,
+      "fp": 61,
+      "fn": 85,
+      "f1": 0.5876,
+      "rare_tp_of_17": 3
+    }
+  ],
+  "fics_dev6_rare_summary": [
+    {
+      "window_id": "s28_dev_w2",
+      "label": "inductor",
+      "side_px_768": 48.0,
+      "u16_s1_iou": 0.468,
+      "ref_u16_iou": 0.7675,
+      "r64_tp": false,
+      "r67_tp": false,
+      "r67_loss_stage": "L4_verifier_predicted_none"
+    },
+    {
+      "window_id": "s28_dev_w2",
+      "label": "inductor",
+      "side_px_768": 48.0,
+      "u16_s1_iou": 0.4321,
+      "ref_u16_iou": 0.7264,
+      "r64_tp": false,
+      "r67_tp": false,
+      "r67_loss_stage": "L4_verifier_below_threshold"
+    },
+    {
+      "window_id": "s29_dev_w2",
+      "label": "inductor",
+      "side_px_768": 49.0,
+      "u16_s1_iou": 0.6153,
+      "ref_u16_iou": 0.3237,
+      "r64_tp": false,
+      "r67_tp": false,
+      "r67_loss_stage": "L3_dropped_or_degraded_by_refiner"
+    }
+  ]
+}

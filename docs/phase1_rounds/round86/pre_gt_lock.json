@@ -1,0 +1,44 @@
+{
+  "schema_version": "r86_pre_gt_lock_v1",
+  "round": "phase1_round86",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_calls_locked": 4186,
+  "artifacts": {
+    "r86_rob90_s1_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\raw\\r86_rob90_s1_calls.jsonl",
+      "bytes": 141174,
+      "sha256": "09d6cc7d2c2be49664442ca6565a3c08f73c437e3e8e1ff46ec9e5f2d06aca61"
+    },
+    "r86_fpic12_s1_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\raw\\r86_fpic12_s1_calls.jsonl",
+      "bytes": 24320,
+      "sha256": "d54edddc6b471118a1275f6ed662d5dde8389ed09350cd7ffb6e2091904b3129"
+    },
+    "r86_rob90_s2_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\raw\\r86_rob90_s2_rot4_calls.jsonl",
+      "bytes": 1829617,
+      "sha256": "3ed885628e20b633faad0d053ee44418b50fc8550b6c872a9557fe86db5b51f6"
+    },
+    "r86_fpic12_s2_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\raw\\r86_fpic12_s2_rot4_calls.jsonl",
+      "bytes": 285333,
+      "sha256": "d33790da9e4ac76012a9878176dc3db8e6e0b765802cbdcae5b7061e12d7f67d"
+    },
+    "r86_nl60_s2_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\raw\\r86_nl60_s2_rot4_calls.jsonl",
+      "bytes": 379488,
+      "sha256": "bb4160d691ab6fb6774224ea9281741d2757c679a87d9b519f9254ccf4489de9"
+    },
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round86-20261213\\calls.jsonl",
+      "bytes": 2659932,
+      "sha256": "0bc7ccfbaf76916978b2e2df60bb411834fe8a14b4bedba369345809bc0e29c5"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round86-20261213\\predictions.jsonl",
+      "bytes": 327955,
+      "sha256": "025ff5218fefc469a87082a0e85d914e3a91fd7b11b811cb3791165d5ceaea76"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "r81_protocol_v1",
+  "round": "phase1_round81",
+  "title": "Calibrated Confidence (AP50/AP75/mAP50-95), Batched Efficiency & Resolution Pareto Frontier, and Symmetric Qwen2 Crop7-v4 Upgrade",
+  "status": "COMPLETED",
+  "gt_read_during_prepare": false,
+  "frozen_inputs": {
+    "q3_608_proposals": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\corpus\\r80_6board_608_inputs_only.json",
+      "sha256": "e62bc07ad328f086649e9115832bf8c5508aab1060bb7acbec1df3a30f3aa00e"
+    },
+    "crop7_v4_train_1260": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\corpus\\crop7_v4_train_1260.json",
+      "sha256": "fe6ae9bb175b03328c73edc1772e6daa9c39d44743cd2265cb9137eb0d394aff"
+    },
+    "q2_550_ctx18_proposals": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\inputs\\r81_q2_6board_550_ctx18_inputs_only.json",
+      "sha256": "8c8b09585f09b6b6cbcbefc488ffe7f3b4b4f43d44dda1cb420e8179c1e0f4ff"
+    },
+    "pareto_s4_s20_101_tiles": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\inputs\\r81_pareto_s4_s20_101_inputs_only.json",
+      "sha256": "843318aaf0a0365ce01821e08b9e7dafa95f191d53afa1903460e2b8a024189d"
+    }
+  },
+  "frozen_adapters": {
+    "qwen3_s1_600": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\qwen3_s1_600",
+    "qwen3_crop7_v4_s101": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s101",
+    "qwen2_s1_600": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\adapters\\qwen2_s1_600"
+  },
+  "tracks": {
+    "track_a": "Qwen3 Stage-2 batch_size=8 left-padded + 7-class restricted softmax confidence on 608 6-board proposals (583 GT)",
+    "track_b": "Qwen3 Stage-1 resolution Pareto (512px & 384px vs 768px) + batched Stage-2 on s4_front (66 tiles) + s20_front (35 tiles) = 163 GT",
+    "track_c": "Symmetric Qwen2 Crop7-v4 (220 updates on crop7_v4_train_1260.json) + calibrated confidence inference on 550 ctx18 6-board proposals (583 GT)"
+  },
+  "metrics_preregistered": [
+    "AP50",
+    "AP75",
+    "mAP50-95",
+    "confidence_threshold_sweep",
+    "ECE_10bin",
+    "dual_scorer_micro_f1",
+    "macro_f1_6cls",
+    "stage2_batch8_speedup",
+    "pareto_wall_time_vs_f1"
+  ],
+  "prep_wall_s": 40.318,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "65cadd0426934441439ba417c22664adc656797a74f44b9fdd1679a8408e0cc4",
+    "calls.jsonl": "ecdf2401868fd76d54be27e8aea4f8e2bdf98926b5e3d60cc3ee9655b9a9026c",
+    "predictions.jsonl": "63f16a2583bb412c6725d769f897efa4c3d2bcfba5f92c110ae41ef2b9eb7978",
+    "results.csv": "915fd2c342ec07391b6e336e3f3161a6f5d8cae2a1cce959df82face2c5b5af8",
+    "costs.csv": "88e228d6336891ab782f2b31df6abea97bb3c3e6a3bc8e3d1a8e4216d630de55",
+    "phase1_round81_score_report.json": "4c177b5d6be019d8b49d7420c71c22f6b33d2142318ecdca381343ca6f4293d0",
+    "phase1_round81_summary.md": "4abc8d8602a291c43c969edf6d9d84fdd44b006f4b433b6326d84c89fb737151"
+  }
+}

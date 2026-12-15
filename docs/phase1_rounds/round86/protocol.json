@@ -1,0 +1,41 @@
+{
+  "schema_version": "r86_protocol_v1",
+  "round": "phase1_round86",
+  "title": "Unified Final-Candidate Stress Verification (NF4-LLM+BF16-Vis S1-b4 + Crop7-v4 Rot4-TTA) Across Mobile Robustness, Cross-Domain FPIC12, and Direct 2-Stage NL",
+  "status": "COMPLETED",
+  "gt_read_during_prepare": false,
+  "frozen_inputs": {
+    "rob90_inputs": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round79-20261213\\inputs\\r79_robust_90_inputs_only.json",
+      "sha256": "ad06e437d702f40ca88d07f683dffad06e3e217529ffb0136da7898cdb2235b3"
+    },
+    "fpic12_inputs": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\inputs\\r82_fpic12_inputs_only.json",
+      "sha256": "2eb2f8728351127649369233cf6b32f3a6a7480176db260e082d4de17cf45ccf"
+    },
+    "nl60_queries": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\corpus\\r78_nl_eval_60_inputs_only.json",
+      "sha256": "ffd2d3c24f704cee89ff89f65accb9f38bb4302c5b6bfeddb6ff7c3965d0c6e4"
+    },
+    "nl60_r78_s1_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\raw\\r78_qwen3_nl_inst_calls.jsonl",
+      "sha256": "ec66b63a1715ab527a7071f219ec794e463ababfd491a03f5d1c90fc0fc37646"
+    },
+    "nl60_rot4_inputs": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round86-20261213\\inputs\\r86_nl60_rot4_inputs_only.json",
+      "sha256": "5bf2be23e707a93ce1917fc3622ab1754e9d0e325c70fa19f5085ada4ab42c23",
+      "proposals": 155,
+      "views": 620
+    }
+  },
+  "prep_wall_s": 39.613,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "4f1b32386ec82857c70b65f9be54f360957c6b40708416b79d5ad4c2e1928806",
+    "calls.jsonl": "0bc7ccfbaf76916978b2e2df60bb411834fe8a14b4bedba369345809bc0e29c5",
+    "predictions.jsonl": "025ff5218fefc469a87082a0e85d914e3a91fd7b11b811cb3791165d5ceaea76",
+    "results.csv": "f883e4e9438659bbf425cb044a2ef4909af7b8cb36f02d2a86df33052f23ffc0",
+    "costs.csv": "a64941bd1959a46f6b71328f620af16db316bf5b93840d0a60de231e7af22a2b",
+    "phase1_round86_score_report.json": "f088aac9cd553696bcef4e5c68620fd5ffc860fbacef7c97f8a1397cedb04f60",
+    "phase1_round86_summary.md": "213ab622005d46423c913a188e4bc7416c011745e0051a7de6d8488d6b8e9ff4"
+  }
+}

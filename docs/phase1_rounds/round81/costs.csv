@@ -1,0 +1,8 @@
+arm,phase,calls,wall_s,peak_vram_mib,notes
+qwen3_r81_crop7v4_b8,stage2_608_infer,608,151.04,5192.7,speedup=3.97x match_vs_b1=600/608
+qwen3_r81_pareto512,s1_101tiles,101,1985.91,4278.0,props=191
+qwen3_r81_pareto512,s2_batch8,191,48.908,5192.1,
+qwen3_r81_pareto384,s1_101tiles,101,1902.542,4285.3,props=178
+qwen3_r81_pareto384,s2_batch8,178,45.179,5191.2,
+qwen2_r81_crop7v4,train_220steps,1260,3038.01,5702.5,loss_end=0.1623
+qwen2_r81_crop7v4,stage2_550_infer,550,477.098,4482.6,

@@ -1,0 +1,49 @@
+{
+  "schema_version": "r81_pre_gt_lock_v1",
+  "round": "phase1_round81",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_calls_locked": 1729,
+  "artifacts": {
+    "r81_q3_608_batch8_conf_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_q3_608_batch8_conf_calls.jsonl",
+      "bytes": 326825,
+      "sha256": "a686345e14f4023a3b97da46229f710b2f03f2a2a8e2fbbbdefbf3e14b9a0c2a"
+    },
+    "r81_pareto_512_s1_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_pareto_512_s1_calls.jsonl",
+      "bytes": 75963,
+      "sha256": "6e002bc75751a84a5f8880cad03a58eb1ef4e73db2092dc52588ae686e4c33f5"
+    },
+    "r81_pareto_512_s2_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_pareto_512_s2_calls.jsonl",
+      "bytes": 106305,
+      "sha256": "deff120419333abffbf2e1711d4605475472f53e102136060db5db5334cb5f61"
+    },
+    "r81_pareto_384_s1_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_pareto_384_s1_calls.jsonl",
+      "bytes": 74217,
+      "sha256": "942ab51b38d6d50366f36fe228c2f86d40ae8fdde874a847a2646ea830089915"
+    },
+    "r81_pareto_384_s2_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_pareto_384_s2_calls.jsonl",
+      "bytes": 99169,
+      "sha256": "82311bb9dae12b060a1e0a32a8d933a32853bdeeacb4a39a08cb65daf984597c"
+    },
+    "r81_q2_550_crop7v4_conf_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_q2_550_crop7v4_conf_calls.jsonl",
+      "bytes": 283946,
+      "sha256": "6c091038476a796166caad4e08d3769084b4daf3cb6715f464db69e7e3bacfe6"
+    },
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round81-20261213\\calls.jsonl",
+      "bytes": 966425,
+      "sha256": "ecdf2401868fd76d54be27e8aea4f8e2bdf98926b5e3d60cc3ee9655b9a9026c"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round81-20261213\\predictions.jsonl",
+      "bytes": 347302,
+      "sha256": "63f16a2583bb412c6725d769f897efa4c3d2bcfba5f92c110ae41ef2b9eb7978"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": "r72_tableB_3model_s20_comparison_v1",
+  "eval_board": "s20_front (unseen physical family, 111 GT, 35 tiles @ 768x768, 576 visual tokens)",
+  "shared_training_budget": "240 pure-train tiles (7 families, 1,033 boxes), 2 epochs = 60 optimizer steps, LoRA r=16, seed=71",
+  "tableA_base_s20_t768": {
+    "Qwen2-VL-2B-Instruct": {
+      "tp": 5,
+      "fp": 68,
+      "fn": 106,
+      "f1": 0.0543
+    },
+    "DeepSeek-VL-1.3B-Chat": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 111,
+      "f1": 0.0
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "tp": 26,
+      "fp": 195,
+      "fn": 85,
+      "precision": 0.117647,
+      "recall": 0.234234,
+      "f1": 0.156627
+    }
+  },
+  "tableB_sft_240_s20_t768": {
+    "deepseek_tableB_240": {
+      "model_name": "DeepSeek-VL-1.3B-Chat",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 0,
+        "fp": 34,
+        "fn": 111,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "macro_f1": 0.0,
+      "iou75": {
+        "tp": 0,
+        "fp": 34,
+        "fn": 111,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "geom_1to1_tp": 0,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 15,
+          "tp": 0,
+          "fp": 15,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 19,
+          "tp": 0,
+          "fp": 19,
+          "fn": 47,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 0
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 0
+        }
+      },
+      "stage_counts": {
+        "raw_global": 162,
+        "midline_owned": 40,
+        "post_nms": 34,
+        "dropped_in_padding": 5
+      },
+      "trunc_count": 1,
+      "gpu_s_total": 843.665
+    },
+    "qwen3_tableB_240": {
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 31,
+        "fp": 88,
+        "fn": 80,
+        "precision": 0.260504,
+        "recall": 0.279279,
+        "f1": 0.269565
+      },
+      "macro_f1": 0.177807,
+      "iou75": {
+        "tp": 8,
+        "fp": 111,
+        "fn": 103,
+        "precision": 0.067227,
+        "recall": 0.072072,
+        "f1": 0.069565
+      },
+      "geom_1to1_tp": 68,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 5,
+          "tp": 2,
+          "fp": 3,
+          "fn": 40,
+          "precision": 0.4,
+          "recall": 0.047619,
+          "f1": 0.085106
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 99,
+          "tp": 23,
+          "fp": 76,
+          "fn": 24,
+          "precision": 0.232323,
+          "recall": 0.489362,
+          "f1": 0.315068
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 10,
+          "tp": 6,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.666667
+        }
+      },
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 23
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 8
+        }
+      },
+      "stage_counts": {
+        "raw_global": 197,
+        "midline_owned": 138,
+        "post_nms": 119,
+        "dropped_in_padding": 4
+      },
+      "trunc_count": 3,
+      "gpu_s_total": 1567.005
+    },
+    "qwen2_r71_native_sft": {
+      "model_name": "Qwen2-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 10,
+        "fp": 136,
+        "fn": 101,
+        "precision": 0.068493,
+        "recall": 0.09009,
+        "f1": 0.077821
+      },
+      "macro_f1": 0.052547,
+      "iou75": {
+        "tp": 2,
+        "fp": 144,
+        "fn": 109,
+        "precision": 0.013699,
+        "recall": 0.018018,
+        "f1": 0.015564
+      },
+      "geom_1to1_tp": 27,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 5,
+          "tp": 1,
+          "fp": 4,
+          "fn": 41,
+          "precision": 0.2,
+          "recall": 0.02381,
+          "f1": 0.042553
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 129,
+          "tp": 8,
+          "fp": 121,
+          "fn": 39,
+          "precision": 0.062016,
+          "recall": 0.170213,
+          "f1": 0.090909
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 7,
+          "precision": 0.333333,
+          "recall": 0.125,
+          "f1": 0.181818
+        }
+      },
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 7
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 3
+        }
+      },
+      "stage_counts": {
+        "raw_global": 309,
+        "midline_owned": 193,
+        "post_nms": 146,
+        "dropped_in_padding": 118
+      },
+      "trunc_count": 18,
+      "gpu_s_total": 2437.5
+    }
+  }
+}

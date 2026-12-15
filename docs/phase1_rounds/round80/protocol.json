@@ -1,0 +1,71 @@
+{
+  "round": "phase1_round80",
+  "seed_base": 80,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "objective": "3-Seed Reproducibility & Jittered Package-Cue Crop7-v4 Weak-Class Breakthrough across 6 Families (583 GT)",
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "crop7_v4_train_1260": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\corpus\\crop7_v4_train_1260.json",
+    "sha256": "fe6ae9bb175b03328c73edc1772e6daa9c39d44743cd2265cb9137eb0d394aff",
+    "stats": {
+      "total": 1260,
+      "jittered_positives": 529,
+      "out_size": 448,
+      "context_scale": 1.8,
+      "min_side": 96.0,
+      "class_counts": {
+        "background": 220,
+        "capacitor": 240,
+        "diode": 160,
+        "ic": 140,
+        "inductor": 120,
+        "resistor": 240,
+        "transistor": 140
+      },
+      "family_counts": {
+        "FICS_KIN_IBM36_S21_S22_S23": 205,
+        "FICS_KIN_LATTICE_ISPLSI_S14_S15": 346,
+        "FICS_KIN_TRACO_TES2N_S27_S28_S29": 60,
+        "FICS_UNIQ_S18": 69,
+        "FICS_UNIQ_S25": 157,
+        "FICS_UNIQ_S26": 348,
+        "FICS_UNIQ_S8": 75
+      }
+    }
+  },
+  "eval_6board_608_inputs": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\corpus\\r80_6board_608_inputs_only.json",
+    "sha256": "e62bc07ad328f086649e9115832bf8c5508aab1060bb7acbec1df3a30f3aa00e",
+    "gt_included": false,
+    "total": 608
+  },
+  "arms": [
+    "qwen3_r80_crop7v4_s101",
+    "qwen3_r80_crop7v4_s202",
+    "qwen3_r80_crop7v4_s303",
+    "qwen3_r80_crop7v4_3seed_vote"
+  ],
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "d60061742dafe9c90a2639738b30720a7db0cf50fd4413e97ce81986c9d36ba7",
+    "calls.jsonl": "a89285b0717c2329a48c92b4664fe6d7332a5fa4140ad5f9fd2a9e3d2a796fcb",
+    "predictions.jsonl": "a0b8bf23437c9c8183428a49fc95b312d4cddd9ea343f48906aeeae5d85410c6",
+    "results.csv": "a94f2a9adbd648fcf559325e055c729d906a1fdf93340c85db7ad6f26cd04959",
+    "costs.csv": "894903469f08827cd6a4505154ff1d981c13949506c7777215b3a3f6dc0ff82d",
+    "r80_summary.json": "9ec603e86efec09ea8336b72c5801959b9e3dd80bfc771bf55fdcb5ced4a7835",
+    "handoff.md": "e6770ab442c6d0c70b8ad2aa89172c630dcafcb14b6b9736f6a59ceb0b2280dc"
+  }
+}

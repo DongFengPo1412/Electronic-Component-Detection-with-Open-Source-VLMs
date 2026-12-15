@@ -1,0 +1,7 @@
+round,arm,train_wall_s,infer_calls,infer_gpu_s,load_s,infer_peak_vram_mib
+phase1_round77,qwen3_r77_s1_5board,0.0,471,5447.66,9.498,4366.7
+phase1_round77,qwen3_r77_s2_5board,0.0,495,486.235,12.849,4197.6
+phase1_round77,qwen2_r77_s1_5board,0.0,471,6316.983,13.425,5469.0
+phase1_round77,qwen2_r77_s2_5board,0.0,460,415.545,13.793,4422.5
+phase1_round77,deepseek_r77_s4_s1,0.0,264,430.402,10.413,4033.3
+phase1_round77,deepseek_r77_s4_s2,0.0,34,16.993,10.218,4015.2

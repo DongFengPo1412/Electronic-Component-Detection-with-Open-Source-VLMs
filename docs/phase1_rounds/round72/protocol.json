@@ -1,0 +1,59 @@
+{
+  "schema_version": "r72_protocol_v1",
+  "round": "phase1_round72",
+  "track": "DeepSeek_L3_And_Fair_3Model_TableB_240Tile_Benchmark",
+  "shared_tableB_corpus": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round71-20261213\\train_corpus\\tableB_train_sft_240.json",
+  "shared_tableB_budget": {
+    "tiles": 240,
+    "epochs": 2,
+    "grad_accum": 8,
+    "optimizer_steps": 60,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "visual_tokens": 576,
+    "seed": 71
+  },
+  "eval_target": {
+    "board": "s20_front",
+    "gt_count": 111,
+    "tiles": 35,
+    "inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round70-20261213\\r70_inputs_only.json"
+  },
+  "prompts": {
+    "l3_template": "Locate the {cls} in this PCB image. Output ONLY valid JSON: {{\"bbox_2d\":[x1,y1,x2,y2]}} with integer coordinates in [0,1000], or null if absent.",
+    "compact_t768_prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a single-line compact JSON array with NO markdown fences and NO whitespace indentation: [{\"bbox_2d\":[x1,y1,x2,y2],\"label\":\"class_name\"}] with integer coordinates in [0,1000], or [] if none."
+  },
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s24",
+      "s31",
+      "s31_front"
+    ],
+    "sealed_opened": false
+  },
+  "artifacts": {
+    "ds_l3_train": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round72-20261213\\corpus\\ds_l3_single_box_train.json",
+    "ds_l3_test_inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round72-20261213\\corpus\\ds_l3_test_inputs_only.json",
+    "ds_l3_test_gt_sealed": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round72-20261213\\corpus\\sealed_l3_test_gt.json"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "ac80f02f8a1dc781babb284580cb1900cd837246e34118ece31bb995b6247abf",
+    "calls.jsonl": "37a87b30aaebec9463b04d76bb1c7162c17bbf8ff1500666c57b2e650bb3cbeb",
+    "predictions.jsonl": "5918cd902cb2f2ce65863b72032918af15bb80602b391c5fdd03e0e8b1f33549",
+    "results.csv": "15ff561b72c35b311d48c29ec82f8a4e4677f790464b72eabfa0c44c2dc85526",
+    "costs.csv": "81ae4920a66a5eea599670689b5e7b8c75f04377ea1ab0ee4757a5d9d0346fcb",
+    "matches.csv": "a7f7c80fd4fba00314a027812b10dece7f9c150c522d58f1b37768ba4bfc581d",
+    "ds_l3_single_box_eval.json": "98aa8c540af04d76cb4dc8af0c54f7afa83e79396f32e3f6d2220319f318b0e6",
+    "tableB_3model_s20_comparison.json": "f60ecfc5aa3fcb2ff4ccb6065444c4aba140a0d5a2d502b92ca8a60579f5bcb8",
+    "r72_summary.json": "b1a8e404ca632ccd77886e56c8d03e1a8e6d9907dedd353a4a63402794cf88c2",
+    "handoff.md": "ad13baed8f89f8522c717449807526dc31fcb1f4e4683f390c5c2aaf0ec00ba1"
+  }
+}

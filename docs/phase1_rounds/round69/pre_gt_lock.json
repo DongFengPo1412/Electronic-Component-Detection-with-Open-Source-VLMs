@@ -1,0 +1,33 @@
+{
+  "schema_version": "r69_pre_gt_lock_v1",
+  "round": "phase1_round69",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_calls_locked": 165,
+  "total_pred_records_locked": 12,
+  "artifacts": {
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round69-20261213\\calls.jsonl",
+      "bytes": 409314,
+      "sha256": "5904b1faac22b161de580bc746a2d19bcba578f6a89f3f5cae981850cf34cada"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round69-20261213\\predictions.jsonl",
+      "bytes": 200824,
+      "sha256": "408feb3651ac8aa44aa21a660769a23e1ea20bbe565ee80491472bc12f0a502c"
+    },
+    "dslr_smoke_inputs_only.json": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round69-20261213\\dslr_smoke_inputs_only.json",
+      "bytes": 38409,
+      "sha256": "93584e9b6b3256bfa68d1f0e7f4e47c518594cd9dda3c6ed527f0d6ae2e4b988"
+    }
+  },
+  "raw_worker_sha256": {
+    "smoke_qwen2_calls.jsonl": "557bb1a3338b52b4c47daed86f01f70d3029e20fdd3a023f84385843490e004e",
+    "smoke_qwen2_meta.json": "38f902f22bc3b1390b4cce16b5923d0bab3b916ba2beecdd0972266477ada570",
+    "smoke_deepseek_calls.jsonl": "2037f47d463f3cdcc85800b846cb3e62dc838634230563d440509287c0e04bc4",
+    "smoke_deepseek_meta.json": "efd07a0beb61c5b86b4c0f4caf86ffdf3eb5f05e7f48b960fbc99adbf31326d2",
+    "smoke_qwen3_calls.jsonl": "e61bc4b28dbbb41d1b8e370bece9f519e47735a60ef184a5b477ee6bc8862981",
+    "smoke_qwen3_meta.json": "4e261fa455a4755b2f9d4b546946d4dd1b33cb90ac10a6bbb4e963b8c8f4cde9"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "phase1_round68_protocol_v1",
+  "round": "phase1_round68",
+  "created_at": "2026-12-13T15:10:00+08:00",
+  "owner_planner": "Carbon (gemini-4-carbon-high)",
+  "executor": "Execution model (Codex/Low-cost routing)",
+  "mode": "CPU_ONLY_AUDIT_ZERO_NEW_TRAINING_ZERO_NEW_GPU_INFERENCE",
+  "charter_ref": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-research-roadmap-20261213\\PCB毕业设计_阶段审查与自主研究总纲.md",
+  "main_repo_read_only": {
+    "path": "C:\\workspace\\Electronic-Component-Detection-with-Open-Source-VLMs",
+    "head_commit": "7dcb3a6",
+    "push_authorized": false,
+    "modify_authorized": false
+  },
+  "forbidden_sealed_holdouts": [
+    "s12",
+    "s24",
+    "s10",
+    "s16",
+    "s19",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "pcb_21f_cc_12"
+  ],
+  "hypothesis": {
+    "observation": "On fpic12_combined (189 GT across 4 physical boards), R64 top (68.10% Micro-F1) and R67 top (67.06% Micro-F1) both score 0/17 TP across rare classes (3 inductor, 6 diode, 8 transistor; 6-class Macro-Recall ~36.8%) and only 19/75 TP on one dense physical board, whereas R63 recovered inductors with extra FPs.",
+    "explanation": "Rare-class zero recall is primarily caused by Stage-2 verifier 'none'/majority bias and/or 0.65 cross-class NMS suppression rather than total absence of Stage-1 proposals; whereas the 19/75 dense board loses >=50% of missed GTs at Stage-1 proposal/refinement due to high component density, small pixel scale, and 512-token generation caps.",
+    "single_changed_factor": "Zero training/inference changes; run end-to-end CPU counterfactual funnel audit, dual-scorer recomputation, R45 template inheritance separation, and physical family kinship/exposure ledger across locked artifacts.",
+    "expected_if_true": "Rare-class refined geometric coverage (IoU>=0.50) >= 9/17 while >= 28/56 misses on the 19/75 board never reach IoU>=0.50 in Stage-1 u16 union.",
+    "decision_rule": "If rare-class Stage-1/Refiner geometric coverage >= 9/17, R71+ Qwen3 prioritizes Stage-2 rare-class crop calibration & NMS decoupling; if <= 8/17, R71+ prioritizes Stage-1 rare-class proposal coverage."
+  },
+  "matching_rule": {
+    "canonical_classes": [
+      "capacitor",
+      "resistor",
+      "inductor",
+      "diode",
+      "transistor",
+      "ic"
+    ],
+    "primary_iou_threshold": 0.5,
+    "secondary_iou_threshold": 0.75,
+    "one_to_one_greedy": true,
+    "sort_key": "(-score_if_present_else_1.0, pred_index)",
+    "tie_break": "lowest_gt_index_strict_gt_comparison",
+    "ignore_rule": "unmatched FP with IoU >= iou_threshold against any ignore_region is marked IGNORED_EDGE and excluded from FP",
+    "size_buckets_ref_scale": {
+      "formula": "max(x2 - x1, y2 - y1) in original source window coordinates",
+      "small_lt48": "[0, 48)",
+      "med_48_96": "[48, 96)",
+      "large_ge96": "[96, inf)"
+    }
+  },
+  "cost_ceiling": {
+    "max_gpu_seconds": 0.0,
+    "max_new_vlm_calls": 0
+  },
+  "status_flags": {
+    "data_valid": true,
+    "experiment_complete": true,
+    "improved": false,
+    "deployment_approved": false
+  }
+}

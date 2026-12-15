@@ -1,0 +1,48 @@
+{
+  "schema_version": "r85_protocol_v1",
+  "round": "phase1_round85",
+  "title": "Symmetric Qwen2 4-View Rotation-TTA, Pure-Qwen3 Dual-Scale (v4+v5) Fusion, Upgraded 60-Query NL Benchmark & Master Ledger (R68-R85)",
+  "status": "COMPLETED",
+  "gt_read_during_prepare": false,
+  "frozen_inputs": {
+    "q2_550_proposals": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\inputs\\r81_q2_6board_550_ctx18_inputs_only.json",
+      "sha256": "8c8b09585f09b6b6cbcbefc488ffe7f3b4b4f43d44dda1cb420e8179c1e0f4ff"
+    },
+    "q2_550_orig_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round81-20261213\\raw\\r81_q2_550_crop7v4_conf_calls.jsonl",
+      "sha256": "6c091038476a796166caad4e08d3769084b4daf3cb6715f464db69e7e3bacfe6"
+    },
+    "q2_1650_rot3_views": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round85-20261213\\inputs\\r85_q2_550_rot3_inputs_only.json",
+      "sha256": "5999c2b193c0fa39e3886ff0dba438fa4291cc88d9b5650ef82573595ff313c7"
+    },
+    "r84_v4_rot4_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\raw\\r84_v4_rot4_calls.jsonl",
+      "bytes": 1486585,
+      "sha256": "1f529531ddc39e5fa610ac64712e365c8209fb4757b53aef002cd37f2b3857c5"
+    },
+    "r84_v5_rot4_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\raw\\r84_v5_rot4_calls.jsonl",
+      "bytes": 1507177,
+      "sha256": "2148994d79b1ff19b65fb59007d5f84486b3040edace14f5eb8705b60d27d8bf"
+    },
+    "r78_nl_60_queries": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\corpus\\r78_nl_eval_60_inputs_only.json",
+      "sha256": "ffd2d3c24f704cee89ff89f65accb9f38bb4302c5b6bfeddb6ff7c3965d0c6e4"
+    }
+  },
+  "prep_wall_s": 118.714,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "1d299852b7ac91e0cc37032a680015282f3b2f44bc0140f30147abf52967ce4d",
+    "calls.jsonl": "0bd6d4f7e3623f40509f6980f0b5084be227d0f73eaabb1968672ce5b63553e2",
+    "predictions.jsonl": "cac5a4eb77030c509fcdefdf18b1dbdeea0ef519040aa22523a796dec1580bbe",
+    "nl_predictions.jsonl": "be552a7035dff80c06bbaa6d4d4a953c30f914e7c8e98fe7f9312fd098345def",
+    "results.csv": "91110eae3f8d890cd40e895032fba80d47d2b6c94604e6b8fabfb5e3f78277ae",
+    "costs.csv": "90e92d5faeeb9642fd8db7f032951515f87c56ab2b877a5cd93ec2100d3cc58e",
+    "phase1_round85_score_report.json": "dc4a92b41f5a7414bca690d7d653a2cb8cbeee3a6b16d86c6b0ccd8e41f761fc",
+    "phase1_round85_summary.md": "0bcf5ee361e104044a01a3b0a70628812b287b386ed7c0acc8815ee67f3a996b",
+    "master_tables_r68_r85.json": "b697f5098bd927369e4f32a78b549c968fc150e65ee3c31415c55fbedb778b43",
+    "PHASE1_THESIS_EVIDENCE_R68_R85.md": "4e633555c253c24bdb7fae11dcdb43785aefd0b217122ca474ba24c9f8c3f943"
+  }
+}

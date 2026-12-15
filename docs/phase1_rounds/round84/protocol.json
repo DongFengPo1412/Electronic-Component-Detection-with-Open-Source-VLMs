@@ -1,0 +1,58 @@
+{
+  "schema_version": "r84_protocol_v1",
+  "round": "phase1_round84",
+  "title": "Pin/Silkscreen-Unoccluded 504px Crop7-v5 & 4-View Calibrated Rotation-TTA on Frozen 607 R83 Proposals (583 GT)",
+  "status": "COMPLETED",
+  "gt_read_during_eval_prepare": false,
+  "crop7_v5_train_1680": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\corpus\\crop7_v5_train_1680.json",
+    "sha256": "2884cce8d525961d97efea68f0182a220d314c8ec250821b327b63bd5217dde0",
+    "stats": {
+      "total": 1680,
+      "jittered_positives": 730,
+      "out_size": 504,
+      "context_scale": 2.0,
+      "min_side": 112.0,
+      "box_expand": 0.05,
+      "box_width": 2,
+      "class_counts": {
+        "background": 240,
+        "capacitor": 266,
+        "diode": 240,
+        "ic": 240,
+        "inductor": 168,
+        "resistor": 266,
+        "transistor": 260
+      },
+      "family_counts": {
+        "FICS_KIN_IBM36_S21_S22_S23": 267,
+        "FICS_KIN_LATTICE_ISPLSI_S14_S15": 495,
+        "FICS_KIN_TRACO_TES2N_S27_S28_S29": 68,
+        "FICS_UNIQ_S18": 75,
+        "FICS_UNIQ_S25": 186,
+        "FICS_UNIQ_S26": 504,
+        "FICS_UNIQ_S8": 85
+      }
+    }
+  },
+  "eval_inputs": {
+    "v4_rot4_2428": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\inputs\\r84_607_v4_rot4_inputs_only.json",
+      "sha256": "e494ec86ca4f0a197957e9726cb442b4d19370c124ad4230a0e6bbc86c74f777"
+    },
+    "v5_rot4_2428": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\inputs\\r84_607_v5_rot4_inputs_only.json",
+      "sha256": "e2151a6e10bbcbce468704593103b76673d1326ab0331fb3b266785b5bc687b7"
+    }
+  },
+  "prep_wall_s": 575.722,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "b0ff697852452ac8f44b4ff7e01795dfe30f9b1df49403453c27e7841b8c0c17",
+    "calls.jsonl": "9bc577e9e979f09d976a8febbe61a2ca1a48db4f4ba1ab4941c4363e6e1d109f",
+    "predictions.jsonl": "98dd046c80ce06770e8c12ec95953ff6942b74dfe5bccdb998d68a3ab717af5b",
+    "results.csv": "cae923aa02740c230f04ded6f52f92917c1f7cb3154291335a34b5996586695c",
+    "costs.csv": "22edf00da3254368081b02f16d184700e8fae754e4bbff4e182d4a055b508677",
+    "phase1_round84_score_report.json": "3859019338faa548ed0bf6954d205119de62e8f3b21c299b009b4153f985229b",
+    "phase1_round84_summary.md": "60bbcdb4cceeecd8e1de838f7d7edda87a087d61a36806ae2e95b864122bffe3"
+  }
+}

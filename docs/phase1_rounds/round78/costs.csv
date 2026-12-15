@@ -1,0 +1,6 @@
+round,arm,train_wall_s,train_peak_vram_mib,infer_calls,infer_gpu_s,infer_peak_vram_mib
+phase1_round78,qwen3_r78_nl_inst,2687.107,7371.0,60,1304.462,4375.5
+phase1_round78,qwen3_r75_s1_600_nl,0.0,0.0,60,2657.837,4375.5
+phase1_round78,qwen3_base_zeroshot_nl,0.0,0.0,60,2858.012,4305.6
+phase1_round78,qwen2_r76_s1_600_nl,0.0,0.0,60,2184.61,5469.0
+phase1_round78,deepseek_r75_sub384_nl,0.0,0.0,60,628.011,4036.9

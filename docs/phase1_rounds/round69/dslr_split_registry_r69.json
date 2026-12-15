@@ -1,0 +1,494 @@
+{
+  "schema_version": "r69_dslr_split_registry_v1",
+  "forbidden_sealed_boards_untouched": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "physical_family_disjointness_verified": true,
+  "physical_family_count_by_split": {
+    "DSLR_DEV_6FAM": 6,
+    "DSLR_CLEAN_RESERVE_UNEXPOSED": 1,
+    "FICS_TRAIN_AND_KINSHIP_POOL": 7,
+    "EXCLUDED_WACV_OVERLAP": 1
+  },
+  "dslr_smoke_2board": [
+    {
+      "side_id": "s18_front",
+      "family_id": "FICS_UNIQ_S18",
+      "gt_6class_total": 36
+    },
+    {
+      "side_id": "s20_front",
+      "family_id": "FICS_UNIQ_S20",
+      "gt_6class_total": 111
+    }
+  ],
+  "splits": {
+    "DSLR_DEV_6FAM": [
+      {
+        "board_id": "s1",
+        "side_id": "s1_front",
+        "family_id": "FICS_UNIQ_S1",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 85,
+        "per_class": {
+          "resistor": 43,
+          "capacitor": 34,
+          "ic": 6,
+          "inductor": 2
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s20",
+        "side_id": "s20_front",
+        "family_id": "FICS_UNIQ_S20",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 111,
+        "per_class": {
+          "capacitor": 42,
+          "resistor": 47,
+          "diode": 9,
+          "ic": 8,
+          "inductor": 3,
+          "transistor": 2
+        },
+        "smoke_role": "dev_6fam_dense_smoke"
+      },
+      {
+        "board_id": "s2",
+        "side_id": "s2_front",
+        "family_id": "FICS_UNIQ_S2",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 58,
+        "per_class": {
+          "capacitor": 11,
+          "ic": 6,
+          "resistor": 33,
+          "diode": 8
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s30",
+        "side_id": "s30_front",
+        "family_id": "FICS_UNIQ_S30",
+        "r68_role": "exposed_dev_regression",
+        "gt_6class_total": 225,
+        "per_class": {
+          "resistor": 68,
+          "capacitor": 138,
+          "ic": 10,
+          "inductor": 9
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s3",
+        "side_id": "s3_front",
+        "family_id": "FICS_UNIQ_S3",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 52,
+        "per_class": {
+          "diode": 2,
+          "ic": 9,
+          "capacitor": 22,
+          "resistor": 18,
+          "inductor": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s4",
+        "side_id": "s4_front",
+        "family_id": "FICS_UNIQ_S4",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 52,
+        "per_class": {
+          "ic": 4,
+          "capacitor": 22,
+          "inductor": 3,
+          "transistor": 4,
+          "resistor": 18,
+          "diode": 1
+        },
+        "smoke_role": null
+      }
+    ],
+    "DSLR_DEV_AUX_SAME_FAMILY": [
+      {
+        "board_id": "s2",
+        "side_id": "s2_back",
+        "family_id": "FICS_UNIQ_S2",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 48,
+        "per_class": {
+          "capacitor": 10,
+          "diode": 2,
+          "resistor": 31,
+          "ic": 5
+        },
+        "smoke_role": null
+      }
+    ],
+    "DSLR_CLEAN_RESERVE_UNEXPOSED": [
+      {
+        "board_id": "s31",
+        "side_id": "s31_front",
+        "family_id": "FICS_UNIQ_S31",
+        "r68_role": "exposed_pre_phase1_or_forbidden_fics",
+        "gt_6class_total": 64,
+        "per_class": {
+          "capacitor": 14,
+          "diode": 10,
+          "ic": 6,
+          "resistor": 30,
+          "transistor": 4
+        },
+        "smoke_role": null
+      }
+    ],
+    "EXCLUDED_WACV_OVERLAP": [
+      {
+        "board_id": "s9",
+        "side_id": "s9_front",
+        "family_id": "FICS_OVERLAP_WACV2019_EXCLUDED",
+        "r68_role": "excluded_wacv_overlap",
+        "gt_6class_total": 131,
+        "per_class": {
+          "diode": 11,
+          "ic": 4,
+          "capacitor": 76,
+          "resistor": 40
+        },
+        "smoke_role": null
+      }
+    ],
+    "FICS_TRAIN_AND_KINSHIP_POOL": [
+      {
+        "board_id": "s14",
+        "side_id": "s14_back1",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 170,
+        "per_class": {
+          "capacitor": 73,
+          "resistor": 93,
+          "inductor": 1,
+          "ic": 3
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s14",
+        "side_id": "s14_back2",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 196,
+        "per_class": {
+          "capacitor": 76,
+          "resistor": 115,
+          "inductor": 1,
+          "ic": 4
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s14",
+        "side_id": "s14_front1",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 103,
+        "per_class": {
+          "capacitor": 35,
+          "resistor": 38,
+          "transistor": 4,
+          "diode": 5,
+          "inductor": 3,
+          "ic": 18
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s14",
+        "side_id": "s14_front2",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 78,
+        "per_class": {
+          "capacitor": 22,
+          "inductor": 5,
+          "diode": 7,
+          "ic": 14,
+          "resistor": 30
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s15",
+        "side_id": "s15_back1",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 135,
+        "per_class": {
+          "capacitor": 74,
+          "resistor": 57,
+          "ic": 4
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s15",
+        "side_id": "s15_back2",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 206,
+        "per_class": {
+          "capacitor": 90,
+          "ic": 22,
+          "resistor": 90,
+          "transistor": 4
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s15",
+        "side_id": "s15_front1",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 56,
+        "per_class": {
+          "capacitor": 12,
+          "resistor": 20,
+          "diode": 6,
+          "ic": 16,
+          "inductor": 2
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s15",
+        "side_id": "s15_front2",
+        "family_id": "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+        "r68_role": "train_pool",
+        "gt_6class_total": 99,
+        "per_class": {
+          "capacitor": 35,
+          "diode": 6,
+          "resistor": 37,
+          "transistor": 4,
+          "ic": 17
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s18",
+        "side_id": "s18_front",
+        "family_id": "FICS_UNIQ_S18",
+        "r68_role": "train_pool",
+        "gt_6class_total": 36,
+        "per_class": {
+          "capacitor": 18,
+          "resistor": 13,
+          "ic": 3,
+          "diode": 1,
+          "inductor": 1
+        },
+        "smoke_role": "legacy_s18_smoke_anchor_base_zeroshot_only"
+      },
+      {
+        "board_id": "s21",
+        "side_id": "s21_front",
+        "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+        "r68_role": "train_pool",
+        "gt_6class_total": 230,
+        "per_class": {
+          "capacitor": 104,
+          "diode": 3,
+          "ic": 5,
+          "resistor": 113,
+          "transistor": 5
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s22",
+        "side_id": "s22_front",
+        "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+        "r68_role": "train_pool",
+        "gt_6class_total": 218,
+        "per_class": {
+          "capacitor": 95,
+          "resistor": 97,
+          "ic": 10,
+          "diode": 2,
+          "transistor": 14
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s23",
+        "side_id": "s23_front",
+        "family_id": "FICS_KIN_IBM36_S21_S22_S23",
+        "r68_role": "candidate_clean_dev_or_cv_kinship_downgraded",
+        "gt_6class_total": 173,
+        "per_class": {
+          "capacitor": 77,
+          "ic": 8,
+          "resistor": 87,
+          "transistor": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s25",
+        "side_id": "s25_front",
+        "family_id": "FICS_UNIQ_S25",
+        "r68_role": "train_pool",
+        "gt_6class_total": 305,
+        "per_class": {
+          "capacitor": 174,
+          "diode": 2,
+          "ic": 22,
+          "resistor": 107
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s26",
+        "side_id": "s26_back1",
+        "family_id": "FICS_UNIQ_S26",
+        "r68_role": "train_pool",
+        "gt_6class_total": 138,
+        "per_class": {
+          "capacitor": 81,
+          "resistor": 57
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s26",
+        "side_id": "s26_back2",
+        "family_id": "FICS_UNIQ_S26",
+        "r68_role": "train_pool",
+        "gt_6class_total": 141,
+        "per_class": {
+          "capacitor": 85,
+          "resistor": 56
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s26",
+        "side_id": "s26_front1",
+        "family_id": "FICS_UNIQ_S26",
+        "r68_role": "train_pool",
+        "gt_6class_total": 207,
+        "per_class": {
+          "capacitor": 31,
+          "resistor": 105,
+          "inductor": 6,
+          "transistor": 38,
+          "diode": 9,
+          "ic": 18
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s26",
+        "side_id": "s26_front2",
+        "family_id": "FICS_UNIQ_S26",
+        "r68_role": "train_pool",
+        "gt_6class_total": 176,
+        "per_class": {
+          "capacitor": 27,
+          "diode": 5,
+          "ic": 22,
+          "inductor": 6,
+          "resistor": 91,
+          "transistor": 25
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s27",
+        "side_id": "s27_front",
+        "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+        "r68_role": "train_pool",
+        "gt_6class_total": 22,
+        "per_class": {
+          "resistor": 5,
+          "ic": 3,
+          "capacitor": 10,
+          "inductor": 3,
+          "transistor": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s28",
+        "side_id": "s28_front",
+        "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+        "r68_role": "exposed_dev_regression",
+        "gt_6class_total": 28,
+        "per_class": {
+          "resistor": 8,
+          "ic": 3,
+          "capacitor": 12,
+          "inductor": 3,
+          "transistor": 1,
+          "diode": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s29",
+        "side_id": "s29_front",
+        "family_id": "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+        "r68_role": "exposed_dev_regression",
+        "gt_6class_total": 19,
+        "per_class": {
+          "resistor": 6,
+          "ic": 3,
+          "capacitor": 8,
+          "inductor": 1,
+          "transistor": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s8",
+        "side_id": "s8_back",
+        "family_id": "FICS_UNIQ_S8",
+        "r68_role": "train_pool",
+        "gt_6class_total": 13,
+        "per_class": {
+          "resistor": 7,
+          "capacitor": 5,
+          "ic": 1
+        },
+        "smoke_role": null
+      },
+      {
+        "board_id": "s8",
+        "side_id": "s8_front",
+        "family_id": "FICS_UNIQ_S8",
+        "r68_role": "train_pool",
+        "gt_6class_total": 21,
+        "per_class": {
+          "transistor": 3,
+          "resistor": 9,
+          "diode": 1,
+          "capacitor": 8
+        },
+        "smoke_role": null
+      }
+    ]
+  }
+}

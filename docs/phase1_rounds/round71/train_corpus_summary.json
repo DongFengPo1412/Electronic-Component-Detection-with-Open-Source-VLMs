@@ -1,0 +1,52 @@
+{
+  "schema_version": "r71_train_corpus_summary_v1",
+  "pure_train_sides": 19,
+  "pure_train_families": [
+    "FICS_KIN_IBM36_S21_S22_S23",
+    "FICS_KIN_LATTICE_ISPLSI_S14_S15",
+    "FICS_KIN_TRACO_TES2N_S27_S28_S29",
+    "FICS_UNIQ_S18",
+    "FICS_UNIQ_S25",
+    "FICS_UNIQ_S26",
+    "FICS_UNIQ_S8"
+  ],
+  "tableB_240": {
+    "total_tiles": 240,
+    "rare_tiles": 120,
+    "empty_tiles": 24,
+    "fill_tiles": 96,
+    "total_boxes": 1033,
+    "per_class_boxes": {
+      "resistor": 416,
+      "capacitor": 344,
+      "transistor": 132,
+      "diode": 54,
+      "inductor": 29,
+      "ic": 58
+    },
+    "per_family_tiles": {
+      "FICS_UNIQ_S26": 72,
+      "FICS_KIN_LATTICE_ISPLSI_S14_S15": 64,
+      "FICS_UNIQ_S8": 24,
+      "FICS_KIN_IBM36_S21_S22_S23": 34,
+      "FICS_UNIQ_S25": 20,
+      "FICS_UNIQ_S18": 13,
+      "FICS_KIN_TRACO_TES2N_S27_S28_S29": 13
+    },
+    "json_sha256": "b91fd0b14f2c4559c81069cf0d4f0ea72444f2a8b7ca0a72b077fd1c6f15e010"
+  },
+  "deepseek_l1_l2": {
+    "total_samples": 460,
+    "l1_count": 256,
+    "l2_source_tiles": 60,
+    "l2_total_count": 204,
+    "l2_target_quadrant_hist": {
+      "top-left": 45,
+      "top-right": 45,
+      "bottom-left": 45,
+      "bottom-right": 45,
+      "none": 24
+    },
+    "json_sha256": "66f25fbe2be735ac373f6db2ce2f6d7e1151abc8a5965d521b9cd8cfb55b388c"
+  }
+}

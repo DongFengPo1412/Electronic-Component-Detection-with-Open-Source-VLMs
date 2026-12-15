@@ -1,0 +1,8 @@
+round,arm,mode,queries,gt_in_scope,tp,fp,fn,precision,recall,overall_micro_f1,all_6class_f1,single_present_f1,exclusion_f1,zh_multi_f1,region_half_f1,absent_empty_hits,absent_fp,unauth_leaks,unauth_leak_rate,switch_rate,parse_ok,dual_match_exact
+phase1_round78,qwen3_base_zeroshot_nl,true_vlm_reinfer,60,251,73,346,178,0.174224,0.290837,0.21791,0.196364,0.275862,0.169231,0.373626,0.188679,3/12,10,80,0.3213,1.0,60/60,True
+phase1_round78,qwen3_r75_s1_600_nl,true_vlm_reinfer,60,251,110,244,141,0.310734,0.438247,0.363636,0.502463,0.323232,0.16092,0.666667,0.227642,3/12,27,153,0.5977,1.0,60/60,True
+phase1_round78,qwen3_r78_nl_inst,true_vlm_reinfer,60,251,83,72,168,0.535484,0.330677,0.408867,0.53125,0.137931,0.292683,0.615385,0.101266,12/12,0,10,0.1471,0.9792,60/60,True
+phase1_round78,qwen2_r76_s1_600_nl,true_vlm_reinfer,60,251,40,250,211,0.137931,0.159363,0.147874,0.236686,0.179487,0.0,0.245614,0.109091,1/12,49,143,0.6327,0.7917,60/60,True
+phase1_round78,deepseek_r75_sub384_nl,true_vlm_reinfer,60,251,1,114,250,0.008696,0.003984,0.005464,0.012987,0.0,0.0,0.0,0.0,0/12,15,35,0.5303,1.0,60/60,True
+phase1_round78,qwen3_r76_2stage_cpu_filter,cpu_filter_control,60,251,156,64,95,0.709091,0.621514,0.66242,0.694301,0.652174,0.676923,0.745763,0.571429,10/12,3,14,0.1061,0.8958,60/60,True
+phase1_round78,qwen2_r76_2stage_cpu_filter,cpu_filter_control,60,251,55,95,196,0.366667,0.219124,0.274314,0.299401,0.255319,0.307692,0.352941,0.168675,11/12,1,6,0.0682,0.875,60/60,True

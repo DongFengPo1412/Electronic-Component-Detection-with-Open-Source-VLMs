@@ -1,0 +1,1010 @@
+{
+  "schema_version": "r72_summary_v1",
+  "round": "phase1_round72",
+  "all_dual_scorers_exact": true,
+  "ds_l3_eval": {
+    "schema_version": "r72_ds_l3_eval_v1",
+    "total_calls": 28,
+    "json_parse_rate": "28/28",
+    "blank_control_null": "4/4",
+    "real_flip_count": 24,
+    "iou50_hits": "0/24",
+    "iou25_hits": "0/24",
+    "mean_iou": 0.004,
+    "mean_center_err_1000px": 575.37,
+    "flip_coordinate_following": {
+      "valid_hflip_pairs": 8,
+      "mean_abs_xorig_plus_xhflip_minus_1000": 767.25,
+      "pearson_r_cx_orig_vs_1000_minus_hflip": -0.4322,
+      "hflip_correct_half_shift": "0/8",
+      "valid_vflip_pairs": 8,
+      "mean_abs_yorig_plus_yvflip_minus_1000": 763.0,
+      "pearson_r_cy_orig_vs_1000_minus_vflip": -0.0068,
+      "vflip_correct_half_shift": "0/8"
+    },
+    "pairs_detail": {
+      "L3_TE_P01_s1_front_T060_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            199.0,
+            273.0,
+            482.0,
+            625.0
+          ],
+          "pred_bb": [
+            220.0,
+            100.0,
+            400.0,
+            280.0
+          ],
+          "iou": 0.0096,
+          "cerr": 260.79,
+          "pred_center": [
+            310.0,
+            190.0
+          ],
+          "gt_center": [
+            340.5,
+            449.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            518.0,
+            273.0,
+            801.0,
+            625.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            47.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 714.29,
+          "pred_center": [
+            33.5,
+            105.0
+          ],
+          "gt_center": [
+            659.5,
+            449.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            199.0,
+            375.0,
+            482.0,
+            727.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            43.0,
+            100.0
+          ],
+          "iou": 0.0,
+          "cerr": 584.38,
+          "pred_center": [
+            31.5,
+            55.0
+          ],
+          "gt_center": [
+            340.5,
+            551.0
+          ]
+        }
+      },
+      "L3_TE_P02_s20_front_T010_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            509.0,
+            290.0,
+            743.0,
+            396.0
+          ],
+          "pred_bb": [
+            222.0,
+            100.0,
+            400.0,
+            280.0
+          ],
+          "iou": 0.0,
+          "cerr": 350.19,
+          "pred_center": [
+            311.0,
+            190.0
+          ],
+          "gt_center": [
+            626.0,
+            343.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            257.0,
+            290.0,
+            491.0,
+            396.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            48.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 415.02,
+          "pred_center": [
+            34.0,
+            105.0
+          ],
+          "gt_center": [
+            374.0,
+            343.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            509.0,
+            604.0,
+            743.0,
+            710.0
+          ],
+          "pred_bb": [
+            20.0,
+            100.0,
+            42.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 781.71,
+          "pred_center": [
+            31.0,
+            150.0
+          ],
+          "gt_center": [
+            626.0,
+            657.0
+          ]
+        }
+      },
+      "L3_TE_P03_s20_front_T023_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            52.0,
+            517.0,
+            203.0,
+            733.0
+          ],
+          "pred_bb": [
+            20.0,
+            102.0,
+            43.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 483.62,
+          "pred_center": [
+            31.5,
+            151.0
+          ],
+          "gt_center": [
+            127.5,
+            625.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            797.0,
+            517.0,
+            948.0,
+            733.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            48.0,
+            120.0
+          ],
+          "iou": 0.0,
+          "cerr": 1008.31,
+          "pred_center": [
+            34.0,
+            65.0
+          ],
+          "gt_center": [
+            872.5,
+            625.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            52.0,
+            267.0,
+            203.0,
+            483.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            47.0,
+            100.0
+          ],
+          "iou": 0.0,
+          "cerr": 333.52,
+          "pred_center": [
+            33.5,
+            55.0
+          ],
+          "gt_center": [
+            127.5,
+            375.0
+          ]
+        }
+      },
+      "L3_TE_P04_s2_front_T038_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            299.0,
+            359.0,
+            780.0,
+            845.0
+          ],
+          "pred_bb": [
+            22.0,
+            10.0,
+            40.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 711.04,
+          "pred_center": [
+            31.0,
+            105.0
+          ],
+          "gt_center": [
+            539.5,
+            602.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            220.0,
+            359.0,
+            701.0,
+            845.0
+          ],
+          "pred_bb": [
+            12.0,
+            102.0,
+            28.0,
+            270.0
+          ],
+          "iou": 0.0,
+          "cerr": 605.88,
+          "pred_center": [
+            20.0,
+            186.0
+          ],
+          "gt_center": [
+            460.5,
+            602.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            299.0,
+            155.0,
+            780.0,
+            641.0
+          ],
+          "pred_bb": [
+            10.0,
+            10.0,
+            28.0,
+            100.0
+          ],
+          "iou": 0.0,
+          "cerr": 623.35,
+          "pred_center": [
+            19.0,
+            55.0
+          ],
+          "gt_center": [
+            539.5,
+            398.0
+          ]
+        }
+      },
+      "L3_TE_P05_s3_front_T065_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            352.0,
+            404.0,
+            634.0,
+            771.0
+          ],
+          "pred_bb": [
+            20.0,
+            100.0,
+            482.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 499.97,
+          "pred_center": [
+            251.0,
+            150.0
+          ],
+          "gt_center": [
+            493.0,
+            587.5
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            366.0,
+            404.0,
+            648.0,
+            771.0
+          ],
+          "pred_bb": [
+            20.0,
+            102.0,
+            48.0,
+            220.0
+          ],
+          "iou": 0.0,
+          "cerr": 636.89,
+          "pred_center": [
+            34.0,
+            161.0
+          ],
+          "gt_center": [
+            507.0,
+            587.5
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            352.0,
+            229.0,
+            634.0,
+            596.0
+          ],
+          "pred_bb": [
+            12.0,
+            10.0,
+            28.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 564.17,
+          "pred_center": [
+            20.0,
+            105.0
+          ],
+          "gt_center": [
+            493.0,
+            412.5
+          ]
+        }
+      },
+      "L3_TE_P06_s3_front_T013_diode": {
+        "target_class": "diode",
+        "orig": {
+          "gt_bb": [
+            431.0,
+            215.0,
+            850.0,
+            582.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            47.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 674.23,
+          "pred_center": [
+            33.5,
+            105.0
+          ],
+          "gt_center": [
+            640.5,
+            398.5
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            150.0,
+            215.0,
+            569.0,
+            582.0
+          ],
+          "pred_bb": [
+            20.0,
+            100.0,
+            48.0,
+            270.0
+          ],
+          "iou": 0.0,
+          "cerr": 389.27,
+          "pred_center": [
+            34.0,
+            185.0
+          ],
+          "gt_center": [
+            359.5,
+            398.5
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            431.0,
+            418.0,
+            850.0,
+            785.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            47.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 784.19,
+          "pred_center": [
+            33.5,
+            105.0
+          ],
+          "gt_center": [
+            640.5,
+            601.5
+          ]
+        }
+      },
+      "L3_TE_P07_s4_front_T014_ic": {
+        "target_class": "ic",
+        "orig": {
+          "gt_bb": [
+            314.0,
+            161.0,
+            736.0,
+            643.0
+          ],
+          "pred_bb": [
+            222.0,
+            100.0,
+            400.0,
+            270.0
+          ],
+          "iou": 0.0418,
+          "cerr": 304.77,
+          "pred_center": [
+            311.0,
+            185.0
+          ],
+          "gt_center": [
+            525.0,
+            402.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            264.0,
+            161.0,
+            686.0,
+            643.0
+          ],
+          "pred_bb": [
+            222.0,
+            100.0,
+            430.0,
+            220.0
+          ],
+          "iou": 0.0448,
+          "cerr": 284.19,
+          "pred_center": [
+            326.0,
+            160.0
+          ],
+          "gt_center": [
+            475.0,
+            402.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            314.0,
+            357.0,
+            736.0,
+            839.0
+          ],
+          "pred_bb": [
+            10.0,
+            10.0,
+            27.0,
+            100.0
+          ],
+          "iou": 0.0,
+          "cerr": 742.56,
+          "pred_center": [
+            18.5,
+            55.0
+          ],
+          "gt_center": [
+            525.0,
+            598.0
+          ]
+        }
+      },
+      "L3_TE_P08_s4_front_T020_diode": {
+        "target_class": "diode",
+        "orig": {
+          "gt_bb": [
+            723.0,
+            223.0,
+            857.0,
+            507.0
+          ],
+          "pred_bb": [
+            20.0,
+            100.0,
+            48.0,
+            270.0
+          ],
+          "iou": 0.0,
+          "cerr": 777.13,
+          "pred_center": [
+            34.0,
+            185.0
+          ],
+          "gt_center": [
+            790.0,
+            365.0
+          ]
+        },
+        "hflip": {
+          "gt_bb": [
+            143.0,
+            223.0,
+            277.0,
+            507.0
+          ],
+          "pred_bb": [
+            20.0,
+            10.0,
+            47.0,
+            200.0
+          ],
+          "iou": 0.0,
+          "cerr": 314.25,
+          "pred_center": [
+            33.5,
+            105.0
+          ],
+          "gt_center": [
+            210.0,
+            365.0
+          ]
+        },
+        "vflip": {
+          "gt_bb": [
+            723.0,
+            493.0,
+            857.0,
+            777.0
+          ],
+          "pred_bb": [
+            10.0,
+            10.0,
+            27.0,
+            100.0
+          ],
+          "iou": 0.0,
+          "cerr": 965.2,
+          "pred_center": [
+            18.5,
+            55.0
+          ],
+          "gt_center": [
+            790.0,
+            635.0
+          ]
+        }
+      }
+    }
+  },
+  "tableB_comparison": {
+    "schema_version": "r72_tableB_3model_s20_comparison_v1",
+    "eval_board": "s20_front (unseen physical family, 111 GT, 35 tiles @ 768x768, 576 visual tokens)",
+    "shared_training_budget": "240 pure-train tiles (7 families, 1,033 boxes), 2 epochs = 60 optimizer steps, LoRA r=16, seed=71",
+    "tableA_base_s20_t768": {
+      "Qwen2-VL-2B-Instruct": {
+        "tp": 5,
+        "fp": 68,
+        "fn": 106,
+        "f1": 0.0543
+      },
+      "DeepSeek-VL-1.3B-Chat": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 111,
+        "f1": 0.0
+      },
+      "Qwen3-VL-2B-Instruct": {
+        "tp": 26,
+        "fp": 195,
+        "fn": 85,
+        "precision": 0.117647,
+        "recall": 0.234234,
+        "f1": 0.156627
+      }
+    },
+    "tableB_sft_240_s20_t768": {
+      "deepseek_tableB_240": {
+        "model_name": "DeepSeek-VL-1.3B-Chat",
+        "gt_total": 111,
+        "micro_iou50": {
+          "tp": 0,
+          "fp": 34,
+          "fn": 111,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "macro_f1": 0.0,
+        "iou75": {
+          "tp": 0,
+          "fp": 34,
+          "fn": 111,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "geom_1to1_tp": 0,
+        "per_class": {
+          "capacitor": {
+            "gt": 42,
+            "pred": 15,
+            "tp": 0,
+            "fp": 15,
+            "fn": 42,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "resistor": {
+            "gt": 47,
+            "pred": 19,
+            "tp": 0,
+            "fp": 19,
+            "fn": 47,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "inductor": {
+            "gt": 3,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 9,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 2,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ic": {
+            "gt": 8,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "size_buckets": {
+          "small_lt48": {
+            "gt": 0,
+            "tp": 0
+          },
+          "med_48_96": {
+            "gt": 90,
+            "tp": 0
+          },
+          "large_ge96": {
+            "gt": 21,
+            "tp": 0
+          }
+        },
+        "stage_counts": {
+          "raw_global": 162,
+          "midline_owned": 40,
+          "post_nms": 34,
+          "dropped_in_padding": 5
+        },
+        "trunc_count": 1,
+        "gpu_s_total": 843.665
+      },
+      "qwen3_tableB_240": {
+        "model_name": "Qwen3-VL-2B-Instruct",
+        "gt_total": 111,
+        "micro_iou50": {
+          "tp": 31,
+          "fp": 88,
+          "fn": 80,
+          "precision": 0.260504,
+          "recall": 0.279279,
+          "f1": 0.269565
+        },
+        "macro_f1": 0.177807,
+        "iou75": {
+          "tp": 8,
+          "fp": 111,
+          "fn": 103,
+          "precision": 0.067227,
+          "recall": 0.072072,
+          "f1": 0.069565
+        },
+        "geom_1to1_tp": 68,
+        "per_class": {
+          "capacitor": {
+            "gt": 42,
+            "pred": 5,
+            "tp": 2,
+            "fp": 3,
+            "fn": 40,
+            "precision": 0.4,
+            "recall": 0.047619,
+            "f1": 0.085106
+          },
+          "resistor": {
+            "gt": 47,
+            "pred": 99,
+            "tp": 23,
+            "fp": 76,
+            "fn": 24,
+            "precision": 0.232323,
+            "recall": 0.489362,
+            "f1": 0.315068
+          },
+          "inductor": {
+            "gt": 3,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 9,
+            "pred": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 2,
+            "pred": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ic": {
+            "gt": 8,
+            "pred": 10,
+            "tp": 6,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.666667
+          }
+        },
+        "size_buckets": {
+          "small_lt48": {
+            "gt": 0,
+            "tp": 0
+          },
+          "med_48_96": {
+            "gt": 90,
+            "tp": 23
+          },
+          "large_ge96": {
+            "gt": 21,
+            "tp": 8
+          }
+        },
+        "stage_counts": {
+          "raw_global": 197,
+          "midline_owned": 138,
+          "post_nms": 119,
+          "dropped_in_padding": 4
+        },
+        "trunc_count": 3,
+        "gpu_s_total": 1567.005
+      },
+      "qwen2_r71_native_sft": {
+        "model_name": "Qwen2-VL-2B-Instruct",
+        "gt_total": 111,
+        "micro_iou50": {
+          "tp": 10,
+          "fp": 136,
+          "fn": 101,
+          "precision": 0.068493,
+          "recall": 0.09009,
+          "f1": 0.077821
+        },
+        "macro_f1": 0.052547,
+        "iou75": {
+          "tp": 2,
+          "fp": 144,
+          "fn": 109,
+          "precision": 0.013699,
+          "recall": 0.018018,
+          "f1": 0.015564
+        },
+        "geom_1to1_tp": 27,
+        "per_class": {
+          "capacitor": {
+            "gt": 42,
+            "pred": 5,
+            "tp": 1,
+            "fp": 4,
+            "fn": 41,
+            "precision": 0.2,
+            "recall": 0.02381,
+            "f1": 0.042553
+          },
+          "resistor": {
+            "gt": 47,
+            "pred": 129,
+            "tp": 8,
+            "fp": 121,
+            "fn": 39,
+            "precision": 0.062016,
+            "recall": 0.170213,
+            "f1": 0.090909
+          },
+          "inductor": {
+            "gt": 3,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 9,
+            "pred": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 2,
+            "pred": 5,
+            "tp": 0,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ic": {
+            "gt": 8,
+            "pred": 3,
+            "tp": 1,
+            "fp": 2,
+            "fn": 7,
+            "precision": 0.333333,
+            "recall": 0.125,
+            "f1": 0.181818
+          }
+        },
+        "size_buckets": {
+          "small_lt48": {
+            "gt": 0,
+            "tp": 0
+          },
+          "med_48_96": {
+            "gt": 90,
+            "tp": 7
+          },
+          "large_ge96": {
+            "gt": 21,
+            "tp": 3
+          }
+        },
+        "stage_counts": {
+          "raw_global": 309,
+          "midline_owned": 193,
+          "post_nms": 146,
+          "dropped_in_padding": 118
+        },
+        "trunc_count": 18,
+        "gpu_s_total": 2437.5
+      }
+    }
+  },
+  "costs": [
+    {
+      "round": "phase1_round72",
+      "arm": "ds_l3_single_box",
+      "train_wall_s": 455.514,
+      "train_peak_vram_mib": 5135.7,
+      "loss_first": 1.728,
+      "loss_last": 0.8534,
+      "infer_calls": 28,
+      "infer_gpu_s": 103.55,
+      "infer_peak_vram_mib": 4019.1
+    },
+    {
+      "round": "phase1_round72",
+      "arm": "deepseek_tableB_240",
+      "train_wall_s": 533.02,
+      "train_peak_vram_mib": 6356.4,
+      "loss_first": 1.2732,
+      "loss_last": 0.6499,
+      "infer_calls": 35,
+      "infer_gpu_s": 843.665,
+      "infer_peak_vram_mib": 4080.3
+    },
+    {
+      "round": "phase1_round72",
+      "arm": "qwen3_tableB_240",
+      "train_wall_s": 893.662,
+      "train_peak_vram_mib": 6226.0,
+      "loss_first": 1.3007,
+      "loss_last": 0.3926,
+      "infer_calls": 35,
+      "infer_gpu_s": 1567.005,
+      "infer_peak_vram_mib": 4363.2
+    }
+  ]
+}

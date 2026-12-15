@@ -1,0 +1,158 @@
+{
+  "schema_version": "r69_protocol_v1",
+  "round": "phase1_round69",
+  "track": "DSLR_TableA_Smoke_And_Calibration",
+  "objective": "Establish identical hardware/env W & T FICS-PCB DSLR smoke baseline across Qwen2-VL-2B-Instruct, DeepSeek-VL-1.3B-Chat, and Qwen3-VL-2B-Instruct (base BF16 checkpoints), verify dual-scorer agreement, and calibrate R70 Table A + Table B budgets.",
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s24"
+    ],
+    "sealed_opened": false
+  },
+  "models": {
+    "Qwen2-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen2-VL-2B-Instruct",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\Qwen--Qwen2-VL-2B-Instruct\\snapshots\\master",
+      "overlay": null,
+      "runtime_transformers": "4.46.3",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 3988609112,
+          "sha256": "994ac2b03f97de8bc647d0fe5eba2e4b632b3e28dc03574c29bdfc36cf47e1b9"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 429441656,
+          "sha256": "92540d8353c8d226a589a3b179bdb33851c970ee2cc2ac7ba035f79425e7b833"
+        }
+      ],
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output using Qwen2 grounding tags for every component as <|object_ref_start|>label<|object_ref_end|><|box_start|>(x1,y1),(x2,y2)<|box_end|> with integer coordinates in [0, 1000], or output [] if none are visible.",
+      "expected_format": "qwen2_native_tags_with_json_fallback"
+    },
+    "DeepSeek-VL-1.3B-Chat": {
+      "hf_id": "deepseek-ai/deepseek-vl-1.3b-chat",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-vlm-antigravity-20261024\\models\\models\\deepseek-ai--deepseek-vl-1.3b-chat\\snapshots\\master",
+      "overlay": "C:\\workspace\\Electronic-Component-Detection-with-Open-Source-VLMs\\src\\deepseek_vl",
+      "runtime_transformers": "4.46.3",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 3950537560,
+          "sha256": "b1c382c6dcecbc3e17c1648253e5086523626719e05e52e905fbfd113694e65e"
+        }
+      ],
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "expected_format": "json_array_with_deepseek_ref_det_fallback"
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "snapshot_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\models\\Qwen--Qwen3-VL-2B-Instruct\\89644892e4d85e24eaac8bacfd4f463576704203",
+      "overlay": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-qwen3-s18-20261114\\dependency-overlay",
+      "runtime_transformers": "4.57.6",
+      "dtype": "bfloat16",
+      "weight_shards": [
+        {
+          "file": "model.safetensors",
+          "bytes": 4255140312,
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      ],
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "expected_format": "json_array"
+    }
+  },
+  "modes": {
+    "W": {
+      "description": "Single whole foreground-ROI image pass (RGB < 248 + 32px pad)",
+      "roi_pad": 32,
+      "white_thresh": 248
+    },
+    "T": {
+      "description": "Fixed 768x768 grid tiling across foreground ROI with 20% overlap, gray edge pad, midline ownership, same-class NMS",
+      "tile_size": 768,
+      "overlap": 0.2,
+      "stride": 614,
+      "pad_rgb": [
+        127,
+        127,
+        127
+      ],
+      "midline_ownership": "left_closed_right_open",
+      "nms_iou_thresh": 0.5
+    }
+  },
+  "generation_config": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "temperature": null,
+    "seed": 69,
+    "process_isolation": "separate_subprocess_per_model",
+    "hf_offline": true
+  },
+  "smoke_scope": {
+    "boards": [
+      "s18_front",
+      "s20_front"
+    ],
+    "per_board": {
+      "s18_front": {
+        "roi_w": 3489,
+        "roi_h": 1926,
+        "w_calls": 1,
+        "t_calls": 18,
+        "gt_count": 36,
+        "all_gt_in_roi": true
+      },
+      "s20_front": {
+        "roi_w": 4036,
+        "roi_h": 3061,
+        "w_calls": 1,
+        "t_calls": 35,
+        "gt_count": 111,
+        "all_gt_in_roi": true
+      }
+    },
+    "calls_per_model": 55,
+    "total_calls_3_models": 165
+  },
+  "artifacts": {
+    "split_registry_path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round69-20261213\\dslr_split_registry_r69.json",
+    "inputs_only_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round69-20261213\\dslr_smoke_inputs_only.json",
+    "sealed_gt_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round69-20261213\\sealed_gt\\r69_dslr_smoke_gt_sealed.json"
+  },
+  "r70_decision_criteria": {
+    "table_a_6board_scope": [
+      "s1_front",
+      "s2_front",
+      "s3_front",
+      "s4_front",
+      "s20_front",
+      "s30_front"
+    ],
+    "dual_scorer_exact_match_required": true,
+    "truncation_budget_review_threshold": 0.15,
+    "max_projected_table_a_wall_hours": 1.5
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "dslr_split_registry_r69.json": "0c6d4d28196cdf8f6892a234e68436619f935610c9585db78d67dec3f3d49177",
+    "pre_gt_lock.json": "53572485258fe996b076aba941b28b016f3784530e146a499203acc4e8c01ffe",
+    "calls.jsonl": "5904b1faac22b161de580bc746a2d19bcba578f6a89f3f5cae981850cf34cada",
+    "predictions.jsonl": "408feb3651ac8aa44aa21a660769a23e1ea20bbe565ee80491472bc12f0a502c",
+    "results.csv": "bc0494999e4591119842811cdf7bf54b8f732409710f2a596a42e404e7bd1aa4",
+    "costs.csv": "31b0028030d7524b9b28b5279b0c52dbb7e5ca318c0be1d5be73653366f2cbaa",
+    "matches.csv": "69fa93a9f4a0b1120f7a7cc522ca573100be53f6119d1e5e1cda071f84807ede",
+    "r69_smoke_summary.json": "19379b457a43ee751ecb2e421f1d3494e3ee3653bdef8409e9bbc7ec14374d16",
+    "handoff.md": "1692fea3302be20458055dd403a19125054923cec9141869f63d46568052dbc3"
+  }
+}

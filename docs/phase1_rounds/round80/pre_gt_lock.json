@@ -1,0 +1,20 @@
+{
+  "schema_version": "r80_pre_gt_lock_v1",
+  "round": "phase1_round80",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "vote_tie_break_rule": "Majority (>=2/3) across seeds (101, 202, 303); if 3-way split, prefer Stage-1 orig_label if among 3 votes else seed 101.",
+  "total_calls_locked": 1824,
+  "artifacts": {
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round80-20261213\\calls.jsonl",
+      "bytes": 439349,
+      "sha256": "a89285b0717c2329a48c92b4664fe6d7332a5fa4140ad5f9fd2a9e3d2a796fcb"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round80-20261213\\predictions.jsonl",
+      "bytes": 259715,
+      "sha256": "a0b8bf23437c9c8183428a49fc95b312d4cddd9ea343f48906aeeae5d85410c6"
+    }
+  }
+}

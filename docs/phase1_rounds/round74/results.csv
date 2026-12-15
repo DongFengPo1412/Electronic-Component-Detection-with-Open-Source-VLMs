@@ -1,0 +1,3 @@
+round,arm,model_name,scope,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,iou75_tp,geom_1to1_tp,dual_match_exact,dropped_bg,relabeled
+phase1_round74,qwen3_r74_2stage_pure,Qwen3-VL-2B-Instruct,s20_front,111,41,69,70,0.372727,0.369369,0.371041,0.307734,17,68,True,9,30
+phase1_round74,qwen2_r74_2stage_pure,Qwen2-VL-2B-Instruct,s20_front,111,22,80,89,0.215686,0.198198,0.206573,0.260997,4,27,True,43,54

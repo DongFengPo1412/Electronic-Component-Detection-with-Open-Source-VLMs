@@ -1,0 +1,657 @@
+{
+  "schema_version": "r75_summary_v1",
+  "round": "phase1_round75",
+  "all_dual_scorers_exact": true,
+  "end_to_end": {
+    "deepseek_r75_sub384_s1": {
+      "model_name": "DeepSeek-VL-1.3B-Chat",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 2,
+        "fp": 75,
+        "fn": 109,
+        "precision": 0.025974,
+        "recall": 0.018018,
+        "f1": 0.021277
+      },
+      "macro_f1": 0.029657,
+      "iou75": {
+        "tp": 0,
+        "fp": 77,
+        "fn": 111,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "geom_1to1_tp": 3,
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 1
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 1
+        }
+      },
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 29,
+          "tp": 0,
+          "fp": 29,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 36,
+          "tp": 1,
+          "fp": 35,
+          "fn": 46,
+          "precision": 0.027778,
+          "recall": 0.021277,
+          "f1": 0.024096
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 4,
+          "tp": 1,
+          "fp": 3,
+          "fn": 8,
+          "precision": 0.25,
+          "recall": 0.111111,
+          "f1": 0.153846
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 140,
+        "dropped_background": 0,
+        "parse_fail": 0,
+        "relabeled": 0,
+        "final_preds": 77
+      }
+    },
+    "deepseek_r75_sub384_2stage_pure": {
+      "model_name": "DeepSeek-VL-1.3B-Chat",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 3,
+        "fp": 37,
+        "fn": 108,
+        "precision": 0.075,
+        "recall": 0.027027,
+        "f1": 0.039735
+      },
+      "macro_f1": 0.042245,
+      "iou75": {
+        "tp": 0,
+        "fp": 40,
+        "fn": 111,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "geom_1to1_tp": 3,
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 2
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 1
+        }
+      },
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 7,
+          "tp": 0,
+          "fp": 7,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 17,
+          "tp": 1,
+          "fp": 16,
+          "fn": 46,
+          "precision": 0.058824,
+          "recall": 0.021277,
+          "f1": 0.03125
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 9,
+          "tp": 2,
+          "fp": 7,
+          "fn": 7,
+          "precision": 0.222222,
+          "recall": 0.222222,
+          "f1": 0.222222
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 77,
+        "dropped_background": 37,
+        "parse_fail": 0,
+        "relabeled": 20,
+        "final_preds": 40
+      }
+    },
+    "qwen3_r75_s1_600": {
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 42,
+        "fp": 71,
+        "fn": 69,
+        "precision": 0.371681,
+        "recall": 0.378378,
+        "f1": 0.375
+      },
+      "macro_f1": 0.254692,
+      "iou75": {
+        "tp": 10,
+        "fp": 103,
+        "fn": 101,
+        "precision": 0.088496,
+        "recall": 0.09009,
+        "f1": 0.089286
+      },
+      "geom_1to1_tp": 81,
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 34
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 8
+        }
+      },
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 20,
+          "tp": 9,
+          "fp": 11,
+          "fn": 33,
+          "precision": 0.45,
+          "recall": 0.214286,
+          "f1": 0.290323
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 81,
+          "tp": 26,
+          "fp": 55,
+          "fn": 21,
+          "precision": 0.320988,
+          "recall": 0.553191,
+          "f1": 0.40625
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.111111,
+          "f1": 0.2
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 11,
+          "tp": 6,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.545455,
+          "recall": 0.75,
+          "f1": 0.631579
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 175,
+        "dropped_background": 0,
+        "parse_fail": 0,
+        "relabeled": 0,
+        "final_preds": 113
+      }
+    },
+    "qwen3_r75_s1_600_2stage_pure": {
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 41,
+        "fp": 71,
+        "fn": 70,
+        "precision": 0.366071,
+        "recall": 0.369369,
+        "f1": 0.367713
+      },
+      "macro_f1": 0.290333,
+      "iou75": {
+        "tp": 16,
+        "fp": 96,
+        "fn": 95,
+        "precision": 0.142857,
+        "recall": 0.144144,
+        "f1": 0.143498
+      },
+      "geom_1to1_tp": 80,
+      "size_buckets": {
+        "small_lt48": {
+          "gt": 0,
+          "tp": 0
+        },
+        "med_48_96": {
+          "gt": 90,
+          "tp": 33
+        },
+        "large_ge96": {
+          "gt": 21,
+          "tp": 8
+        }
+      },
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 38,
+          "precision": 1.0,
+          "recall": 0.095238,
+          "f1": 0.173913
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 79,
+          "tp": 27,
+          "fp": 52,
+          "fn": 20,
+          "precision": 0.341772,
+          "recall": 0.574468,
+          "f1": 0.428571
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 6,
+          "tp": 1,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.166667,
+          "recall": 0.333333,
+          "f1": 0.222222
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 12,
+          "tp": 3,
+          "fp": 9,
+          "fn": 6,
+          "precision": 0.25,
+          "recall": 0.333333,
+          "f1": 0.285714
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 11,
+          "tp": 6,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.545455,
+          "recall": 0.75,
+          "f1": 0.631579
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 113,
+        "dropped_background": 1,
+        "parse_fail": 0,
+        "relabeled": 38,
+        "final_preds": 112
+      }
+    }
+  },
+  "r74_baseline": {
+    "qwen3_r74_2stage_pure": {
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 41,
+        "fp": 69,
+        "fn": 70,
+        "precision": 0.372727,
+        "recall": 0.369369,
+        "f1": 0.371041
+      },
+      "macro_f1": 0.307734,
+      "iou75": {
+        "tp": 17,
+        "fp": 93,
+        "fn": 94,
+        "precision": 0.154545,
+        "recall": 0.153153,
+        "f1": 0.153846
+      },
+      "geom_1to1_tp": 68,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 36,
+          "precision": 1.0,
+          "recall": 0.142857,
+          "f1": 0.25
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 73,
+          "tp": 25,
+          "fp": 48,
+          "fn": 22,
+          "precision": 0.342466,
+          "recall": 0.531915,
+          "f1": 0.416667
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 6,
+          "tp": 2,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.333333,
+          "recall": 0.666667,
+          "f1": 0.444444
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 8,
+          "tp": 2,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.25,
+          "recall": 0.222222,
+          "f1": 0.235294
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 16,
+          "tp": 6,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 119,
+        "dropped_background": 9,
+        "parse_fail": 0,
+        "relabeled": 30,
+        "final_preds": 110
+      }
+    },
+    "qwen2_r74_2stage_pure": {
+      "model_name": "Qwen2-VL-2B-Instruct",
+      "gt_total": 111,
+      "micro_iou50": {
+        "tp": 22,
+        "fp": 80,
+        "fn": 89,
+        "precision": 0.215686,
+        "recall": 0.198198,
+        "f1": 0.206573
+      },
+      "macro_f1": 0.260997,
+      "iou75": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 107,
+        "precision": 0.039216,
+        "recall": 0.036036,
+        "f1": 0.037559
+      },
+      "geom_1to1_tp": 27,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 24,
+          "tp": 8,
+          "fp": 16,
+          "fn": 34,
+          "precision": 0.333333,
+          "recall": 0.190476,
+          "f1": 0.242424
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 48,
+          "tp": 7,
+          "fp": 41,
+          "fn": 40,
+          "precision": 0.145833,
+          "recall": 0.148936,
+          "f1": 0.147368
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 11,
+          "tp": 1,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.090909,
+          "recall": 0.333333,
+          "f1": 0.142857
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 6,
+          "tp": 1,
+          "fp": 5,
+          "fn": 8,
+          "precision": 0.166667,
+          "recall": 0.111111,
+          "f1": 0.133333
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 6,
+          "tp": 2,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.333333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 7,
+          "tp": 3,
+          "fp": 4,
+          "fn": 5,
+          "precision": 0.428571,
+          "recall": 0.375,
+          "f1": 0.4
+        }
+      },
+      "filter_stats": {
+        "input_proposals": 146,
+        "dropped_background": 43,
+        "parse_fail": 0,
+        "relabeled": 54,
+        "final_preds": 102
+      }
+    }
+  },
+  "costs": [
+    {
+      "round": "phase1_round75",
+      "arm": "deepseek_r75_sub384_s1",
+      "train_wall_s": 858.458,
+      "train_peak_vram_mib": 5630.6,
+      "loss_first": 0.9905,
+      "loss_last": 0.516,
+      "infer_calls": 130,
+      "infer_gpu_s": 1023.422,
+      "infer_peak_vram_mib": 4033.3
+    },
+    {
+      "round": "phase1_round75",
+      "arm": "deepseek_r75_sub384_s2",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "loss_first": "",
+      "loss_last": "",
+      "infer_calls": 77,
+      "infer_gpu_s": 57.95,
+      "infer_peak_vram_mib": 4015.2
+    },
+    {
+      "round": "phase1_round75",
+      "arm": "qwen3_r75_s1_600",
+      "train_wall_s": 2872.301,
+      "train_peak_vram_mib": 5999.0,
+      "loss_first": 0.8169,
+      "loss_last": 0.386,
+      "infer_calls": 35,
+      "infer_gpu_s": 1372.451,
+      "infer_peak_vram_mib": 4366.7
+    },
+    {
+      "round": "phase1_round75",
+      "arm": "qwen3_r75_s1_600_s2",
+      "train_wall_s": 0.0,
+      "train_peak_vram_mib": 0.0,
+      "loss_first": "",
+      "loss_last": "",
+      "infer_calls": 113,
+      "infer_gpu_s": 100.672,
+      "infer_peak_vram_mib": 4172.7
+    }
+  ]
+}

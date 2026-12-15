@@ -1,0 +1,43 @@
+{
+  "schema_version": "r83_protocol_v1",
+  "round": "phase1_round83",
+  "title": "Full 6-Family Validation of Quantization-Matched NF4-LLM+BF16-Vis S1-b4 + S2-b8 (583 GT) & Programmatic Master Thesis Ledger (R68-R83)",
+  "status": "COMPLETED",
+  "gt_read_during_prepare": false,
+  "frozen_inputs": {
+    "r77_5board_t768": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round77-20261213\\inputs\\r77_5board_t768_inputs_only.json",
+      "sha256": "e92331e3dec046893c4d6c5b1f25a05d0c1a0000a8dc0cfd0c8efa148a0739ab",
+      "tiles": 471
+    },
+    "r82_s20_nf4_b4_s1_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\raw\\r82_s20_nf4_b4_s1_calls.jsonl",
+      "sha256": "f0936e4b0458959939a72b587152e197f6594b3d5de635740fb84e0ec73cbe99"
+    },
+    "r82_s20_nf4_b4_s2_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\raw\\r82_s20_nf4_b4_s2_calls.jsonl",
+      "sha256": "46cfc48e21ddda4e6c2a518bfe4c031801727e5f338980cf154c58cd929f78fd"
+    },
+    "r82_s20_nf4_b4_s2_inputs": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round82-20261213\\inputs\\r82_s20_nf4_b4_s2_inputs_only.json",
+      "sha256": "de8b1118c1a5115ef031ef9a5083ecd8eba19a7a1b7e5afbee5fb3620e653184",
+      "proposals": 117
+    }
+  },
+  "frozen_adapters": {
+    "qwen3_s1_600": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\qwen3_s1_600",
+    "qwen3_crop7_v4_s101": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s101"
+  },
+  "prep_wall_s": 1.341,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "352f99bb277f091f4e218c02dfcc8e1dc6e79234fadd931c33e4cd1913b3baa1",
+    "calls.jsonl": "a1bf1682de7f3ca201005ebfdb129892e2e551c5a3dfba856702883da287d41f",
+    "predictions.jsonl": "38bd55a71b88eb9e798ff5867704dda7e55e827a2d6a79928e30b585fb62a093",
+    "results.csv": "b2874d7b8f90adbd42c7a954435605069588530b626c4508983a79dd74b38643",
+    "costs.csv": "35c09e058af7a0ce84557be89091afcb7b54db15a6146fc779274f7674577ccd",
+    "phase1_round83_score_report.json": "151eef4adb84aea9bbd77a1587248bc14751f766bb3e3669a3f325624c0a96f1",
+    "phase1_round83_summary.md": "7f81b4b8b4b3e6c87ce1b6ef9dd22657a86d4843915214d1cd78d4b868e0bd47",
+    "master_tables_r68_r83.json": "bdb0f5c6b7cecbd127cdde2280ea5a2a5799258a2ad77d8440670288252ab1ef",
+    "PHASE1_THESIS_EVIDENCE_R68_R83.md": "3ec32addb737af929411c95511e83590dfd85c5881fdcaf515f0369116fd8bc1"
+  }
+}

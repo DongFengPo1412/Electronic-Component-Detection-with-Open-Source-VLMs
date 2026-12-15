@@ -1,0 +1,3 @@
+round,arm,model_name,mode,scope,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,iou75_tp,iou75_f1,geom_1to1_tp,dual_match_exact,calls,trunc_count,gpu_s_total
+phase1_round72,deepseek_tableB_240,DeepSeek-VL-1.3B-Chat,T,s20_front,111,0,34,111,0.0,0.0,0.0,0.0,0,0.0,0,True,35,1,843.665
+phase1_round72,qwen3_tableB_240,Qwen3-VL-2B-Instruct,T,s20_front,111,31,88,80,0.260504,0.279279,0.269565,0.177807,8,0.069565,68,True,35,3,1567.005

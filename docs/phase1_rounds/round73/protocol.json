@@ -1,0 +1,42 @@
+{
+  "schema_version": "r73_protocol_v1",
+  "round": "phase1_round73",
+  "track": "Pure_VLM_Zoomed_Crop7_Self_Reclass_And_DeepSeek_4x4Grid",
+  "crop7_prompt": "Identify the electronic component inside the red box in this zoomed PCB crop. Answer with exactly one label from: capacitor, resistor, inductor, diode, transistor, ic, background.",
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s24",
+      "s31",
+      "s31_front"
+    ],
+    "sealed_opened": false
+  },
+  "artifacts": {
+    "crop7_train_420": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\crop7_train_420.json",
+    "r73_eval_inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\r73_eval_inputs_only.json",
+    "sealed_r73_diag_gt": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\sealed_r73_diag_gt.json",
+    "ds_l3_grid4x4_train": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\ds_l3_grid4x4_train.json",
+    "ds_l3_grid4x4_test_inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\ds_l3_grid4x4_test_inputs_only.json",
+    "sealed_ds_l3_grid4x4_gt": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round73-20261213\\corpus\\sealed_ds_l3_grid4x4_gt.json"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "fe3613b86171856e5b912d1569d32e591ad1b32ff6e67bcc86b57493d78cbc7b",
+    "calls.jsonl": "4950a45f8b436b27e0f8bb839c36904a5b75ce430375fed75d289c60e3fc97cd",
+    "predictions.jsonl": "d2bc4a8f024a7ab5ae0d1c9dad987df3d4114f8df8fad9de71cc3a752598390d",
+    "results.csv": "9c6ef7081f15a43ffaef9d18bc12f4fea9858e9ae775fdcdebe3221dbbf0af0c",
+    "costs.csv": "226620131fa5c71c8cf063a8d045761ff6ce657b8434cd948b3aa3879a84fea6",
+    "matches.csv": "9c73fcb02dd46c9df764548af671235defde517853e2c0c4f8ced6078735dd67",
+    "crop7_3model_diag_r73.json": "7c470308947b351570bf1c52d3842183bc6f4342e876aa63f09a7a9a0b638e61",
+    "ds_l3_grid4x4_eval.json": "bf9d2f87d54ff9a0d2a61992820927219ed75895c0b8481a3f78c3f72f8de335",
+    "r73_summary.json": "48760b0686b5fc7387e068fc0a0c2ec2e73f66be251ca7a6070a42d194192566",
+    "handoff.md": "614d75060535b7b4aa304bcbeb4aef8084d367fdd0df64413a2c2f7750f6ef83"
+  }
+}

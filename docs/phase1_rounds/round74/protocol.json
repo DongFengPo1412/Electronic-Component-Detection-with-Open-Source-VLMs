@@ -1,0 +1,41 @@
+{
+  "schema_version": "r74_protocol_v1",
+  "round": "phase1_round74",
+  "track": "Crop7v2_320px_MergerDeepstack_And_DeepSeek_Zoom256",
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s24",
+      "s31",
+      "s31_front"
+    ],
+    "sealed_opened": false
+  },
+  "artifacts": {
+    "crop7_v2_train_720": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\crop7_v2_train_720.json",
+    "r74_eval_inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\r74_eval_inputs_only.json",
+    "sealed_r74_diag_gt": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\sealed_r74_diag_gt.json",
+    "ds_zoom256_train": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\ds_zoom256_train.json",
+    "ds_zoom256_test_inputs_only": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\ds_zoom256_test_inputs_only.json",
+    "sealed_ds_zoom256_gt": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round74-20261213\\corpus\\sealed_ds_zoom256_gt.json"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "d503b4c443f41026c5ef2a979cd93326ad3e498dfc43d7d1189e757004df2b3d",
+    "calls.jsonl": "35d99c96eb0e1012a9646948b1870ab339e0076bdd1caff545077b9262270f04",
+    "predictions.jsonl": "90433a66fe75e4ee774b692fe3e1065da6da514562425be8e75e2abafe94fb95",
+    "results.csv": "1f1fdc50d55515f5b5efd6606504e5a71646be8f4148ffdcdf1ba8126b3c32ec",
+    "costs.csv": "13aedd6afdb96cda4766a2c9e3bccf1c90b809e7b198747565784bb9ceae2c4b",
+    "matches.csv": "558997d4a24f3a1d1faefdba88bb9d6c964f380c331cbaddfb1502070b458535",
+    "crop7v2_3model_diag_r74.json": "3de9c108167d8c6f19ff1d939391642a7df07bf9d0420e7e8f95860f4d0a3006",
+    "ds_zoom256_eval.json": "e88c3d6c7d88ed7a2f1e77a8440af8eb29982392350cb352d0d7c5803e388208",
+    "r74_summary.json": "3ea930e11eeddfaa02898d962cc64c4aceb56add478f06d52c04015d9fe440c3",
+    "handoff.md": "f35ca385750009dc164bdc57a0c4b9e45f7053f22b84c0d53d31c7c031a0adda"
+  }
+}

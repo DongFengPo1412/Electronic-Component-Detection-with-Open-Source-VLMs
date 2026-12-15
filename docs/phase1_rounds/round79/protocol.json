@@ -1,0 +1,80 @@
+{
+  "round": "phase1_round79",
+  "seed": 79,
+  "objective": "Part A: Simulated Smartphone-Capture Robustness (18 unseen tiles across 6 families x 5 conditions = 90 images) + Part B: 6-Family (583 GT) Error Ceiling Decomposition",
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24"
+  ],
+  "conditions": [
+    "clean",
+    "blur_sigma1_5",
+    "jpeg_q25",
+    "lowlight_glare",
+    "perspective_tilt"
+  ],
+  "perspective_src_quad": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      768.0,
+      0.0
+    ],
+    [
+      768.0,
+      768.0
+    ],
+    [
+      0.0,
+      768.0
+    ]
+  ],
+  "perspective_dst_quad": [
+    [
+      54.0,
+      18.0
+    ],
+    [
+      714.0,
+      42.0
+    ],
+    [
+      748.0,
+      750.0
+    ],
+    [
+      22.0,
+      726.0
+    ]
+  ],
+  "robust_inputs_90": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round79-20261213\\inputs\\r79_robust_90_inputs_only.json",
+    "sha256": "ad06e437d702f40ca88d07f683dffad06e3e217529ffb0136da7898cdb2235b3",
+    "gt_included": false
+  },
+  "arms": [
+    "qwen3_s1_600",
+    "qwen3_s1_600_crop7v3_pure",
+    "qwen2_s1_600",
+    "qwen2_s1_600_2stage_pure"
+  ],
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "aeeca7e2c59d13dee43f942cb4f7d7ffb1d74f3af8513abd82026ef999d37f1c",
+    "calls.jsonl": "1c1776c5c6c7e7163c2e57bcff4c13e7f82ebc35624a54c5708771964a901773",
+    "predictions.jsonl": "166719e2df2047b4b11d2dde03e8d59d902d5446ab30aabe3ad92992c4051a51",
+    "results.csv": "53fee552ea7c89afa31494253f67dd5c38eb2d52a162e1d4700b2317ff2b687c",
+    "costs.csv": "bb8f80a2d55d9900ee6a26efa803e4519e394c620b44b155e40ed0892027998a",
+    "error_ceiling_6fam_r79.json": "64c7c110631fc0c59c9fb02b839f8c1adc477bb84c7016b0cd1afb3fa397c27f",
+    "r79_summary.json": "5a32457c87b8d1c013fe91d710bea43f4cbb3574b8e2bddbfdf4a44600f8b977",
+    "handoff.md": "22fc8331124da38c1b01b78c1b46e4e75ad593dab4dfd2025ee9e1a44e193e5f"
+  }
+}

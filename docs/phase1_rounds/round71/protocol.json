@@ -1,0 +1,50 @@
+{
+  "schema_version": "r71_protocol_v1",
+  "round": "phase1_round71",
+  "track": "DSLR_TableB_Init_DeepSeek_L1L2_And_Qwen2_NativeSFT",
+  "hypotheses": {
+    "H1_DeepSeek_Aligner": "Unfreezing DeepSeek-VL aligner (lr=1e-4) alongside LLM LoRA (lr=2e-4) improves unseen-family L1 balanced acc & L2 3-way flip consistency over LLM-LoRA alone.",
+    "H2_Qwen2_NativeSFT": "2 epochs of native-tag SFT (4-bit LLM LoRA + BF16 visual.merger) on 240 FICS_TRAIN_POOL tiles breaks R69's 1-box-6-labels collapse and beats R69 base Qwen2 T_768 (5/111, F1=0.0543) on unseen s20_front."
+  },
+  "sealed_holdout_protection": {
+    "forbidden_boards": [
+      "pcb_21f_cc_12",
+      "pcb_48f_cc_26",
+      "pcb_64f_cc_32",
+      "s1",
+      "s10",
+      "s12",
+      "s16",
+      "s19",
+      "s2",
+      "s20",
+      "s23",
+      "s24",
+      "s28",
+      "s29",
+      "s3",
+      "s30",
+      "s31",
+      "s4",
+      "s9"
+    ],
+    "sealed_opened": false
+  },
+  "artifacts": {
+    "tableB_train_sft_240": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round71-20261213\\train_corpus\\tableB_train_sft_240.json",
+    "deepseek_l1_l2_train": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round71-20261213\\train_corpus\\deepseek_l1_l2_train.json"
+  },
+  "status": "COMPLETED",
+  "deliverable_sha256": {
+    "train_corpus_summary.json": "9cc4c1e8cbebc0602b20ce5d897b75b81ab4e5d38f7d9a534d673ab445b0a374",
+    "pre_gt_lock.json": "a959ea760dde14673ba4e12b2b07efc434c421c9d904d2feee989db508dde405",
+    "calls.jsonl": "5ab6fff7f7e6fc291b63d8e124f0363dc7e714b03e32a9c8c654d1e4fd84619a",
+    "predictions.jsonl": "434e4a3c4b4cd079b6526b183c9e1f48ddce2868a2ccf620f47093498fcb6bad",
+    "results.csv": "7742275263dadc8427ca337a58a767fd655daeb213bbb2af371575b553fc1917",
+    "costs.csv": "b843f2314d3ca96e84230ac621d8dc9640adab58ac1e70089074404a079b5b8f",
+    "matches.csv": "b025345a521330b425b73ac3f51bec1f22c7647468cf830cad522f886dac3b8c",
+    "deepseek_l1_l2_ablation_r71.json": "b9abca7dc46557604c9c8243ea0cc888897fa21911037db88a7c96752d3ad8d4",
+    "r71_summary.json": "77245c20c042fc23311f4b889f6d76aad2b483801dbee8a8c53689525af7a56c",
+    "handoff.md": "a81cee16a4dd2c507e2c2b375a00abf5b321259936615125cccafd77016309dc"
+  }
+}

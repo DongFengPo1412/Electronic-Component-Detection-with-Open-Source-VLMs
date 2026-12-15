@@ -1,0 +1,782 @@
+{
+  "schema_version": "r79_summary_v1",
+  "round": "phase1_round79",
+  "all_dual_scorers_exact": true,
+  "robustness": {
+    "qwen3_s1_600": {
+      "clean": {
+        "tp": 73,
+        "fp": 81,
+        "fn": 103,
+        "precision": 0.474026,
+        "recall": 0.414773,
+        "f1": 0.442424,
+        "macro_f1": 0.242793,
+        "geom_1to1_tp": 115,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 78,
+        "fp": 65,
+        "fn": 98,
+        "precision": 0.545455,
+        "recall": 0.443182,
+        "f1": 0.489028,
+        "macro_f1": 0.34195,
+        "geom_1to1_tp": 119,
+        "retention_vs_clean": 1.1053
+      },
+      "jpeg_q25": {
+        "tp": 79,
+        "fp": 72,
+        "fn": 97,
+        "precision": 0.523179,
+        "recall": 0.448864,
+        "f1": 0.48318,
+        "macro_f1": 0.425956,
+        "geom_1to1_tp": 127,
+        "retention_vs_clean": 1.0921
+      },
+      "lowlight_glare": {
+        "tp": 79,
+        "fp": 69,
+        "fn": 97,
+        "precision": 0.533784,
+        "recall": 0.448864,
+        "f1": 0.487654,
+        "macro_f1": 0.314501,
+        "geom_1to1_tp": 127,
+        "retention_vs_clean": 1.1022
+      },
+      "perspective_tilt": {
+        "tp": 89,
+        "fp": 78,
+        "fn": 87,
+        "precision": 0.532934,
+        "recall": 0.505682,
+        "f1": 0.51895,
+        "macro_f1": 0.360644,
+        "geom_1to1_tp": 131,
+        "retention_vs_clean": 1.173
+      }
+    },
+    "qwen3_s1_600_crop7v3_pure": {
+      "clean": {
+        "tp": 87,
+        "fp": 50,
+        "fn": 89,
+        "precision": 0.635036,
+        "recall": 0.494318,
+        "f1": 0.555911,
+        "macro_f1": 0.409635,
+        "geom_1to1_tp": 115,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 86,
+        "fp": 51,
+        "fn": 90,
+        "precision": 0.627737,
+        "recall": 0.488636,
+        "f1": 0.549521,
+        "macro_f1": 0.464481,
+        "geom_1to1_tp": 118,
+        "retention_vs_clean": 0.9885
+      },
+      "jpeg_q25": {
+        "tp": 93,
+        "fp": 47,
+        "fn": 83,
+        "precision": 0.664286,
+        "recall": 0.528409,
+        "f1": 0.588608,
+        "macro_f1": 0.470558,
+        "geom_1to1_tp": 126,
+        "retention_vs_clean": 1.0588
+      },
+      "lowlight_glare": {
+        "tp": 82,
+        "fp": 60,
+        "fn": 94,
+        "precision": 0.577465,
+        "recall": 0.465909,
+        "f1": 0.515723,
+        "macro_f1": 0.43954,
+        "geom_1to1_tp": 126,
+        "retention_vs_clean": 0.9277
+      },
+      "perspective_tilt": {
+        "tp": 106,
+        "fp": 48,
+        "fn": 70,
+        "precision": 0.688312,
+        "recall": 0.602273,
+        "f1": 0.642424,
+        "macro_f1": 0.405086,
+        "geom_1to1_tp": 129,
+        "retention_vs_clean": 1.1556
+      }
+    },
+    "qwen2_s1_600": {
+      "clean": {
+        "tp": 39,
+        "fp": 92,
+        "fn": 137,
+        "precision": 0.29771,
+        "recall": 0.221591,
+        "f1": 0.254072,
+        "macro_f1": 0.207793,
+        "geom_1to1_tp": 67,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 19,
+        "fp": 126,
+        "fn": 157,
+        "precision": 0.131034,
+        "recall": 0.107955,
+        "f1": 0.11838,
+        "macro_f1": 0.13653,
+        "geom_1to1_tp": 29,
+        "retention_vs_clean": 0.4659
+      },
+      "jpeg_q25": {
+        "tp": 29,
+        "fp": 69,
+        "fn": 147,
+        "precision": 0.295918,
+        "recall": 0.164773,
+        "f1": 0.211679,
+        "macro_f1": 0.151055,
+        "geom_1to1_tp": 49,
+        "retention_vs_clean": 0.8331
+      },
+      "lowlight_glare": {
+        "tp": 32,
+        "fp": 80,
+        "fn": 144,
+        "precision": 0.285714,
+        "recall": 0.181818,
+        "f1": 0.222222,
+        "macro_f1": 0.178566,
+        "geom_1to1_tp": 52,
+        "retention_vs_clean": 0.8746
+      },
+      "perspective_tilt": {
+        "tp": 46,
+        "fp": 101,
+        "fn": 130,
+        "precision": 0.312925,
+        "recall": 0.261364,
+        "f1": 0.28483,
+        "macro_f1": 0.203517,
+        "geom_1to1_tp": 72,
+        "retention_vs_clean": 1.1211
+      }
+    },
+    "qwen2_s1_600_2stage_pure": {
+      "clean": {
+        "tp": 53,
+        "fp": 60,
+        "fn": 123,
+        "precision": 0.469027,
+        "recall": 0.301136,
+        "f1": 0.366782,
+        "macro_f1": 0.386395,
+        "geom_1to1_tp": 67,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 21,
+        "fp": 77,
+        "fn": 155,
+        "precision": 0.214286,
+        "recall": 0.119318,
+        "f1": 0.153285,
+        "macro_f1": 0.192034,
+        "geom_1to1_tp": 29,
+        "retention_vs_clean": 0.4179
+      },
+      "jpeg_q25": {
+        "tp": 34,
+        "fp": 54,
+        "fn": 142,
+        "precision": 0.386364,
+        "recall": 0.193182,
+        "f1": 0.257576,
+        "macro_f1": 0.288448,
+        "geom_1to1_tp": 49,
+        "retention_vs_clean": 0.7023
+      },
+      "lowlight_glare": {
+        "tp": 39,
+        "fp": 44,
+        "fn": 137,
+        "precision": 0.46988,
+        "recall": 0.221591,
+        "f1": 0.301158,
+        "macro_f1": 0.31776,
+        "geom_1to1_tp": 52,
+        "retention_vs_clean": 0.8211
+      },
+      "perspective_tilt": {
+        "tp": 55,
+        "fp": 72,
+        "fn": 121,
+        "precision": 0.433071,
+        "recall": 0.3125,
+        "f1": 0.363036,
+        "macro_f1": 0.309858,
+        "geom_1to1_tp": 71,
+        "retention_vs_clean": 0.9898
+      }
+    }
+  },
+  "error_ceiling_6fam": {
+    "qwen3_s1_600": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 333,
+          "fp": 275,
+          "fn": 250,
+          "precision": 0.547697,
+          "recall": 0.571184,
+          "f1": 0.559194
+        },
+        "macro_f1": 0.311057
+      },
+      "iou25": {
+        "micro": {
+          "tp": 344,
+          "fp": 264,
+          "fn": 239,
+          "precision": 0.565789,
+          "recall": 0.590051,
+          "f1": 0.577666
+        },
+        "macro_f1": 0.320299
+      },
+      "iou75": {
+        "micro": {
+          "tp": 183,
+          "fp": 425,
+          "fn": 400,
+          "precision": 0.300987,
+          "recall": 0.313894,
+          "f1": 0.307305
+        },
+        "macro_f1": 0.184081
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 488,
+          "fp": 120,
+          "fn": 95,
+          "precision": 0.802632,
+          "recall": 0.83705,
+          "f1": 0.819479
+        },
+        "macro_f1": 0.804695
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 333,
+          "fp": 155,
+          "fn": 250,
+          "precision": 0.682377,
+          "recall": 0.571184,
+          "f1": 0.621849
+        },
+        "macro_f1": 0.348865
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 238,
+          "tp": 148,
+          "geom_recall": 0.8848,
+          "cls_acc_given_geom": 0.6218,
+          "confusions_given_geom": {
+            "resistor": 88,
+            "inductor": 1,
+            "ic": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 184,
+          "tp": 153,
+          "geom_recall": 0.8106,
+          "cls_acc_given_geom": 0.8315,
+          "confusions_given_geom": {
+            "diode": 2,
+            "capacitor": 28,
+            "inductor": 1
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 13,
+          "tp": 0,
+          "geom_recall": 0.7222,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4,
+            "resistor": 1,
+            "capacitor": 8
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 16,
+          "tp": 1,
+          "geom_recall": 0.8,
+          "cls_acc_given_geom": 0.0625,
+          "confusions_given_geom": {
+            "ic": 4,
+            "resistor": 7,
+            "transistor": 4
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 4,
+          "tp": 0,
+          "geom_recall": 0.6667,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 33,
+          "tp": 31,
+          "geom_recall": 0.7674,
+          "cls_acc_given_geom": 0.9394,
+          "confusions_given_geom": {
+            "resistor": 2
+          }
+        }
+      }
+    },
+    "qwen3_s1_600_crop7v3_pure": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 366,
+          "fp": 204,
+          "fn": 217,
+          "precision": 0.642105,
+          "recall": 0.627787,
+          "f1": 0.634866
+        },
+        "macro_f1": 0.430533
+      },
+      "iou25": {
+        "micro": {
+          "tp": 376,
+          "fp": 194,
+          "fn": 207,
+          "precision": 0.659649,
+          "recall": 0.64494,
+          "f1": 0.652212
+        },
+        "macro_f1": 0.439884
+      },
+      "iou75": {
+        "micro": {
+          "tp": 197,
+          "fp": 373,
+          "fn": 386,
+          "precision": 0.345614,
+          "recall": 0.337907,
+          "f1": 0.341717
+        },
+        "macro_f1": 0.268465
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 486,
+          "fp": 84,
+          "fn": 97,
+          "precision": 0.852632,
+          "recall": 0.833619,
+          "f1": 0.843018
+        },
+        "macro_f1": 0.767482
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 366,
+          "fp": 120,
+          "fn": 217,
+          "precision": 0.753086,
+          "recall": 0.627787,
+          "f1": 0.684752
+        },
+        "macro_f1": 0.48333
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 237,
+          "tp": 170,
+          "geom_recall": 0.881,
+          "cls_acc_given_geom": 0.7173,
+          "confusions_given_geom": {
+            "ic": 3,
+            "diode": 1,
+            "inductor": 4,
+            "resistor": 59
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 183,
+          "tp": 154,
+          "geom_recall": 0.8062,
+          "cls_acc_given_geom": 0.8415,
+          "confusions_given_geom": {
+            "capacitor": 29
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 13,
+          "tp": 5,
+          "geom_recall": 0.7222,
+          "cls_acc_given_geom": 0.3846,
+          "confusions_given_geom": {
+            "capacitor": 5,
+            "ic": 3
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 16,
+          "tp": 6,
+          "geom_recall": 0.8,
+          "cls_acc_given_geom": 0.375,
+          "confusions_given_geom": {
+            "resistor": 2,
+            "ic": 5,
+            "transistor": 2,
+            "inductor": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 4,
+          "tp": 0,
+          "geom_recall": 0.6667,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 33,
+          "tp": 31,
+          "geom_recall": 0.7674,
+          "cls_acc_given_geom": 0.9394,
+          "confusions_given_geom": {
+            "resistor": 1,
+            "inductor": 1
+          }
+        }
+      }
+    },
+    "qwen2_s1_600": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 161,
+          "fp": 389,
+          "fn": 422,
+          "precision": 0.292727,
+          "recall": 0.276158,
+          "f1": 0.284201
+        },
+        "macro_f1": 0.174826
+      },
+      "iou25": {
+        "micro": {
+          "tp": 238,
+          "fp": 312,
+          "fn": 345,
+          "precision": 0.432727,
+          "recall": 0.408233,
+          "f1": 0.420124
+        },
+        "macro_f1": 0.238458
+      },
+      "iou75": {
+        "micro": {
+          "tp": 28,
+          "fp": 522,
+          "fn": 555,
+          "precision": 0.050909,
+          "recall": 0.048027,
+          "f1": 0.049426
+        },
+        "macro_f1": 0.04424
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 240,
+          "fp": 310,
+          "fn": 343,
+          "precision": 0.436364,
+          "recall": 0.411664,
+          "f1": 0.423654
+        },
+        "macro_f1": 0.474589
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 161,
+          "fp": 79,
+          "fn": 422,
+          "precision": 0.670833,
+          "recall": 0.276158,
+          "f1": 0.391252
+        },
+        "macro_f1": 0.236369
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 114,
+          "tp": 73,
+          "geom_recall": 0.4238,
+          "cls_acc_given_geom": 0.6404,
+          "confusions_given_geom": {
+            "resistor": 35,
+            "ic": 2,
+            "diode": 3,
+            "transistor": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 78,
+          "tp": 65,
+          "geom_recall": 0.3436,
+          "cls_acc_given_geom": 0.8333,
+          "confusions_given_geom": {
+            "capacitor": 11,
+            "transistor": 2
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 7,
+          "tp": 0,
+          "geom_recall": 0.3889,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 4,
+            "ic": 2,
+            "capacitor": 1
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 10,
+          "tp": 0,
+          "geom_recall": 0.5,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 9,
+            "ic": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 5,
+          "tp": 0,
+          "geom_recall": 0.8333,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 3,
+            "ic": 2
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 26,
+          "tp": 23,
+          "geom_recall": 0.6047,
+          "cls_acc_given_geom": 0.8846,
+          "confusions_given_geom": {
+            "capacitor": 1,
+            "resistor": 2
+          }
+        }
+      }
+    },
+    "qwen2_s1_600_2stage_pure": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 185,
+          "fp": 264,
+          "fn": 398,
+          "precision": 0.412027,
+          "recall": 0.317324,
+          "f1": 0.358527
+        },
+        "macro_f1": 0.294798
+      },
+      "iou25": {
+        "micro": {
+          "tp": 269,
+          "fp": 180,
+          "fn": 314,
+          "precision": 0.599109,
+          "recall": 0.461407,
+          "f1": 0.521318
+        },
+        "macro_f1": 0.384026
+      },
+      "iou75": {
+        "micro": {
+          "tp": 32,
+          "fp": 417,
+          "fn": 551,
+          "precision": 0.071269,
+          "recall": 0.054889,
+          "f1": 0.062016
+        },
+        "macro_f1": 0.073534
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 240,
+          "fp": 209,
+          "fn": 343,
+          "precision": 0.534521,
+          "recall": 0.411664,
+          "f1": 0.465116
+        },
+        "macro_f1": 0.497244
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 185,
+          "fp": 55,
+          "fn": 398,
+          "precision": 0.770833,
+          "recall": 0.317324,
+          "f1": 0.449575
+        },
+        "macro_f1": 0.375901
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 114,
+          "tp": 94,
+          "geom_recall": 0.4238,
+          "cls_acc_given_geom": 0.8246,
+          "confusions_given_geom": {
+            "inductor": 10,
+            "diode": 3,
+            "resistor": 6,
+            "transistor": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 78,
+          "tp": 59,
+          "geom_recall": 0.3436,
+          "cls_acc_given_geom": 0.7564,
+          "confusions_given_geom": {
+            "inductor": 5,
+            "capacitor": 13,
+            "transistor": 1
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 7,
+          "tp": 4,
+          "geom_recall": 0.3889,
+          "cls_acc_given_geom": 0.5714,
+          "confusions_given_geom": {
+            "transistor": 1,
+            "capacitor": 2
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 10,
+          "tp": 2,
+          "geom_recall": 0.5,
+          "cls_acc_given_geom": 0.2,
+          "confusions_given_geom": {
+            "inductor": 1,
+            "transistor": 6,
+            "resistor": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 5,
+          "tp": 3,
+          "geom_recall": 0.8333,
+          "cls_acc_given_geom": 0.6,
+          "confusions_given_geom": {
+            "ic": 2
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 26,
+          "tp": 23,
+          "geom_recall": 0.6047,
+          "cls_acc_given_geom": 0.8846,
+          "confusions_given_geom": {
+            "capacitor": 1,
+            "transistor": 1,
+            "diode": 1
+          }
+        }
+      }
+    }
+  },
+  "costs": [
+    {
+      "round": "phase1_round79",
+      "arm": "qwen3_r79_robust_s1",
+      "infer_calls": 90,
+      "infer_gpu_s": 6621.085,
+      "load_s": 14.551,
+      "infer_peak_vram_mib": 4366.7
+    },
+    {
+      "round": "phase1_round79",
+      "arm": "qwen3_r79_robust_s2",
+      "infer_calls": 763,
+      "infer_gpu_s": 755.652,
+      "load_s": 15.251,
+      "infer_peak_vram_mib": 4197.6
+    },
+    {
+      "round": "phase1_round79",
+      "arm": "qwen2_r79_robust_s1",
+      "infer_calls": 90,
+      "infer_gpu_s": 5940.353,
+      "load_s": 7.621,
+      "infer_peak_vram_mib": 5469.0
+    },
+    {
+      "round": "phase1_round79",
+      "arm": "qwen2_r79_robust_s2",
+      "infer_calls": 633,
+      "infer_gpu_s": 551.039,
+      "load_s": 12.754,
+      "infer_peak_vram_mib": 4422.5
+    }
+  ]
+}

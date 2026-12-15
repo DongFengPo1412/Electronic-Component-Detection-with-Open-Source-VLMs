@@ -1,0 +1,10 @@
+round,arm,workstream,model_name,mode,calls,gpu_s_total,avg_gpu_s_per_call,vis_tokens_avg,gen_tokens_avg,eos_hit_count,trunc_count,trunc_rate,peak_vram_mib,proj_506_tiles_min
+phase1_round70,deepseek__W_roi_1024,tableA_w_roi_6board,DeepSeek-VL-1.3B-Chat,W,6,39.493,6.582,576.0,287.8,5,1,0.1667,4109.8,
+phase1_round70,deepseek__dense10_1shot_json,deepseek_dense10_prompt_probe,DeepSeek-VL-1.3B-Chat,T_dense10,10,15.404,1.54,576.0,68.0,10,0,0.0,4109.8,
+phase1_round70,deepseek__dense10_ref_det,deepseek_dense10_prompt_probe,DeepSeek-VL-1.3B-Chat,T_dense10,10,50.842,5.084,576.0,234.7,3,7,0.7,4109.8,
+phase1_round70,qwen2__T768_576tok_json,s20_t768_calibration,Qwen2-VL-2B-Instruct,T,35,887.204,25.349,576.0,113.1,29,6,0.1714,5397.5,213.96
+phase1_round70,qwen2__W_roi_1024,tableA_w_roi_6board,Qwen2-VL-2B-Instruct,W,6,335.185,55.864,550.5,504.0,4,2,0.3333,5397.5,
+phase1_round70,qwen3__T768_compact1024,s20_t768_calibration,Qwen3-VL-2B-Instruct,T,35,3801.827,108.624,576.0,743.4,14,21,0.6,4321.8,916.23
+phase1_round70,qwen3__W_roi_1024,tableA_w_roi_6board,Qwen3-VL-2B-Instruct,W,6,924.759,154.126,550.5,1024.0,0,6,1.0,4321.8,
+phase1_round70,deepseek__L1_presence,deepseek_l1_presence,DeepSeek-VL-1.3B-Chat,L1,28,3.501,0.125,576.0,2.0,28,0,0.0,4109.8,
+phase1_round70,deepseek__L2_quadrant,deepseek_l2_quadrant,DeepSeek-VL-1.3B-Chat,L2,28,4.919,0.176,576.0,3.9,28,0,0.0,4109.8,

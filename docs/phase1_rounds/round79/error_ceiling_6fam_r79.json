@@ -1,0 +1,517 @@
+{
+  "schema_version": "r79_error_ceiling_6fam_v1",
+  "gt_total": 583,
+  "models": {
+    "qwen3_s1_600": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 333,
+          "fp": 275,
+          "fn": 250,
+          "precision": 0.547697,
+          "recall": 0.571184,
+          "f1": 0.559194
+        },
+        "macro_f1": 0.311057
+      },
+      "iou25": {
+        "micro": {
+          "tp": 344,
+          "fp": 264,
+          "fn": 239,
+          "precision": 0.565789,
+          "recall": 0.590051,
+          "f1": 0.577666
+        },
+        "macro_f1": 0.320299
+      },
+      "iou75": {
+        "micro": {
+          "tp": 183,
+          "fp": 425,
+          "fn": 400,
+          "precision": 0.300987,
+          "recall": 0.313894,
+          "f1": 0.307305
+        },
+        "macro_f1": 0.184081
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 488,
+          "fp": 120,
+          "fn": 95,
+          "precision": 0.802632,
+          "recall": 0.83705,
+          "f1": 0.819479
+        },
+        "macro_f1": 0.804695
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 333,
+          "fp": 155,
+          "fn": 250,
+          "precision": 0.682377,
+          "recall": 0.571184,
+          "f1": 0.621849
+        },
+        "macro_f1": 0.348865
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 238,
+          "tp": 148,
+          "geom_recall": 0.8848,
+          "cls_acc_given_geom": 0.6218,
+          "confusions_given_geom": {
+            "resistor": 88,
+            "inductor": 1,
+            "ic": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 184,
+          "tp": 153,
+          "geom_recall": 0.8106,
+          "cls_acc_given_geom": 0.8315,
+          "confusions_given_geom": {
+            "diode": 2,
+            "capacitor": 28,
+            "inductor": 1
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 13,
+          "tp": 0,
+          "geom_recall": 0.7222,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4,
+            "resistor": 1,
+            "capacitor": 8
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 16,
+          "tp": 1,
+          "geom_recall": 0.8,
+          "cls_acc_given_geom": 0.0625,
+          "confusions_given_geom": {
+            "ic": 4,
+            "resistor": 7,
+            "transistor": 4
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 4,
+          "tp": 0,
+          "geom_recall": 0.6667,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 33,
+          "tp": 31,
+          "geom_recall": 0.7674,
+          "cls_acc_given_geom": 0.9394,
+          "confusions_given_geom": {
+            "resistor": 2
+          }
+        }
+      }
+    },
+    "qwen3_s1_600_crop7v3_pure": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 366,
+          "fp": 204,
+          "fn": 217,
+          "precision": 0.642105,
+          "recall": 0.627787,
+          "f1": 0.634866
+        },
+        "macro_f1": 0.430533
+      },
+      "iou25": {
+        "micro": {
+          "tp": 376,
+          "fp": 194,
+          "fn": 207,
+          "precision": 0.659649,
+          "recall": 0.64494,
+          "f1": 0.652212
+        },
+        "macro_f1": 0.439884
+      },
+      "iou75": {
+        "micro": {
+          "tp": 197,
+          "fp": 373,
+          "fn": 386,
+          "precision": 0.345614,
+          "recall": 0.337907,
+          "f1": 0.341717
+        },
+        "macro_f1": 0.268465
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 486,
+          "fp": 84,
+          "fn": 97,
+          "precision": 0.852632,
+          "recall": 0.833619,
+          "f1": 0.843018
+        },
+        "macro_f1": 0.767482
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 366,
+          "fp": 120,
+          "fn": 217,
+          "precision": 0.753086,
+          "recall": 0.627787,
+          "f1": 0.684752
+        },
+        "macro_f1": 0.48333
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 237,
+          "tp": 170,
+          "geom_recall": 0.881,
+          "cls_acc_given_geom": 0.7173,
+          "confusions_given_geom": {
+            "ic": 3,
+            "diode": 1,
+            "inductor": 4,
+            "resistor": 59
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 183,
+          "tp": 154,
+          "geom_recall": 0.8062,
+          "cls_acc_given_geom": 0.8415,
+          "confusions_given_geom": {
+            "capacitor": 29
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 13,
+          "tp": 5,
+          "geom_recall": 0.7222,
+          "cls_acc_given_geom": 0.3846,
+          "confusions_given_geom": {
+            "capacitor": 5,
+            "ic": 3
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 16,
+          "tp": 6,
+          "geom_recall": 0.8,
+          "cls_acc_given_geom": 0.375,
+          "confusions_given_geom": {
+            "resistor": 2,
+            "ic": 5,
+            "transistor": 2,
+            "inductor": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 4,
+          "tp": 0,
+          "geom_recall": 0.6667,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "ic": 4
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 33,
+          "tp": 31,
+          "geom_recall": 0.7674,
+          "cls_acc_given_geom": 0.9394,
+          "confusions_given_geom": {
+            "resistor": 1,
+            "inductor": 1
+          }
+        }
+      }
+    },
+    "qwen2_s1_600": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 161,
+          "fp": 389,
+          "fn": 422,
+          "precision": 0.292727,
+          "recall": 0.276158,
+          "f1": 0.284201
+        },
+        "macro_f1": 0.174826
+      },
+      "iou25": {
+        "micro": {
+          "tp": 238,
+          "fp": 312,
+          "fn": 345,
+          "precision": 0.432727,
+          "recall": 0.408233,
+          "f1": 0.420124
+        },
+        "macro_f1": 0.238458
+      },
+      "iou75": {
+        "micro": {
+          "tp": 28,
+          "fp": 522,
+          "fn": 555,
+          "precision": 0.050909,
+          "recall": 0.048027,
+          "f1": 0.049426
+        },
+        "macro_f1": 0.04424
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 240,
+          "fp": 310,
+          "fn": 343,
+          "precision": 0.436364,
+          "recall": 0.411664,
+          "f1": 0.423654
+        },
+        "macro_f1": 0.474589
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 161,
+          "fp": 79,
+          "fn": 422,
+          "precision": 0.670833,
+          "recall": 0.276158,
+          "f1": 0.391252
+        },
+        "macro_f1": 0.236369
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 114,
+          "tp": 73,
+          "geom_recall": 0.4238,
+          "cls_acc_given_geom": 0.6404,
+          "confusions_given_geom": {
+            "resistor": 35,
+            "ic": 2,
+            "diode": 3,
+            "transistor": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 78,
+          "tp": 65,
+          "geom_recall": 0.3436,
+          "cls_acc_given_geom": 0.8333,
+          "confusions_given_geom": {
+            "capacitor": 11,
+            "transistor": 2
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 7,
+          "tp": 0,
+          "geom_recall": 0.3889,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 4,
+            "ic": 2,
+            "capacitor": 1
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 10,
+          "tp": 0,
+          "geom_recall": 0.5,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 9,
+            "ic": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 5,
+          "tp": 0,
+          "geom_recall": 0.8333,
+          "cls_acc_given_geom": 0.0,
+          "confusions_given_geom": {
+            "resistor": 3,
+            "ic": 2
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 26,
+          "tp": 23,
+          "geom_recall": 0.6047,
+          "cls_acc_given_geom": 0.8846,
+          "confusions_given_geom": {
+            "capacitor": 1,
+            "resistor": 2
+          }
+        }
+      }
+    },
+    "qwen2_s1_600_2stage_pure": {
+      "actual_iou50": {
+        "micro": {
+          "tp": 185,
+          "fp": 264,
+          "fn": 398,
+          "precision": 0.412027,
+          "recall": 0.317324,
+          "f1": 0.358527
+        },
+        "macro_f1": 0.294798
+      },
+      "iou25": {
+        "micro": {
+          "tp": 269,
+          "fp": 180,
+          "fn": 314,
+          "precision": 0.599109,
+          "recall": 0.461407,
+          "f1": 0.521318
+        },
+        "macro_f1": 0.384026
+      },
+      "iou75": {
+        "micro": {
+          "tp": 32,
+          "fp": 417,
+          "fn": 551,
+          "precision": 0.071269,
+          "recall": 0.054889,
+          "f1": 0.062016
+        },
+        "macro_f1": 0.073534
+      },
+      "oracle_classification_ceiling": {
+        "micro": {
+          "tp": 240,
+          "fp": 209,
+          "fn": 343,
+          "precision": 0.534521,
+          "recall": 0.411664,
+          "f1": 0.465116
+        },
+        "macro_f1": 0.497244
+      },
+      "oracle_bg_filter_ceiling": {
+        "micro": {
+          "tp": 185,
+          "fp": 55,
+          "fn": 398,
+          "precision": 0.770833,
+          "recall": 0.317324,
+          "f1": 0.449575
+        },
+        "macro_f1": 0.375901
+      },
+      "per_class_decomposition": {
+        "capacitor": {
+          "gt": 269,
+          "geom50_hits": 114,
+          "tp": 94,
+          "geom_recall": 0.4238,
+          "cls_acc_given_geom": 0.8246,
+          "confusions_given_geom": {
+            "inductor": 10,
+            "diode": 3,
+            "resistor": 6,
+            "transistor": 1
+          }
+        },
+        "resistor": {
+          "gt": 227,
+          "geom50_hits": 78,
+          "tp": 59,
+          "geom_recall": 0.3436,
+          "cls_acc_given_geom": 0.7564,
+          "confusions_given_geom": {
+            "inductor": 5,
+            "capacitor": 13,
+            "transistor": 1
+          }
+        },
+        "inductor": {
+          "gt": 18,
+          "geom50_hits": 7,
+          "tp": 4,
+          "geom_recall": 0.3889,
+          "cls_acc_given_geom": 0.5714,
+          "confusions_given_geom": {
+            "transistor": 1,
+            "capacitor": 2
+          }
+        },
+        "diode": {
+          "gt": 20,
+          "geom50_hits": 10,
+          "tp": 2,
+          "geom_recall": 0.5,
+          "cls_acc_given_geom": 0.2,
+          "confusions_given_geom": {
+            "inductor": 1,
+            "transistor": 6,
+            "resistor": 1
+          }
+        },
+        "transistor": {
+          "gt": 6,
+          "geom50_hits": 5,
+          "tp": 3,
+          "geom_recall": 0.8333,
+          "cls_acc_given_geom": 0.6,
+          "confusions_given_geom": {
+            "ic": 2
+          }
+        },
+        "ic": {
+          "gt": 43,
+          "geom50_hits": 26,
+          "tp": 23,
+          "geom_recall": 0.6047,
+          "cls_acc_given_geom": 0.8846,
+          "confusions_given_geom": {
+            "capacitor": 1,
+            "transistor": 1,
+            "diode": 1
+          }
+        }
+      }
+    }
+  }
+}
