@@ -1,0 +1,5 @@
+- **rob90_v6_clean_blur**: 0.7436 / 0.7314
+- **fpic12_bf16_v6_rot4**: 0.3393 (Macro=0.2749)
+- **nl60_v6_scoped_cpu**: 0.6887 / 0.8161
+- **v6_vs_v4_boot_ci95**: [-0.00281, 0.089602] (excludes_zero=False)
+- **q2_s20_sub448_2stage**: F1=0.2951 GeomTP=34/111

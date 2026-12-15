@@ -1,0 +1,1896 @@
+{
+  "schema_version": "r89_score_report_v1",
+  "round": "phase1_round89",
+  "all_dual_scorers_exact": true,
+  "track_a_rob90_v6": {
+    "qwen3_r89_rob_v6_1v": {
+      "clean": {
+        "tp": 115,
+        "fp": 22,
+        "fn": 61,
+        "precision": 0.839416,
+        "recall": 0.653409,
+        "f1": 0.734824,
+        "macro_f1": 0.492331,
+        "geom_1to1_tp": 130,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 110,
+        "fp": 22,
+        "fn": 66,
+        "precision": 0.833333,
+        "recall": 0.625,
+        "f1": 0.714286,
+        "macro_f1": 0.523506,
+        "geom_1to1_tp": 126,
+        "retention_vs_clean": 0.9721
+      },
+      "jpeg_q25": {
+        "tp": 87,
+        "fp": 22,
+        "fn": 89,
+        "precision": 0.798165,
+        "recall": 0.494318,
+        "f1": 0.610526,
+        "macro_f1": 0.414857,
+        "geom_1to1_tp": 99,
+        "retention_vs_clean": 0.8308
+      },
+      "lowlight_glare": {
+        "tp": 103,
+        "fp": 21,
+        "fn": 73,
+        "precision": 0.830645,
+        "recall": 0.585227,
+        "f1": 0.686667,
+        "macro_f1": 0.492624,
+        "geom_1to1_tp": 119,
+        "retention_vs_clean": 0.9345
+      },
+      "perspective_tilt": {
+        "tp": 112,
+        "fp": 16,
+        "fn": 64,
+        "precision": 0.875,
+        "recall": 0.636364,
+        "f1": 0.736842,
+        "macro_f1": 0.53427,
+        "geom_1to1_tp": 124,
+        "retention_vs_clean": 1.0027
+      }
+    },
+    "qwen3_r89_rob_v6_rot4": {
+      "clean": {
+        "tp": 116,
+        "fp": 20,
+        "fn": 60,
+        "precision": 0.852941,
+        "recall": 0.659091,
+        "f1": 0.74359,
+        "macro_f1": 0.51726,
+        "geom_1to1_tp": 130,
+        "retention_vs_clean": 1.0
+      },
+      "blur_sigma1_5": {
+        "tp": 113,
+        "fp": 20,
+        "fn": 63,
+        "precision": 0.849624,
+        "recall": 0.642045,
+        "f1": 0.731392,
+        "macro_f1": 0.561639,
+        "geom_1to1_tp": 128,
+        "retention_vs_clean": 0.9836
+      },
+      "jpeg_q25": {
+        "tp": 90,
+        "fp": 17,
+        "fn": 86,
+        "precision": 0.841121,
+        "recall": 0.511364,
+        "f1": 0.636042,
+        "macro_f1": 0.51425,
+        "geom_1to1_tp": 99,
+        "retention_vs_clean": 0.8554
+      },
+      "lowlight_glare": {
+        "tp": 107,
+        "fp": 16,
+        "fn": 69,
+        "precision": 0.869919,
+        "recall": 0.607955,
+        "f1": 0.715719,
+        "macro_f1": 0.564132,
+        "geom_1to1_tp": 119,
+        "retention_vs_clean": 0.9625
+      },
+      "perspective_tilt": {
+        "tp": 120,
+        "fp": 15,
+        "fn": 56,
+        "precision": 0.888889,
+        "recall": 0.681818,
+        "f1": 0.771704,
+        "macro_f1": 0.559254,
+        "geom_1to1_tp": 130,
+        "retention_vs_clean": 1.0378
+      }
+    }
+  },
+  "track_a_fpic12_bf16_v6": {
+    "qwen3_r89_fpic12_bf16_v6_1v": {
+      "fpic12_189gt": {
+        "micro_iou50": {
+          "tp": 47,
+          "fp": 44,
+          "fn": 142,
+          "precision": 0.516484,
+          "recall": 0.248677,
+          "f1": 0.335714
+        },
+        "macro_f1": 0.280484,
+        "geom_1to1_tp": 51,
+        "per_class": {
+          "capacitor": {
+            "gt": 72,
+            "pred": 17,
+            "tp": 5,
+            "fp": 12,
+            "fn": 67,
+            "precision": 0.294118,
+            "recall": 0.069444,
+            "f1": 0.11236
+          },
+          "resistor": {
+            "gt": 89,
+            "pred": 50,
+            "tp": 30,
+            "fp": 20,
+            "fn": 59,
+            "precision": 0.6,
+            "recall": 0.337079,
+            "f1": 0.431655
+          },
+          "inductor": {
+            "gt": 3,
+            "pred": 5,
+            "tp": 0,
+            "fp": 5,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 6,
+            "pred": 5,
+            "tp": 0,
+            "fp": 5,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 8,
+            "pred": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.222222
+          },
+          "ic": {
+            "gt": 11,
+            "pred": 13,
+            "tp": 11,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.846154,
+            "recall": 1.0,
+            "f1": 0.916667
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 189,
+          "pred_total": 104,
+          "macro_mAP50": 0.2074,
+          "macro_mAP75": 0.0854,
+          "macro_mAP50_95": 0.1063,
+          "micro_AP50": 0.1614,
+          "micro_AP75": 0.0317,
+          "micro_mAP50_95": 0.0537,
+          "per_class": {
+            "capacitor": {
+              "gt": 72,
+              "AP50": 0.0318,
+              "AP75": 0.0,
+              "AP50_95": 0.0051
+            },
+            "resistor": {
+              "gt": 89,
+              "AP50": 0.236,
+              "AP75": 0.0,
+              "AP50_95": 0.0444
+            },
+            "inductor": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 6,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 8,
+              "AP50": 0.1287,
+              "AP75": 0.0,
+              "AP50_95": 0.0644
+            },
+            "ic": {
+              "gt": 11,
+              "AP50": 0.848,
+              "AP75": 0.5122,
+              "AP50_95": 0.5237
+            }
+          }
+        }
+      },
+      "nat6": {
+        "micro_iou50": {
+          "tp": 32,
+          "fp": 26,
+          "fn": 85,
+          "precision": 0.551724,
+          "recall": 0.273504,
+          "f1": 0.365714
+        },
+        "macro_f1": 0.244587,
+        "geom_1to1_tp": 35,
+        "per_class": {
+          "capacitor": {
+            "gt": 39,
+            "pred": 6,
+            "tp": 1,
+            "fp": 5,
+            "fn": 38,
+            "precision": 0.166667,
+            "recall": 0.025641,
+            "f1": 0.044444
+          },
+          "resistor": {
+            "gt": 61,
+            "pred": 39,
+            "tp": 25,
+            "fp": 14,
+            "fn": 36,
+            "precision": 0.641026,
+            "recall": 0.409836,
+            "f1": 0.5
+          },
+          "inductor": {
+            "gt": 2,
+            "pred": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 3,
+            "pred": 5,
+            "tp": 0,
+            "fp": 5,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 6,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ic": {
+            "gt": 6,
+            "pred": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857143,
+            "recall": 1.0,
+            "f1": 0.923077
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 117,
+          "pred_total": 67,
+          "macro_mAP50": 0.2043,
+          "macro_mAP75": 0.0771,
+          "macro_mAP50_95": 0.1009,
+          "micro_AP50": 0.1954,
+          "micro_AP75": 0.0272,
+          "micro_mAP50_95": 0.0578,
+          "per_class": {
+            "capacitor": {
+              "gt": 39,
+              "AP50": 0.005,
+              "AP75": 0.0,
+              "AP50_95": 0.0005
+            },
+            "resistor": {
+              "gt": 61,
+              "AP50": 0.3052,
+              "AP75": 0.0,
+              "AP50_95": 0.0562
+            },
+            "inductor": {
+              "gt": 2,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 6,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "ic": {
+              "gt": 6,
+              "AP50": 0.9158,
+              "AP75": 0.4629,
+              "AP50_95": 0.5487
+            }
+          }
+        }
+      },
+      "extra6": {
+        "micro_iou50": {
+          "tp": 15,
+          "fp": 18,
+          "fn": 57,
+          "precision": 0.454545,
+          "recall": 0.208333,
+          "f1": 0.285714
+        },
+        "macro_f1": 0.335664,
+        "geom_1to1_tp": 16,
+        "per_class": {
+          "capacitor": {
+            "gt": 33,
+            "pred": 11,
+            "tp": 4,
+            "fp": 7,
+            "fn": 29,
+            "precision": 0.363636,
+            "recall": 0.121212,
+            "f1": 0.181818
+          },
+          "resistor": {
+            "gt": 28,
+            "pred": 11,
+            "tp": 5,
+            "fp": 6,
+            "fn": 23,
+            "precision": 0.454545,
+            "recall": 0.178571,
+            "f1": 0.25641
+          },
+          "inductor": {
+            "gt": 1,
+            "pred": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 3,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 2,
+            "pred": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.666667
+          },
+          "ic": {
+            "gt": 5,
+            "pred": 6,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "f1": 0.909091
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 72,
+          "pred_total": 37,
+          "macro_mAP50": 0.2465,
+          "macro_mAP75": 0.1007,
+          "macro_mAP50_95": 0.1356,
+          "micro_AP50": 0.1238,
+          "micro_AP75": 0.0396,
+          "micro_mAP50_95": 0.0482,
+          "per_class": {
+            "capacitor": {
+              "gt": 33,
+              "AP50": 0.0743,
+              "AP75": 0.0,
+              "AP50_95": 0.0123
+            },
+            "resistor": {
+              "gt": 28,
+              "AP50": 0.1262,
+              "AP75": 0.0,
+              "AP50_95": 0.0297
+            },
+            "inductor": {
+              "gt": 1,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 2,
+              "AP50": 0.505,
+              "AP75": 0.0,
+              "AP50_95": 0.2525
+            },
+            "ic": {
+              "gt": 5,
+              "AP50": 0.7737,
+              "AP75": 0.604,
+              "AP50_95": 0.5194
+            }
+          }
+        }
+      }
+    },
+    "qwen3_r89_fpic12_bf16_v6_rot4": {
+      "fpic12_189gt": {
+        "micro_iou50": {
+          "tp": 47,
+          "fp": 41,
+          "fn": 142,
+          "precision": 0.534091,
+          "recall": 0.248677,
+          "f1": 0.33935
+        },
+        "macro_f1": 0.274894,
+        "geom_1to1_tp": 50,
+        "per_class": {
+          "capacitor": {
+            "gt": 72,
+            "pred": 17,
+            "tp": 5,
+            "fp": 12,
+            "fn": 67,
+            "precision": 0.294118,
+            "recall": 0.069444,
+            "f1": 0.11236
+          },
+          "resistor": {
+            "gt": 89,
+            "pred": 49,
+            "tp": 30,
+            "fp": 19,
+            "fn": 59,
+            "precision": 0.612245,
+            "recall": 0.337079,
+            "f1": 0.434783
+          },
+          "inductor": {
+            "gt": 3,
+            "pred": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 6,
+            "pred": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 8,
+            "pred": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.222222
+          },
+          "ic": {
+            "gt": 11,
+            "pred": 14,
+            "tp": 11,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.785714,
+            "recall": 1.0,
+            "f1": 0.88
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 189,
+          "pred_total": 99,
+          "macro_mAP50": 0.2235,
+          "macro_mAP75": 0.0898,
+          "macro_mAP50_95": 0.1104,
+          "micro_AP50": 0.1805,
+          "micro_AP75": 0.0337,
+          "micro_mAP50_95": 0.0566,
+          "per_class": {
+            "capacitor": {
+              "gt": 72,
+              "AP50": 0.0475,
+              "AP75": 0.0,
+              "AP50_95": 0.007
+            },
+            "resistor": {
+              "gt": 89,
+              "AP50": 0.2669,
+              "AP75": 0.0,
+              "AP50_95": 0.0487
+            },
+            "inductor": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 6,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 8,
+              "AP50": 0.1287,
+              "AP75": 0.0,
+              "AP50_95": 0.0644
+            },
+            "ic": {
+              "gt": 11,
+              "AP50": 0.8979,
+              "AP75": 0.5386,
+              "AP50_95": 0.5423
+            }
+          }
+        }
+      },
+      "nat6": {
+        "micro_iou50": {
+          "tp": 32,
+          "fp": 23,
+          "fn": 85,
+          "precision": 0.581818,
+          "recall": 0.273504,
+          "f1": 0.372093
+        },
+        "macro_f1": 0.244587,
+        "geom_1to1_tp": 34,
+        "per_class": {
+          "capacitor": {
+            "gt": 39,
+            "pred": 6,
+            "tp": 1,
+            "fp": 5,
+            "fn": 38,
+            "precision": 0.166667,
+            "recall": 0.025641,
+            "f1": 0.044444
+          },
+          "resistor": {
+            "gt": 61,
+            "pred": 39,
+            "tp": 25,
+            "fp": 14,
+            "fn": 36,
+            "precision": 0.641026,
+            "recall": 0.409836,
+            "f1": 0.5
+          },
+          "inductor": {
+            "gt": 2,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 3,
+            "pred": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 6,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ic": {
+            "gt": 6,
+            "pred": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857143,
+            "recall": 1.0,
+            "f1": 0.923077
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 117,
+          "pred_total": 62,
+          "macro_mAP50": 0.2156,
+          "macro_mAP75": 0.0701,
+          "macro_mAP50_95": 0.0987,
+          "micro_AP50": 0.2219,
+          "micro_AP75": 0.0248,
+          "micro_mAP50_95": 0.061,
+          "per_class": {
+            "capacitor": {
+              "gt": 39,
+              "AP50": 0.0074,
+              "AP75": 0.0,
+              "AP50_95": 0.0007
+            },
+            "resistor": {
+              "gt": 61,
+              "AP50": 0.3562,
+              "AP75": 0.0,
+              "AP50_95": 0.0651
+            },
+            "inductor": {
+              "gt": 2,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 6,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "ic": {
+              "gt": 6,
+              "AP50": 0.9299,
+              "AP75": 0.4208,
+              "AP50_95": 0.5262
+            }
+          }
+        }
+      },
+      "extra6": {
+        "micro_iou50": {
+          "tp": 15,
+          "fp": 18,
+          "fn": 57,
+          "precision": 0.454545,
+          "recall": 0.208333,
+          "f1": 0.285714
+        },
+        "macro_f1": 0.324163,
+        "geom_1to1_tp": 16,
+        "per_class": {
+          "capacitor": {
+            "gt": 33,
+            "pred": 11,
+            "tp": 4,
+            "fp": 7,
+            "fn": 29,
+            "precision": 0.363636,
+            "recall": 0.121212,
+            "f1": 0.181818
+          },
+          "resistor": {
+            "gt": 28,
+            "pred": 10,
+            "tp": 5,
+            "fp": 5,
+            "fn": 23,
+            "precision": 0.5,
+            "recall": 0.178571,
+            "f1": 0.263158
+          },
+          "inductor": {
+            "gt": 1,
+            "pred": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "diode": {
+            "gt": 3,
+            "pred": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transistor": {
+            "gt": 2,
+            "pred": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.666667
+          },
+          "ic": {
+            "gt": 5,
+            "pred": 7,
+            "tp": 5,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.714286,
+            "recall": 1.0,
+            "f1": 0.833333
+          }
+        },
+        "coco_ap": {
+          "score_key": "score",
+          "gt_total": 72,
+          "pred_total": 37,
+          "macro_mAP50": 0.253,
+          "macro_mAP75": 0.1139,
+          "macro_mAP50_95": 0.1403,
+          "micro_AP50": 0.1374,
+          "micro_AP75": 0.0396,
+          "micro_mAP50_95": 0.0493,
+          "per_class": {
+            "capacitor": {
+              "gt": 33,
+              "AP50": 0.099,
+              "AP75": 0.0,
+              "AP50_95": 0.0158
+            },
+            "resistor": {
+              "gt": 28,
+              "AP50": 0.0891,
+              "AP75": 0.0,
+              "AP50_95": 0.0181
+            },
+            "inductor": {
+              "gt": 1,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "diode": {
+              "gt": 3,
+              "AP50": 0.0,
+              "AP75": 0.0,
+              "AP50_95": 0.0
+            },
+            "transistor": {
+              "gt": 2,
+              "AP50": 0.505,
+              "AP75": 0.0,
+              "AP50_95": 0.2525
+            },
+            "ic": {
+              "gt": 5,
+              "AP50": 0.8246,
+              "AP75": 0.6832,
+              "AP50_95": 0.5556
+            }
+          }
+        }
+      }
+    }
+  },
+  "track_a_nl60_v6": {
+    "qwen3_r89_nl_v6_2stage_pure": {
+      "overall": {
+        "tp": 146,
+        "fp": 62,
+        "fn": 105,
+        "precision": 0.701923,
+        "recall": 0.581673,
+        "f1": 0.636166
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 65,
+          "fp": 10,
+          "fn": 40,
+          "precision": 0.866667,
+          "recall": 0.619048,
+          "f1": 0.722222
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 10,
+          "fp": 5,
+          "fn": 15,
+          "precision": 0.666667,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 12,
+          "fp": 0
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 21,
+          "fp": 27,
+          "fn": 13,
+          "precision": 0.4375,
+          "recall": 0.617647,
+          "f1": 0.512195
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 23,
+          "fp": 5,
+          "fn": 9,
+          "precision": 0.821429,
+          "recall": 0.71875,
+          "f1": 0.766667
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 27,
+          "fp": 15,
+          "fn": 28,
+          "precision": 0.642857,
+          "recall": 0.490909,
+          "f1": 0.556701
+        }
+      },
+      "unauth_leaks": 36,
+      "switch_rate": 1.0,
+      "absent_empty": "12/12"
+    },
+    "qwen3_r89_nl_v6_2stage_scoped": {
+      "overall": {
+        "tp": 146,
+        "fp": 27,
+        "fn": 105,
+        "precision": 0.843931,
+        "recall": 0.581673,
+        "f1": 0.688679
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 65,
+          "fp": 10,
+          "fn": 40,
+          "precision": 0.866667,
+          "recall": 0.619048,
+          "f1": 0.722222
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 10,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.571429
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 12,
+          "fp": 0
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 21,
+          "fp": 5,
+          "fn": 13,
+          "precision": 0.807692,
+          "recall": 0.617647,
+          "f1": 0.7
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 23,
+          "fp": 3,
+          "fn": 9,
+          "precision": 0.884615,
+          "recall": 0.71875,
+          "f1": 0.793103
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 27,
+          "fp": 9,
+          "fn": 28,
+          "precision": 0.75,
+          "recall": 0.490909,
+          "f1": 0.593407
+        }
+      },
+      "unauth_leaks": 1,
+      "switch_rate": 1.0,
+      "absent_empty": "12/12"
+    },
+    "qwen3_r89_nl_v6_cpu_filter": {
+      "overall": {
+        "tp": 193,
+        "fp": 29,
+        "fn": 58,
+        "precision": 0.869369,
+        "recall": 0.768924,
+        "f1": 0.816068
+      },
+      "by_query_type": {
+        "all_6class": {
+          "queries": 12,
+          "gt_total": 105,
+          "tp": 83,
+          "fp": 10,
+          "fn": 22,
+          "precision": 0.892473,
+          "recall": 0.790476,
+          "f1": 0.838384
+        },
+        "single_present": {
+          "queries": 12,
+          "gt_total": 25,
+          "tp": 20,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.952381,
+          "recall": 0.8,
+          "f1": 0.869565
+        },
+        "absent_null": {
+          "queries": 12,
+          "gt_total": 0,
+          "true_empty_hits": 12,
+          "fp": 0
+        },
+        "exclusion": {
+          "queries": 6,
+          "gt_total": 34,
+          "tp": 23,
+          "fp": 9,
+          "fn": 11,
+          "precision": 0.71875,
+          "recall": 0.676471,
+          "f1": 0.69697
+        },
+        "bilingual_zh_multi": {
+          "queries": 6,
+          "gt_total": 32,
+          "tp": 29,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.90625,
+          "f1": 0.95082
+        },
+        "region_half": {
+          "queries": 12,
+          "gt_total": 55,
+          "tp": 38,
+          "fp": 9,
+          "fn": 17,
+          "precision": 0.808511,
+          "recall": 0.690909,
+          "f1": 0.745098
+        }
+      },
+      "unauth_leaks": 3,
+      "switch_rate": 0.9167,
+      "absent_empty": "12/12"
+    }
+  },
+  "track_a_v6_paired_bootstrap": {
+    "r88_v6_rot4_vs_r84_v4_rot4_s101": {
+      "n_families": 6,
+      "caveat": "N=6 physical families; bootstrap CI reflects family-level uncertainty under small-N resampling.",
+      "pooled_delta_micro_f1": 0.035763,
+      "win_tie_loss": "5/0/1",
+      "per_family": {
+        "s1_front": {
+          "cand_tp": 72,
+          "cand_fp": 8,
+          "cand_fn": 13,
+          "cand_f1": 0.872727,
+          "base_tp": 76,
+          "base_fp": 20,
+          "base_fn": 9,
+          "base_f1": 0.839779,
+          "delta_f1": 0.032948
+        },
+        "s2_front": {
+          "cand_tp": 45,
+          "cand_fp": 10,
+          "cand_fn": 13,
+          "cand_f1": 0.79646,
+          "base_tp": 45,
+          "base_fp": 11,
+          "base_fn": 13,
+          "base_f1": 0.789474,
+          "delta_f1": 0.006986
+        },
+        "s3_front": {
+          "cand_tp": 41,
+          "cand_fp": 6,
+          "cand_fn": 11,
+          "cand_f1": 0.828283,
+          "base_tp": 47,
+          "base_fp": 9,
+          "base_fn": 5,
+          "base_f1": 0.87037,
+          "delta_f1": -0.042087
+        },
+        "s4_front": {
+          "cand_tp": 32,
+          "cand_fp": 10,
+          "cand_fn": 20,
+          "cand_f1": 0.680851,
+          "base_tp": 35,
+          "base_fp": 16,
+          "base_fn": 17,
+          "base_f1": 0.679612,
+          "delta_f1": 0.001239
+        },
+        "s20_front": {
+          "cand_tp": 87,
+          "cand_fp": 11,
+          "cand_fn": 24,
+          "cand_f1": 0.832536,
+          "base_tp": 78,
+          "base_fp": 36,
+          "base_fn": 33,
+          "base_f1": 0.693333,
+          "delta_f1": 0.139203
+        },
+        "s30_front": {
+          "cand_tp": 158,
+          "cand_fp": 27,
+          "cand_fn": 67,
+          "cand_f1": 0.770732,
+          "base_tp": 157,
+          "base_fp": 36,
+          "base_fn": 68,
+          "base_f1": 0.751196,
+          "delta_f1": 0.019536
+        }
+      },
+      "leave_one_family_out_delta": {
+        "drop_s1_front": 0.036931,
+        "drop_s2_front": 0.038942,
+        "drop_s3_front": 0.043955,
+        "drop_s4_front": 0.038683,
+        "drop_s20_front": 0.01079,
+        "drop_s30_front": 0.045896
+      },
+      "loo_min_delta": 0.01079,
+      "loo_max_delta": 0.045896,
+      "bootstrap_10000_ci95": [
+        -0.00281,
+        0.089602
+      ],
+      "bootstrap_excludes_zero": false
+    },
+    "r88_v6_rot4_vs_r85_v4v5_dualscale": {
+      "n_families": 6,
+      "caveat": "N=6 physical families; bootstrap CI reflects family-level uncertainty under small-N resampling.",
+      "pooled_delta_micro_f1": 0.027186,
+      "win_tie_loss": "3/0/3",
+      "per_family": {
+        "s1_front": {
+          "cand_tp": 72,
+          "cand_fp": 8,
+          "cand_fn": 13,
+          "cand_f1": 0.872727,
+          "base_tp": 76,
+          "base_fp": 18,
+          "base_fn": 9,
+          "base_f1": 0.849162,
+          "delta_f1": 0.023565
+        },
+        "s2_front": {
+          "cand_tp": 45,
+          "cand_fp": 10,
+          "cand_fn": 13,
+          "cand_f1": 0.79646,
+          "base_tp": 46,
+          "base_fp": 10,
+          "base_fn": 12,
+          "base_f1": 0.807018,
+          "delta_f1": -0.010558
+        },
+        "s3_front": {
+          "cand_tp": 41,
+          "cand_fp": 6,
+          "cand_fn": 11,
+          "cand_f1": 0.828283,
+          "base_tp": 46,
+          "base_fp": 8,
+          "base_fn": 6,
+          "base_f1": 0.867925,
+          "delta_f1": -0.039642
+        },
+        "s4_front": {
+          "cand_tp": 32,
+          "cand_fp": 10,
+          "cand_fn": 20,
+          "cand_f1": 0.680851,
+          "base_tp": 34,
+          "base_fp": 16,
+          "base_fn": 18,
+          "base_f1": 0.666667,
+          "delta_f1": 0.014184
+        },
+        "s20_front": {
+          "cand_tp": 87,
+          "cand_fp": 11,
+          "cand_fn": 24,
+          "cand_f1": 0.832536,
+          "base_tp": 77,
+          "base_fp": 38,
+          "base_fn": 34,
+          "base_f1": 0.681416,
+          "delta_f1": 0.15112
+        },
+        "s30_front": {
+          "cand_tp": 158,
+          "cand_fp": 27,
+          "cand_fn": 67,
+          "cand_f1": 0.770732,
+          "base_tp": 162,
+          "base_fp": 30,
+          "base_fn": 63,
+          "base_f1": 0.776978,
+          "delta_f1": -0.006246
+        }
+      },
+      "leave_one_family_out_delta": {
+        "drop_s1_front": 0.028388,
+        "drop_s2_front": 0.031372,
+        "drop_s3_front": 0.034077,
+        "drop_s4_front": 0.028047,
+        "drop_s20_front": -0.003017,
+        "drop_s30_front": 0.047168
+      },
+      "loo_min_delta": -0.003017,
+      "loo_max_delta": 0.047168,
+      "bootstrap_10000_ci95": [
+        -0.01289,
+        0.09428
+      ],
+      "bootstrap_excludes_zero": false
+    },
+    "r88_v6_rot4_vs_r83_nf4_1v": {
+      "n_families": 6,
+      "caveat": "N=6 physical families; bootstrap CI reflects family-level uncertainty under small-N resampling.",
+      "pooled_delta_micro_f1": 0.048815,
+      "win_tie_loss": "5/0/1",
+      "per_family": {
+        "s1_front": {
+          "cand_tp": 72,
+          "cand_fp": 8,
+          "cand_fn": 13,
+          "cand_f1": 0.872727,
+          "base_tp": 77,
+          "base_fp": 19,
+          "base_fn": 8,
+          "base_f1": 0.850829,
+          "delta_f1": 0.021898
+        },
+        "s2_front": {
+          "cand_tp": 45,
+          "cand_fp": 10,
+          "cand_fn": 13,
+          "cand_f1": 0.79646,
+          "base_tp": 47,
+          "base_fp": 9,
+          "base_fn": 11,
+          "base_f1": 0.824561,
+          "delta_f1": -0.028101
+        },
+        "s3_front": {
+          "cand_tp": 41,
+          "cand_fp": 6,
+          "cand_fn": 11,
+          "cand_f1": 0.828283,
+          "base_tp": 45,
+          "base_fp": 15,
+          "base_fn": 7,
+          "base_f1": 0.803571,
+          "delta_f1": 0.024712
+        },
+        "s4_front": {
+          "cand_tp": 32,
+          "cand_fp": 10,
+          "cand_fn": 20,
+          "cand_f1": 0.680851,
+          "base_tp": 34,
+          "base_fp": 17,
+          "base_fn": 18,
+          "base_f1": 0.660194,
+          "delta_f1": 0.020657
+        },
+        "s20_front": {
+          "cand_tp": 87,
+          "cand_fp": 11,
+          "cand_fn": 24,
+          "cand_f1": 0.832536,
+          "base_tp": 80,
+          "base_fp": 35,
+          "base_fn": 31,
+          "base_f1": 0.707965,
+          "delta_f1": 0.124571
+        },
+        "s30_front": {
+          "cand_tp": 158,
+          "cand_fp": 27,
+          "cand_fn": 67,
+          "cand_f1": 0.770732,
+          "base_tp": 149,
+          "base_fp": 43,
+          "base_fn": 76,
+          "base_f1": 0.714628,
+          "delta_f1": 0.056104
+        }
+      },
+      "leave_one_family_out_delta": {
+        "drop_s1_front": 0.054412,
+        "drop_s2_front": 0.057265,
+        "drop_s3_front": 0.05164,
+        "drop_s4_front": 0.051142,
+        "drop_s20_front": 0.030572,
+        "drop_s30_front": 0.045684
+      },
+      "loo_min_delta": 0.030572,
+      "loo_max_delta": 0.057265,
+      "bootstrap_10000_ci95": [
+        0.006318,
+        0.085496
+      ],
+      "bootstrap_excludes_zero": true
+    },
+    "r88_v6_rot4_vs_r87_3seed_rot4": {
+      "n_families": 6,
+      "caveat": "N=6 physical families; bootstrap CI reflects family-level uncertainty under small-N resampling.",
+      "pooled_delta_micro_f1": 0.044238,
+      "win_tie_loss": "5/0/1",
+      "per_family": {
+        "s1_front": {
+          "cand_tp": 72,
+          "cand_fp": 8,
+          "cand_fn": 13,
+          "cand_f1": 0.872727,
+          "base_tp": 76,
+          "base_fp": 21,
+          "base_fn": 9,
+          "base_f1": 0.835165,
+          "delta_f1": 0.037562
+        },
+        "s2_front": {
+          "cand_tp": 45,
+          "cand_fp": 10,
+          "cand_fn": 13,
+          "cand_f1": 0.79646,
+          "base_tp": 45,
+          "base_fp": 11,
+          "base_fn": 13,
+          "base_f1": 0.789474,
+          "delta_f1": 0.006986
+        },
+        "s3_front": {
+          "cand_tp": 41,
+          "cand_fp": 6,
+          "cand_fn": 11,
+          "cand_f1": 0.828283,
+          "base_tp": 47,
+          "base_fp": 7,
+          "base_fn": 5,
+          "base_f1": 0.886792,
+          "delta_f1": -0.058509
+        },
+        "s4_front": {
+          "cand_tp": 32,
+          "cand_fp": 10,
+          "cand_fn": 20,
+          "cand_f1": 0.680851,
+          "base_tp": 34,
+          "base_fp": 16,
+          "base_fn": 18,
+          "base_f1": 0.666667,
+          "delta_f1": 0.014184
+        },
+        "s20_front": {
+          "cand_tp": 87,
+          "cand_fp": 11,
+          "cand_fn": 24,
+          "cand_f1": 0.832536,
+          "base_tp": 73,
+          "base_fp": 41,
+          "base_fn": 38,
+          "base_f1": 0.648889,
+          "delta_f1": 0.183647
+        },
+        "s30_front": {
+          "cand_tp": 158,
+          "cand_fp": 27,
+          "cand_fn": 67,
+          "cand_f1": 0.770732,
+          "base_tp": 157,
+          "base_fp": 35,
+          "base_fn": 68,
+          "base_f1": 0.752998,
+          "delta_f1": 0.017734
+        }
+      },
+      "leave_one_family_out_delta": {
+        "drop_s1_front": 0.046276,
+        "drop_s2_front": 0.048362,
+        "drop_s3_front": 0.054771,
+        "drop_s4_front": 0.046785,
+        "drop_s20_front": 0.010424,
+        "drop_s30_front": 0.060248
+      },
+      "loo_min_delta": 0.010424,
+      "loo_max_delta": 0.060248,
+      "bootstrap_10000_ci95": [
+        -0.005442,
+        0.11881
+      ],
+      "bootstrap_excludes_zero": false
+    }
+  },
+  "track_b_qwen2_sub448_s20": {
+    "qwen2_r89_s20_sub448_s1": {
+      "micro_iou50": {
+        "tp": 23,
+        "fp": 114,
+        "fn": 88,
+        "precision": 0.167883,
+        "recall": 0.207207,
+        "f1": 0.185484
+      },
+      "macro_f1": 0.240253,
+      "geom_1to1_tp": 35,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 44,
+          "tp": 5,
+          "fp": 39,
+          "fn": 37,
+          "precision": 0.113636,
+          "recall": 0.119048,
+          "f1": 0.116279
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 80,
+          "tp": 12,
+          "fp": 68,
+          "fn": 35,
+          "precision": 0.15,
+          "recall": 0.255319,
+          "f1": 0.188976
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.6,
+          "recall": 0.333333,
+          "f1": 0.428571
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.333333,
+          "recall": 0.5,
+          "f1": 0.4
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 5,
+          "tp": 2,
+          "fp": 3,
+          "fn": 6,
+          "precision": 0.4,
+          "recall": 0.25,
+          "f1": 0.307692
+        }
+      },
+      "diag_size_fp": {
+        "proposals": 137,
+        "stage1_geom_tp": 35,
+        "stage1_geom_recall": 0.3153,
+        "size_buckets": {
+          "<64px": {
+            "gt": 65,
+            "stage1_geom_tp": 11,
+            "geom_recall": 0.1692
+          },
+          "64_128px": {
+            "gt": 32,
+            "stage1_geom_tp": 14,
+            "geom_recall": 0.4375
+          },
+          "128_256px": {
+            "gt": 13,
+            "stage1_geom_tp": 9,
+            "geom_recall": 0.6923
+          },
+          ">=256px": {
+            "gt": 1,
+            "stage1_geom_tp": 1,
+            "geom_recall": 1.0
+          }
+        },
+        "fp_causes": {
+          "pure_background_lt01": 49,
+          "low_iou_01_to_05": 53,
+          "wrong_class_iou50": 12
+        }
+      }
+    },
+    "qwen2_r89_s20_sub448_2stage": {
+      "micro_iou50": {
+        "tp": 27,
+        "fp": 45,
+        "fn": 84,
+        "precision": 0.375,
+        "recall": 0.243243,
+        "f1": 0.295082
+      },
+      "macro_f1": 0.311536,
+      "geom_1to1_tp": 34,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 21,
+          "tp": 6,
+          "fp": 15,
+          "fn": 36,
+          "precision": 0.285714,
+          "recall": 0.142857,
+          "f1": 0.190476
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 32,
+          "tp": 13,
+          "fp": 19,
+          "fn": 34,
+          "precision": 0.40625,
+          "recall": 0.276596,
+          "f1": 0.329114
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.333333,
+          "f1": 0.5
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.6,
+          "recall": 0.333333,
+          "f1": 0.428571
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 11,
+          "tp": 4,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.363636,
+          "recall": 0.5,
+          "f1": 0.421053
+        }
+      },
+      "diag_size_fp": {
+        "proposals": 137,
+        "stage1_geom_tp": 35,
+        "stage1_geom_recall": 0.3153,
+        "size_buckets": {
+          "<64px": {
+            "gt": 65,
+            "stage1_geom_tp": 11,
+            "geom_recall": 0.1692
+          },
+          "64_128px": {
+            "gt": 32,
+            "stage1_geom_tp": 14,
+            "geom_recall": 0.4375
+          },
+          "128_256px": {
+            "gt": 13,
+            "stage1_geom_tp": 9,
+            "geom_recall": 0.6923
+          },
+          ">=256px": {
+            "gt": 1,
+            "stage1_geom_tp": 1,
+            "geom_recall": 1.0
+          }
+        },
+        "fp_causes": {
+          "low_iou_01_to_05": 30,
+          "pure_background_lt01": 8,
+          "wrong_class_iou50": 7
+        }
+      }
+    },
+    "qwen2_r81_s20_t768_2stage_ref": {
+      "micro_iou50": {
+        "tp": 22,
+        "fp": 27,
+        "fn": 89,
+        "precision": 0.44898,
+        "recall": 0.198198,
+        "f1": 0.275
+      },
+      "macro_f1": 0.316254,
+      "geom_1to1_tp": 26,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 16,
+          "tp": 9,
+          "fp": 7,
+          "fn": 33,
+          "precision": 0.5625,
+          "recall": 0.214286,
+          "f1": 0.310345
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 18,
+          "tp": 5,
+          "fp": 13,
+          "fn": 42,
+          "precision": 0.277778,
+          "recall": 0.106383,
+          "f1": 0.153846
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 6,
+          "tp": 3,
+          "fp": 3,
+          "fn": 6,
+          "precision": 0.5,
+          "recall": 0.333333,
+          "f1": 0.4
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 7,
+          "tp": 4,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.571429,
+          "recall": 0.5,
+          "f1": 0.533333
+        }
+      },
+      "diag_size_fp": {
+        "proposals": 49,
+        "stage1_geom_tp": 26,
+        "stage1_geom_recall": 0.2342,
+        "size_buckets": {
+          "<64px": {
+            "gt": 65,
+            "stage1_geom_tp": 6,
+            "geom_recall": 0.0923
+          },
+          "64_128px": {
+            "gt": 32,
+            "stage1_geom_tp": 12,
+            "geom_recall": 0.375
+          },
+          "128_256px": {
+            "gt": 13,
+            "stage1_geom_tp": 7,
+            "geom_recall": 0.5385
+          },
+          ">=256px": {
+            "gt": 1,
+            "stage1_geom_tp": 1,
+            "geom_recall": 1.0
+          }
+        },
+        "fp_causes": {
+          "pure_background_lt01": 9,
+          "low_iou_01_to_05": 14,
+          "wrong_class_iou50": 4
+        }
+      }
+    },
+    "qwen2_r85_s20_t768_rot4_ref": {
+      "micro_iou50": {
+        "tp": 23,
+        "fp": 28,
+        "fn": 88,
+        "precision": 0.45098,
+        "recall": 0.207207,
+        "f1": 0.283951
+      },
+      "macro_f1": 0.319292,
+      "geom_1to1_tp": 26,
+      "per_class": {
+        "capacitor": {
+          "gt": 42,
+          "pred": 18,
+          "tp": 10,
+          "fp": 8,
+          "fn": 32,
+          "precision": 0.555556,
+          "recall": 0.238095,
+          "f1": 0.333333
+        },
+        "resistor": {
+          "gt": 47,
+          "pred": 18,
+          "tp": 5,
+          "fp": 13,
+          "fn": 42,
+          "precision": 0.277778,
+          "recall": 0.106383,
+          "f1": 0.153846
+        },
+        "inductor": {
+          "gt": 3,
+          "pred": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "diode": {
+          "gt": 9,
+          "pred": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.6,
+          "recall": 0.333333,
+          "f1": 0.428571
+        },
+        "transistor": {
+          "gt": 2,
+          "pred": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "ic": {
+          "gt": 8,
+          "pred": 8,
+          "tp": 4,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        }
+      },
+      "diag_size_fp": {
+        "proposals": 51,
+        "stage1_geom_tp": 26,
+        "stage1_geom_recall": 0.2342,
+        "size_buckets": {
+          "<64px": {
+            "gt": 65,
+            "stage1_geom_tp": 6,
+            "geom_recall": 0.0923
+          },
+          "64_128px": {
+            "gt": 32,
+            "stage1_geom_tp": 12,
+            "geom_recall": 0.375
+          },
+          "128_256px": {
+            "gt": 13,
+            "stage1_geom_tp": 7,
+            "geom_recall": 0.5385
+          },
+          ">=256px": {
+            "gt": 1,
+            "stage1_geom_tp": 1,
+            "geom_recall": 1.0
+          }
+        },
+        "fp_causes": {
+          "pure_background_lt01": 8,
+          "low_iou_01_to_05": 17,
+          "wrong_class_iou50": 3
+        }
+      }
+    }
+  },
+  "costs": [
+    {
+      "phase": "qwen3_v6_rob90_rot4",
+      "calls": 2992,
+      "wall_s": 693.275,
+      "peak_vram_mib": 5193.5
+    },
+    {
+      "phase": "qwen3_v6_fpic12_bf16_rot4",
+      "calls": 644,
+      "wall_s": 141.321,
+      "peak_vram_mib": 5192.0
+    },
+    {
+      "phase": "qwen3_v6_nl60_v2_rot4",
+      "calls": 884,
+      "wall_s": 210.658,
+      "peak_vram_mib": 5192.4
+    },
+    {
+      "phase": "qwen2_s20_sub448_s1",
+      "calls": 140,
+      "wall_s": 476.372,
+      "peak_vram_mib": 4551.6
+    },
+    {
+      "phase": "qwen2_s20_sub448_s2",
+      "calls": 137,
+      "wall_s": 104.646,
+      "peak_vram_mib": 4482.6
+    }
+  ]
+}

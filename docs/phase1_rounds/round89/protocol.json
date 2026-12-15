@@ -1,0 +1,37 @@
+{
+  "schema_version": "r89_protocol_v1",
+  "round": "phase1_round89",
+  "status": "COMPLETED",
+  "tracks": {
+    "track_a_v6_stress_and_bootstrap": {
+      "hypothesis": "Replacing Crop7-v4 s101 with R88 Crop7-v6 improves precision, calibration, and overall F1 across Rob90 (clean/degraded), FPIC12 BF16, and NL60 v2, and achieves statistically robust paired family gains (>=+2.0 pp) on DSLR_DEV_6FAM.",
+      "v6_lora_sha256": "002b1042a9f89c9be38d2893ae22e2eb14873872657266de170aa14aa080eb55",
+      "rob90_views": 2992,
+      "rob90_sha256": "489e515b65735b17d3fb6ea6aae73fca82d8167cae35d96483176fd3f455dba3",
+      "fpic12_views": 644,
+      "fpic12_sha256": "a0f6e9f44ceda2f7ae7d6c79f8b541821182bda42c5ca15064076d24c91d1521",
+      "nl60_views": 884,
+      "nl60_sha256": "8428ec05013fd2212ddab65727458af006282136ec65c0f2322e028ddedb330b"
+    },
+    "track_b_qwen2_sub448_granularity": {
+      "hypothesis": "Increasing Qwen2-VL-2B effective pixel density per component via pure-VLM 2x2 448px sub-tiling rescues <64px Stage-1 geometry recall on s20_front (111 GT) compared to native T768 tiling at identical weights.",
+      "q2_s1_lora_sha256": "3964ab935c6f834673d7108b938c6d4faee8226b3f6c9ef768ca70c6f5cf504e",
+      "q2_s2_lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+      "subtile_count": 140,
+      "inputs_sha256": "0fc7859d5ddc97abef6c218a362a7b398c38e5cc89be98ad0739c703e283faff"
+    }
+  },
+  "elapsed_s": 3.256,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "377b8f5aacbc526f7133e7d71c192a6f40e4651f19befa7346f2f0fb46854297",
+    "calls.jsonl": "cbb455353d4ddd032c0407e1a14f755c363a2f0370d74656ebe090fb215c2174",
+    "predictions.jsonl": "6112cc1728871ef864d08173989404b975666895bbe6f339b4263dce5f57d50c",
+    "results.csv": "597530db5c775bdcaf277e5e2ce435543cee2c73d116d3e01e8589b0acd9a2b4",
+    "costs.csv": "06b25a4f19f83ce38a0e048ac565338cb411b5cc13b2132274a528a108d8d858",
+    "phase1_round89_score_report.json": "9322ea0aa29d5cf6000d1c75227fde2a67ac83a2a8c99fc6e25dfe7752196a9c",
+    "phase1_round89_summary.md": "5f38b6e32f6837850a3b8ef64b37be0e94d1339a0240eeaba945a0f86c9e71a7",
+    "master_tables_r68_r89.json": "e826b966fd1cda65960ba4e9608da58c2b85f429f85964f42bc30221225913e9",
+    "PHASE1_THESIS_EVIDENCE_R68_R89.md": "212dde5679be4a6c601c67d6f3dc01eab3e85d032ecda0f693e037ac47744377",
+    "handoff.md": "c6fd84916d45c5d557ca7f0a6673f9462c77f8745d8aa2efd5a9f78d2135cf5c"
+  }
+}

@@ -1,0 +1,6 @@
+phase,calls,wall_s,peak_vram_mib
+qwen3_v6_rob90_rot4,2992,693.275,5193.5
+qwen3_v6_fpic12_bf16_rot4,644,141.321,5192.0
+qwen3_v6_nl60_v2_rot4,884,210.658,5192.4
+qwen2_s20_sub448_s1,140,476.372,4551.6
+qwen2_s20_sub448_s2,137,104.646,4482.6
