@@ -1,0 +1,103 @@
+{
+  "schema_version": "r87_protocol_v1",
+  "round": "phase1_round87",
+  "status": "COMPLETED",
+  "tracks": {
+    "track_a_3seed_rot4_saturation": {
+      "hypothesis": "Averaging 3 independent R80 Crop7-v4 seeds (s101,s202,s303) x 4 rotations (12 views) or adding Crop7-v5 (16 views) reaches a measured plateau relative to R84/R85, yielding a 3-seed variance bound.",
+      "views": 2428,
+      "inputs_sha256": "e494ec86ca4f0a197957e9726cb442b4d19370c124ad4230a0e6bbc86c74f777",
+      "r84_v4_s101_calls_sha256": "1f529531ddc39e5fa610ac64712e365c8209fb4757b53aef002cd37f2b3857c5",
+      "r84_v5_calls_sha256": "2148994d79b1ff19b65fb59007d5f84486b3040edace14f5eb8705b60d27d8bf",
+      "adapters": {
+        "s101": {
+          "adapter_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s101",
+          "lora_sha256": "9e6a9da82a199a9a6a256a22dfb3cb0530861e3f0de635689ec79c78300bc27c"
+        },
+        "s202": {
+          "adapter_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s202",
+          "lora_sha256": "164ae18ad775d18b5ba4bd4f374386f958f601e1ef83ee9bdf88b873e52d8b28"
+        },
+        "s303": {
+          "adapter_dir": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s303",
+          "lora_sha256": "08d91cb11436dc17942eee72279ec457402f79a8a25b0b7a2ff634ec92117b7e"
+        }
+      }
+    },
+    "track_b_fpic12_2x2": {
+      "hypothesis": "Applying Crop7-v4 Rot4-TTA on R82 BF16 FPIC12 proposals (161 props) improves zero-shot cross-domain Micro-F1/Macro-F1 over 1-view BF16 (0.3234) and confirms BF16 proposal recall drives the gap vs NF4 (0.2059/0.1993).",
+      "proposals_count": 161,
+      "views_count": 644,
+      "inputs_sha256": "a0f6e9f44ceda2f7ae7d6c79f8b541821182bda42c5ca15064076d24c91d1521"
+    },
+    "track_c_nl_v2_warmstart": {
+      "hypothesis": "Warm-starting NF4-LLM+BF16-Vis Stage-1 from R75 qwen3_s1_600 on a class-balanced, low-empty (18.75%) 960-pair NL corpus restores single_present/exclusion/region_half recall and lifts 2-stage Direct VLM NL Re-Inference above R86 (0.5313/0.5367).",
+      "warmstart_adapter": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round75-20261213\\adapters\\qwen3_s1_600",
+      "warmstart_lora_sha256": "c901525505c5f9265ee2c85f0aecff4a90d49f86b33fecc8b5a7206ed0fef047",
+      "lr_schedule": "cosine 8e-5 -> 1e-5, warmup 10%, 2 epochs (240 updates), bs=8 accum",
+      "nl_eval_inputs_sha256": "ffd2d3c24f704cee89ff89f65accb9f38bb4302c5b6bfeddb6ff7c3965d0c6e4",
+      "corpus_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round87-20261213\\corpus\\q3_nl_train_v2_960.json",
+      "corpus_sha256": "0c01b040c4718d02bdec65c46d0d7289539226d2bebcc408490b2804d1bc1fe8",
+      "stats": {
+        "total": 960,
+        "empty_targets": 180,
+        "empty_ratio": 0.1875,
+        "query_type_counts": {
+          "absent_null": 120,
+          "all_6class": 160,
+          "exclusion": 160,
+          "multi_subset": 120,
+          "region_half": 200,
+          "single_present": 200
+        },
+        "lang_counts": {
+          "en": 627,
+          "zh": 333
+        },
+        "single_present_class_counts": {
+          "capacitor": 42,
+          "diode": 30,
+          "ic": 36,
+          "inductor": 26,
+          "resistor": 42,
+          "transistor": 24
+        },
+        "unique_tiles_per_class_available": {
+          "capacitor": 348,
+          "resistor": 366,
+          "inductor": 26,
+          "diode": 53,
+          "transistor": 77,
+          "ic": 143
+        },
+        "region_half_balance": {
+          "left_True": 40,
+          "left_False": 10,
+          "right_True": 40,
+          "right_False": 10,
+          "top_True": 40,
+          "top_False": 10,
+          "bottom_True": 40,
+          "bottom_False": 10
+        }
+      }
+    },
+    "track_d_saturation_and_oracle": {
+      "hypothesis": "Per-family paired deltas, 10k-bootstrap CIs, and Oracle error decomposition quantify exact Stage-1 geometry ceiling vs Stage-2 classification/BG ceiling across R83-R87."
+    }
+  },
+  "elapsed_s": 41.208,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "ec3abbcdec03a301cdcf5565ff0611ad03ef8e5444bbc53ab62b2f21634bde68",
+    "calls.jsonl": "2c2186dd611b3a91e7b4c48bd0682ce0f12d261fca5ad94e9260036cc464214c",
+    "predictions.jsonl": "7fe8de6cc334d271d59df73ca4de9fd36296abaa7d20288c11fed64b9e25578b",
+    "results.csv": "6873a4aa4cf26aaf394ba3eede5817c44efcc8c99b7962eb45c3e74c8165a97c",
+    "costs.csv": "a50cdab74a18480460d5b286a2de58e4b5dda087ad5172d5d4555e1f776fa843",
+    "phase1_round87_score_report.json": "331bd467ef4db0bd9b8067a53470558a8287e093f258b05a0475fac99e42b753",
+    "phase1_round87_summary.md": "a0999809e7dde2b0845318ea278694cc5d36f45ebd4bc7e071961de8482e6ea9",
+    "saturation_audit_r87.json": "fb8931cbcb8215e409bfa7e4008ed5863687c0b212dc9a19df54958870c01cf8",
+    "master_tables_r68_r87.json": "0260b7cd13f51829838a179b492265efa60b59877b57365594ea57b54b287f30",
+    "PHASE1_THESIS_EVIDENCE_R68_R87.md": "b4f5a78424662b7b64491e6d78c9e673b5bd7122af2401e83ce88a8ee4bb082f",
+    "handoff.md": "92d05ee04367a7c541c6ab09065e66861a6b7b29602e6f7e65da312b8f83e6a2"
+  }
+}

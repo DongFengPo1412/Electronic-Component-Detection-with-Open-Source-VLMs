@@ -1,0 +1,9 @@
+- **round**: `phase1_round87`
+- **question**: `What is the 3-seed stability, full FPIC12 2x2 cross-domain interaction, warm-started NL v2 recovery, and Stage-1/Stage-2 Oracle saturation boundary?`
+- **three_seed_f1**: `0.7491 +/- 0.0118`
+- **ens_3seed_f1**: `0.753927`
+- **ens_3seed_plus_v5_f1**: `0.758079`
+- **fpic12_bf16_rot4_f1**: `0.325581`
+- **nl_v2_2stage_pure_f1**: `0.605932`
+- **nl_v2_2stage_scoped_f1**: `0.657471`
+- **oracle_f1_ceiling**: `0.912313`
