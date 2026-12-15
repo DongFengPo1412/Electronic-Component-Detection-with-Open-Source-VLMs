@@ -1,0 +1,85 @@
+{
+  "schema_version": "r91_protocol_v1",
+  "round": "phase1_round91",
+  "status": "COMPLETED",
+  "goal": "Test whether R88/R90 Real Stage-1 Hard-Mined Stage-2 Adaptation (Crop7-v6) transfers symmetrically to Qwen2-VL-2B-Instruct over frozen 550 Stage-1 proposals (2,200 Rot4 views, DSLR_DEV_6FAM 583 GT).",
+  "model": {
+    "id": "Qwen/Qwen2-VL-2B-Instruct",
+    "transformers_version_required": "4.46.x_no_overlay",
+    "warmstart_from": "R81 qwen2_r81_crop7v4",
+    "warmstart_lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+    "warmstart_merger_sha256": "17a5089d8eca32cb7f8555104a82bdd2b117229e1ad96c7509c442c208336b7c",
+    "min_max_pixels": 102400
+  },
+  "hard_mine_stats": {
+    "pure_bg": 45,
+    "low_iou_bg": 52,
+    "wrong_cls_pos": 28
+  },
+  "corpus": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round91-20261213\\corpus\\q2_crop7_v6_hardmine_1440.json",
+    "sha256": "e9b89afdbb53fb630e7f553d0d0a481c6dd9ab20904707d457f51249c459ad4b",
+    "stats": {
+      "total": 1440,
+      "class_counts": {
+        "background": 360,
+        "capacitor": 165,
+        "diode": 195,
+        "ic": 165,
+        "inductor": 185,
+        "resistor": 165,
+        "transistor": 205
+      },
+      "source_counts": {
+        "rand_bg": 20,
+        "s1_mined_low_iou_bg": 140,
+        "s1_mined_pure_bg": 140,
+        "s1_mined_wrong_cls": 84,
+        "shift_bg": 60,
+        "train_gt": 996
+      },
+      "render_params": {
+        "out_size": 448,
+        "context_scale": 1.8,
+        "min_side": 96.0,
+        "box_expand": 0.0,
+        "box_width": 3
+      }
+    }
+  },
+  "eval_inputs": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round91-20261213\\inputs\\r91_q2_550_rot4_inputs_only.json",
+    "sha256": "fe6d7fcd398c9ba48efbeb4111cddbee6b2e104f602001c5be924754c549c1f0",
+    "views": 2200,
+    "proposals": 550
+  },
+  "hypotheses": {
+    "H1_transfer": "qwen2_r91_v6_rot4 improves DSLR_DEV_6FAM Micro-F1 over R85 qwen2_r85_rot4_tta (0.4117) by >= +0.020, cuts pure_background_lt01 + low_iou_01_to_05 FPs by >= 25%, and reduces ECE from 0.3233 to < 0.20.",
+    "H2_diagnostic_alt": "If Micro-F1 gain < +0.020 despite FP suppression, quantify Precision/Recall tradeoff vs 0.5832 Oracle ceiling to isolate whether Stage-2 cannot fix low_iou (0.10-0.50) proposals without Stage-1 localization uplift."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 179.968,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "d894a09f29a78b96729c511b5897d20a1476010170624efc02c6375d2783d46b",
+    "calls.jsonl": "77bfb40b56900e08746b112c6e28d06ad586b8a4cf5e44adc888e2f7c6f9c94b",
+    "predictions.jsonl": "765f2f80d46c4311fef5f12eb2852848252c19f4a3bcade391c7cea99f76ed55",
+    "results.csv": "4a81b33f89df13ba770e15286887e60529e340085f4595507d602100387744a0",
+    "costs.csv": "f536d3609fdb377af47fa2f2c697acf78ced9074abeabff8e6d5231c8fa624e3",
+    "phase1_round91_score_report.json": "3b200361da99275e8c5ab717c837b731cf2b232f95b8441650a631464f0994f9",
+    "phase1_round91_summary.md": "3f50c2c16d19673bc11b60508710361ebe06cecc1a942771180d886fbe6a62c8",
+    "master_tables_r68_r91.json": "1fc1fdab7d31264885d418ec2df5875b153727157cd842a34963a76a00d9b5be",
+    "PHASE1_THESIS_EVIDENCE_R68_R91.md": "333562cc07b65dfa5aff1fef1f28c434e35d9345cc7cccc6e6087842efd45b14",
+    "handoff.md": "3664bfa99d525dbc30da442ee3286d3746dd21061b1a67e624d8560e5275dee4"
+  }
+}

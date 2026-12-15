@@ -1,0 +1,4 @@
+phase,calls,wall_s,peak_vram_mib
+qwen2_train_s1_hard_mine,28,1409.431,3630.4
+qwen2_train_crop7v6,120,2561.614,5702.5
+qwen2_infer_v6_rot4,2200,802.05,5180.3

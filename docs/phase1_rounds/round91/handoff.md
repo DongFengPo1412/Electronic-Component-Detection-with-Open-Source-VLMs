@@ -1,0 +1,3 @@
+- **q2_v6_rot4**: Micro-F1=0.4082, Macro-F1=0.3103, ECE=0.1750, vs_R85=-0.0035 CI95=[-0.023687, 0.01502]
+- **q2_v6_fp_split**: pure_bg=20 (was 31), low_iou=56 (was 103)
+- **q2_v4_v6_blend**: Micro-F1=0.4147, vs_R85=+0.0030
