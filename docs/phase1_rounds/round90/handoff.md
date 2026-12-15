@@ -1,0 +1,4 @@
+- **v6_3seed_mean**: Micro-F1=0.7826+/-0.0154, Macro-F1=0.5440, ECE=0.0379
+- **v6_matched_gain_vs_v4**: +0.0335 values=[0.035763, 0.037333, 0.027434]
+- **v6_3seed_12v_ens**: Micro-F1=0.7974, Macro-F1=0.5607, vs_R87_v4_ens=+0.0435 CI95=[0.000256, 0.110884] excl0=True
+- **v6_3seed_v5_16v_ens**: Micro-F1=0.7910, Macro-F1=0.5584

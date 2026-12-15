@@ -1,0 +1,124 @@
+{
+  "schema_version": "r90_protocol_v1",
+  "round": "phase1_round90",
+  "status": "COMPLETED",
+  "goal": "Establish 3-seed reproducibility (s101/s202/s303) for Qwen3-VL-2B real Stage-1 hard-mined Crop7-v6, evaluate 12-view (3-seed v6) and 16-view (+v5) ensembles with 10k paired family bootstrap vs R87 v4 & R88 s101, and remediate Table K/C/M in the Phase 1 Master Evidence Ledger.",
+  "model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "vision_dtype": "bf16_unquantized",
+    "llm_quant": "nf4_train_4bit__bf16_infer",
+    "pixel_edge": 200704,
+    "generation": {
+      "do_sample": false,
+      "use_model_defaults": false,
+      "max_new_tokens": 8
+    }
+  },
+  "training_recipe_matched_to_r88": {
+    "corpus_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round88-20261213\\corpus\\crop7_v6_hardmine_1440.json",
+    "corpus_sha256": "41915d7035d47f099f1f01480d59fdaccd61dbfdf7d80e83bd4ae100f2887e39",
+    "corpus_size": 1440,
+    "grad_accum": 12,
+    "updates": 120,
+    "lr_cosine": "6e-5 -> 1e-5",
+    "warmup_ratio": 0.1,
+    "seeds": {
+      "s101": "done_in_R88",
+      "s202": 202,
+      "s303": 303
+    },
+    "warmstart_checkpoints": {
+      "s202": {
+        "adapter_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s202",
+        "sha256": "164ae18ad775d18b5ba4bd4f374386f958f601e1ef83ee9bdf88b873e52d8b28"
+      },
+      "s303": {
+        "adapter_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round80-20261213\\adapters\\qwen3_crop7_v4_s303",
+        "sha256": "08d91cb11436dc17942eee72279ec457402f79a8a25b0b7a2ff634ec92117b7e"
+      }
+    }
+  },
+  "eval_inputs": {
+    "inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\inputs\\r84_607_v4_rot4_inputs_only.json",
+    "inputs_sha256": "e494ec86ca4f0a197957e9726cb442b4d19370c124ad4230a0e6bbc86c74f777",
+    "view_count": 2428,
+    "proposal_count": 607,
+    "gt_included": false
+  },
+  "hypotheses": {
+    "H1_3seed_reproducibility": "3/3 seeds (s101, s202, s303) of Crop7-v6 Rot4 beat their matched R80/R87 Crop7-v4 seed by > +0.015 Micro-F1 on DSLR_DEV_6FAM (583 GT), reduce pure_background_lt01 FP by >= 40%, and achieve ECE < 0.08.",
+    "H2_ensemble_vs_r87": "12-view 3-seed Crop7-v6 Rot4 ensemble beats R87 12-view 3-seed Crop7-v4 ensemble (0.7539) across >= 5/6 physical families; also measure whether 12/16-view ensembling adds lift or saturates over s101 (0.7982)."
+  },
+  "stop_or_replan_conditions": [
+    "Either s202 or s303 training loss_end > 0.30, NaN, or merger_nonzero_steps == 0",
+    "Any v6 seed falls below its matched v4 seed baseline on DSLR_DEV_6FAM",
+    "Dual independent scorer mismatch (dual_match_exact != True)",
+    "Sealed/reserve board string detected in any output or git sync failure"
+  ],
+  "budget": {
+    "max_gpu_subprocesses": 4,
+    "batch_size_infer": 8
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "ref_hashes": {
+    "r88_s101_v6_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round88-20261213\\raw\\r88_v6_rot4_calls.jsonl",
+      "sha256": "e66db49b3070dd502cca67550a39769e1a72ce32b716864bac8126fd2eb2ccde"
+    },
+    "r84_v4_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\raw\\r84_v4_rot4_calls.jsonl",
+      "sha256": "1f529531ddc39e5fa610ac64712e365c8209fb4757b53aef002cd37f2b3857c5"
+    },
+    "r84_v5_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round84-20261213\\raw\\r84_v5_rot4_calls.jsonl",
+      "sha256": "2148994d79b1ff19b65fb59007d5f84486b3040edace14f5eb8705b60d27d8bf"
+    },
+    "r87_v4_s202_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round87-20261213\\raw\\r87_v4_s202_rot4_calls.jsonl",
+      "sha256": "295f4114f45e363f1f0de93dda6b0dfe8f1b4848ede9960fc748fa8f96e53342"
+    },
+    "r87_v4_s303_calls": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round87-20261213\\raw\\r87_v4_s303_rot4_calls.jsonl",
+      "sha256": "fd9525f5c0482ad7ec4a79737270a94a14d859e29f2d8f24e7d5cece6fa377d0"
+    },
+    "r87_sat_report": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round87-20261213\\saturation_audit_r87.json",
+      "sha256": "fb8931cbcb8215e409bfa7e4008ed5863687c0b212dc9a19df54958870c01cf8"
+    },
+    "r88_score_report": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round88-20261213\\phase1_round88_score_report.json",
+      "sha256": "7b3c495fc75690ef5430a84151de5ed9905a7645c7cdffe96bc6a3d62f83aa60"
+    },
+    "r89_score_report": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round89-20261213\\phase1_round89_score_report.json",
+      "sha256": "9322ea0aa29d5cf6000d1c75227fde2a67ac83a2a8c99fc6e25dfe7752196a9c"
+    },
+    "r89_master_json": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round89-20261213\\master_tables_r68_r89.json",
+      "sha256": "e826b966fd1cda65960ba4e9608da58c2b85f429f85964f42bc30221225913e9"
+    }
+  },
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "1b9bb12f431f420cb7f3a1d09c87d5b77dcec97f91d6fadea07852fc78b33c25",
+    "calls.jsonl": "6916aef32deeda1116a5b5de9b4ef74afb6694b6e32ee60738bccb8b6e607908",
+    "predictions.jsonl": "9c503d6b31b5a09b67cdb8b9056325dc2b4a78c50f6eee7b4fd1874895c8322d",
+    "results.csv": "527e4ab9dc9d9e9bd121f48bca28fb838a98b51409c1f0b30ddefd73657f2599",
+    "costs.csv": "d4e141acfe6bc6949e831be94b74b67859cc2aee5a0d86e31c258067f830279c",
+    "phase1_round90_score_report.json": "c1c81a3fbf3adcaab0341634ddb704bddb75f4f82a767bdb4c87c948b9000a7c",
+    "phase1_round90_summary.md": "f541d234269284619308712ae18a064089a49848ab68f1100dd2b44cad813e19",
+    "master_tables_r68_r90.json": "7ec7008b80f1d82c2c5bd4f0d02609c6f7c13e8d1b1421cf14e28e4056a7b69f",
+    "PHASE1_THESIS_EVIDENCE_R68_R90.md": "9f3ebb6b1f51e6252c63d4758aa82e7695a62c470235f618d288a090ec0191be",
+    "handoff.md": "e8e4b029482cbeb15632dfaff7b798d37a8ed0bfbeec9b8319a27ce85158b9a3"
+  }
+}
