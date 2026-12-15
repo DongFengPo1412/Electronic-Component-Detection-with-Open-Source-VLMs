@@ -1,0 +1,63 @@
+{
+  "schema_version": "r88_protocol_v1",
+  "round": "phase1_round88",
+  "status": "COMPLETED",
+  "tracks": {
+    "track_a_deepseek_frozen_vision_probe": {
+      "hypothesis": "If DeepSeek-VL-1.3B dense collapse stems from LLM-side spatial decoding rather than vision collapse, a lightweight linear/MLP readout on frozen 24x24 spatial tokens will recover bbox coordinates substantially above shuffled-patch, shuffled-image, and random-label controls.",
+      "diagnostic_probe_not_native_detection": true,
+      "preds_sha256": "e92612c901566b030521e7f207e93436bb983c8cdfc361581ee7d64390a5ac99"
+    },
+    "track_b_qwen3_hardmine_crop7v6": {
+      "hypothesis": "Warm-starting Crop7-v4 s101 on real Stage-1 mined hard backgrounds (pure/low-IoU FPs) plus real confusion/weak-class crops reduces Stage-2 pure_background_lt01 FPs and lifts weak-class Macro-F1 without degrading Micro-F1 on frozen 607 proposals.",
+      "warmstart_from": "R80 qwen3_crop7_v4_s101",
+      "warmstart_lora_sha256": "9e6a9da82a199a9a6a256a22dfb3cb0530861e3f0de635689ec79c78300bc27c",
+      "eval_v4_rot4_sha256": "e494ec86ca4f0a197957e9726cb442b4d19370c124ad4230a0e6bbc86c74f777",
+      "corpus_sha256": "41915d7035d47f099f1f01480d59fdaccd61dbfdf7d80e83bd4ae100f2887e39",
+      "corpus_stats": {
+        "total": 1440,
+        "class_counts": {
+          "background": 360,
+          "capacitor": 165,
+          "diode": 195,
+          "ic": 165,
+          "inductor": 185,
+          "resistor": 165,
+          "transistor": 205
+        },
+        "source_counts": {
+          "rand_bg": 45,
+          "s1_mined_low_iou_bg": 16,
+          "s1_mined_pure_bg": 165,
+          "s1_mined_wrong_cls": 316,
+          "shift_bg": 134,
+          "train_gt": 764
+        },
+        "render_params": {
+          "out_size": 448,
+          "context_scale": 1.8,
+          "min_side": 96.0,
+          "box_expand": 0.0,
+          "box_width": 3
+        }
+      }
+    },
+    "track_c_qwen2_oracle_decomposition": {
+      "hypothesis": "Symmetric Oracle decomposition on Qwen2's 550 Stage-1 proposals quantifies whether Qwen2's gap vs Qwen3 is dominated by Stage-1 geometry miss or Stage-2 classification.",
+      "qwen2_550_inputs_sha256": "8c8b09585f09b6b6cbcbefc488ffe7f3b4b4f43d44dda1cb420e8179c1e0f4ff"
+    }
+  },
+  "elapsed_s": 170.854,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "0e72e6c300352fdbc5c7e2eccde88a82194c53ee9cacbac53557fd0afaf39995",
+    "calls.jsonl": "e66db49b3070dd502cca67550a39769e1a72ce32b716864bac8126fd2eb2ccde",
+    "predictions.jsonl": "86a6207ab7497ca76740db25a1d9157f1a1eefc08b4435b6c636a687169811bd",
+    "results.csv": "a97f36ec1f222cc4c70dc80883d86a61d69b2ca98fbdca7752e650e20c82beeb",
+    "costs.csv": "ead5c52746e4f8435c43bfa2fc77eea26c66426aa8aa124f2f62f2b35083d8b5",
+    "phase1_round88_score_report.json": "7b3c495fc75690ef5430a84151de5ed9905a7645c7cdffe96bc6a3d62f83aa60",
+    "phase1_round88_summary.md": "67c7e399bd89ca7820568717a9d5e97efe4e577e347f471ebb174796d9dd3467",
+    "master_tables_r68_r88.json": "e9288e3b551374a7e0a1a5199a4647e446af1cd84f02f0053e9e6b9eea5dde01",
+    "PHASE1_THESIS_EVIDENCE_R68_R88.md": "676f757e4e8d12473882ffe668bf0286f044565730f074918bbf20d47feb309a",
+    "handoff.md": "2878cbdba2bbbd0f7503d6418dff0ceeb52094cc2541e4a6bca64f362d8defb4"
+  }
+}

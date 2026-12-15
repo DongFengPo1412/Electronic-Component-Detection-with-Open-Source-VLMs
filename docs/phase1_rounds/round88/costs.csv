@@ -1,0 +1,5 @@
+phase,calls,wall_s,peak_vram_mib
+ds_frozen_vision_probe,,93.12,3794.4
+qwen3_train_s1_hard_mine,140,2019.848,3030.3
+qwen3_train_crop7v6,120,2570.848,5121.9
+qwen3_infer_v6_rot4,2428,565.561,5192.6

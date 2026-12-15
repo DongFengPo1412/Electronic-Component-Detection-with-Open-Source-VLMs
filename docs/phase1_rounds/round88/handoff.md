@@ -1,0 +1,4 @@
+- **ds_probe_final_vis_ridge**: iou=0.0000, r2_cx=-5.6085, r2_cy=-6.9677, shuf_patch_iou=0.0000
+- **v6_rot4**: Micro-F1=0.7982, Macro-F1=0.5581, PureBG_FP=18
+- **v4_v5_v6_triblend**: Micro-F1=0.7835, Macro-F1=0.5252, ECE=0.0488
+- **qwen2_oracle**: GeomTP=240/583, Ceiling=0.5832
