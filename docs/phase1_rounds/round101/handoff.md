@@ -1,0 +1,4 @@
+- **qwen2_union_v7_3seed_mean**: Micro=0.5563±0.0016, Macro=0.4128±0.0091, ECE=0.1025±0.0191
+- **qwen2_r101_union_v7_3seed_12v**: Micro=0.5515, Macro=0.4069, ECE=0.0956
+- **qwen2_r101_union_v6_v7_3seed_16v**: Micro=0.5558, Macro=0.4102, ECE=0.1124
+- **qwen2_r101_union_v4_v6_v7_3seed_20v**: Micro=0.5595, Macro=0.4077, ECE=0.1343

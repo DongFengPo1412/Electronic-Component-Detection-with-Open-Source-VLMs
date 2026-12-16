@@ -1,0 +1,50 @@
+{
+  "schema_version": "r101_protocol_v1",
+  "round": "phase1_round101",
+  "status": "COMPLETED",
+  "goal": "Establish 3-seed reproducibility (s101/s202/s303) & multi-seed saturation audit (12v/16v/20v) for Qwen2-VL-2B Multi-Scale Union + Crop7-v7 on DSLR_DEV_6FAM (583 GT) and 5-fresh (472 GT).",
+  "warmstart_from": "R81 qwen2_r81_crop7v4",
+  "warmstart_lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+  "warmstart_merger_sha256": "17a5089d8eca32cb7f8555104a82bdd2b117229e1ad96c7509c442c208336b7c",
+  "corpus_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\corpus\\q2_crop7_v7_multiscale_1680.json",
+  "corpus_sha256": "2ace233b83b238d058dcd5f930a2651684811ed51d046837823add77767a38b0",
+  "t768_inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\inputs\\r96_q2_t768_2200_rot4_inputs_only.json",
+  "t768_inputs_sha256": "0ff3052f4686322c896c6dd4f2524d5ed22c5ea252c042fe38e085e7f2771bd2",
+  "sub448_inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\inputs\\r96_q2_sub448_2412_rot4_inputs_only.json",
+  "sub448_inputs_sha256": "2f1c3bf51e293a25e97f988deacd536f03177f4079e300f32cb3507d67b574be",
+  "r96_s101_t768_calls_sha256": "65db8b9845219ece50876cab0366bb29e2932708035ba3a9d59f931bc6726cd9",
+  "r96_s101_sub448_calls_sha256": "9feba56780121092f5486977b85bf4b2d9fc80fc21a2423a36601d56f80a287f",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "hypotheses": {
+    "H1_3seed_stability": "Standalone Union + Crop7-v7 Rot4 across s101/s202/s303 achieves mean Micro-F1 >= 0.545, mean Macro-F1 >= 0.395, mean ECE <= 0.150, and beats R85 Native T768+v4 (0.4117) on 3/3 seeds.",
+    "H2_multiseed_saturation": "Evaluate 12-view Union + v7_3seed, 16-view Union + v6 + v7_3seed, and 20-view Union + v4+v6+v7_3seed via 10k paired family bootstrap vs R95 Union+v6, R85 T768+v4, and R96 s101 Union+v7."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "faa7654d377f5e4b6902baad3d5ad9a1b01e0a866c88b9b3b9dec025a246c7f2",
+    "calls.jsonl": "fa14a6f3d3f1c27576f1e82c93ac9ee6b95f9561d6f5e97c506c8278e5b34474",
+    "predictions.jsonl": "708423524662692748bf5c2b44eac83e40c5fcdf6f63df1a2078f46c7f4d37ec",
+    "results.csv": "8e403c72c5a478b37f49648e4dae9df43683bd08a17ab5bb75eece8b697d8b3f",
+    "costs.csv": "335000812280a0265a5290d2a0efa8212a40b458f6ba8d6b3cb51735698ede40",
+    "phase1_round101_score_report.json": "60d16c39982a50e9b8d86b2e5a9bcdd8fbb6bdda770be47718a537464d2873b3",
+    "phase1_round101_summary.md": "30d6f228584d8c221ef3f98be1e4c411b4cf80b58112eca3d8503d104bd198d1",
+    "master_tables_r68_r101.json": "d688c23c128175501298cc51855d53f9b7c87edf08fe02b497e914348c63a3e5",
+    "PHASE1_THESIS_EVIDENCE_R68_R101.md": "f887aa25f83ecefa84f880fa74bdbcf0ae1e4f682a759e2792ca5fca4eccdfd2",
+    "handoff.md": "eecd3ff618f67a984cb8a2a8763a413710f8f0fa26ee3275e3d1bc30cf0615db"
+  }
+}
