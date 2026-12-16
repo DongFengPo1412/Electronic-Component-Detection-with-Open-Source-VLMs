@@ -1,0 +1,3 @@
+- **r93_sub448_s1**: GeomTP=51/111 (<64px=15/65), Oracle=0.6296, F1=0.2981
+- **r93_sub448_v6_rot4**: TP=38/111, FP=24, Micro-F1=0.4393, Macro-F1=0.4483
+- **r93_multiscale_union_v6_rot4**: GeomTP=59/111 (<64px=20/65), Micro-F1=0.4632

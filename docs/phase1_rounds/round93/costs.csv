@@ -1,0 +1,5 @@
+phase,calls,wall_s,peak_vram_mib
+qwen2_train_s1_sub448,120,5701.713,6627.3
+qwen2_infer_s1_sub448_140tiles,140,1339.812,4551.6
+qwen2_infer_sub448_s2_v4_rot4,388,141.697,5180.0
+qwen2_infer_sub448_s2_v6_rot4,388,134.396,5180.3

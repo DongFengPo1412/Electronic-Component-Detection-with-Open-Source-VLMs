@@ -1,0 +1,8 @@
+round,track,split,arm,gt_total,tp,fp,fn,precision,recall,f1,macro_f1_6cls,stage1_geom_tp,lt64_tp,dual_match_exact
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_sub448_s1,111,31,66,80,0.319588,0.279279,0.298077,0.198603,51,15,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_sub448_v4_1v,111,40,38,71,0.512821,0.36036,0.42328,0.344004,51,15,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_sub448_v4_rot4,111,42,38,69,0.525,0.378378,0.439791,0.350896,51,15,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_sub448_v6_1v,111,39,25,72,0.609375,0.351351,0.445714,0.429766,51,15,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_sub448_v6_rot4,111,38,24,73,0.612903,0.342342,0.439306,0.448301,51,15,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_union_v4_rot4,111,49,51,62,0.49,0.441441,0.464455,0.419247,59,20,True
+phase1_round93,qwen2_sub448_s1,s20_front_111gt,qwen2_r93_s20_union_v6_rot4,111,44,35,67,0.556962,0.396396,0.463158,0.512923,59,20,True

@@ -1,0 +1,65 @@
+{
+  "schema_version": "r93_protocol_v1",
+  "round": "phase1_round93",
+  "status": "COMPLETED",
+  "goal": "Attack Qwen2-VL-2B's true Stage-1 small-object (<64px) recall bottleneck via matched-scale 448x448 Stage-1 warm-start fine-tuning (qwen2_r93_s1_sub448), evaluate on frozen 140 s20_front sub-tiles with frozen R81 v4 & R91 v6 Rot4 Stage-2, plus a pure-VLM Qwen2 Multi-Scale Pyramid (T768 + Sub448 Union).",
+  "warmstart_s1_from": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round76-20261213\\adapters\\qwen2_s1_600",
+  "eval_subtiles_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round89-20261213\\inputs\\r89_q2_s20_sub448_inputs_only.json",
+  "eval_subtiles_sha256": "0fc7859d5ddc97abef6c218a362a7b398c38e5cc89be98ad0739c703e283faff",
+  "corpus": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round93-20261213\\corpus\\q2_s1_sub448_train_960.json",
+    "sha256": "5987e3eeee7eedb961506199f5d6742b074ecd34c02cd8edc9d38a8aa0a92313",
+    "stats": {
+      "total": 960,
+      "pos": 816,
+      "empty": 144,
+      "total_boxes": 2682,
+      "class_counts": {
+        "capacitor": 1127,
+        "diode": 96,
+        "ic": 103,
+        "inductor": 49,
+        "resistor": 1104,
+        "transistor": 203
+      },
+      "family_counts": {
+        "FICS_KIN_IBM36_S21_S22_S23": 215,
+        "FICS_KIN_LATTICE_ISPLSI_S14_S15": 214,
+        "FICS_KIN_TRACO_TES2N_S27_S28_S29": 45,
+        "FICS_UNIQ_S18": 49,
+        "FICS_UNIQ_S25": 166,
+        "FICS_UNIQ_S26": 213,
+        "FICS_UNIQ_S8": 58
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_s1_recall": "qwen2_r93_s1_sub448 lifts s20_front Stage-1 GeomTP from 26/111 (T768) / 35/111 (R89 zero-shot) to >= 48/111, and <64px GeomTP from 6/65 (T768) / 11/65 (R89) to >= 22/65.",
+    "H2_end2end": "Pairing qwen2_r93_s1_sub448 (or T768+Sub448 Union) with R91 qwen2_r91_crop7v6 (Rot4) lifts s20_front Micro-F1 from 0.2750 / 0.2951 to >= 0.360."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 70.063,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "207e3cfd0be538c9e9395a8dbfbf6f755d98825b00e3544f5e5b7898c85225d8",
+    "calls.jsonl": "a584e7271d238f475308b6e0aca1820c1ade3eaa1fd6a232216edf5795080df4",
+    "predictions.jsonl": "8740a213808939b91b2ed87d5a03a9a99f4c374c31e0f83ec573c8f9b6fd8e74",
+    "results.csv": "ae702a9b1c8b1fda879f2e408a86bc679f9f5d2abdf29514fe6803ae9b8822df",
+    "costs.csv": "5f6239b1aa49824f0ad71338aa80dec6d38cd055f534be666afb3920e60d1e6d",
+    "phase1_round93_score_report.json": "71e380bfa7900eff038e39cc1335966babda9189a21f18c2663fce8b20f75270",
+    "phase1_round93_summary.md": "000a489c896fed9c42ce0880452d2f9d6be5620e9012b91b8ee0cea59f4ecc96",
+    "master_tables_r68_r93.json": "35c40d91fb77cb325bf1a53fc5b40d9becfd9a38bf9af405e854a585864967e0",
+    "PHASE1_THESIS_EVIDENCE_R68_R93.md": "d7cd8dbeb64898efce1f3f62228e9067805976e696a35241d5be0e7f14c78a80",
+    "handoff.md": "2d206bcd2a4cd132ee714ae15f3e71e5eba4113d568e9b066ad0c387febf2100"
+  }
+}
