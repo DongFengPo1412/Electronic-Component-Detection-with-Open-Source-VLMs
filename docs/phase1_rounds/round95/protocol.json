@@ -1,0 +1,55 @@
+{
+  "schema_version": "r95_protocol_v1",
+  "round": "phase1_round95",
+  "status": "COMPLETED",
+  "goal": "Complete R93/R94 Qwen2-VL-2B Sub-448 Stage-1 (qwen2_r93_s1_sub448) + frozen R81 v4 & R91 v6 Rot4 Stage-2 + Multi-Scale Union (T768+Sub448) across remaining s1_front & s30_front (884 sub-tiles) and merge all 6 physical families (DSLR_DEV_6FAM, 583 GT; 5-fresh 472 GT) for official Table C upgrade, 10k bootstrap, ECE/AP, and threshold sweep.",
+  "adapters": {
+    "r93_s1_sub448": {
+      "lora_sha256": "6057a4c42d470d66fa10d672ac6a2354b31ab9c01e3ada11b845c0b682194cf9",
+      "merger_sha256": "a82f7cefa029401d8fcd937e1d5ba9245bc965eb7a024301936ce0566aa5b3bc"
+    },
+    "r81_v4": {
+      "lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+      "merger_sha256": "17a5089d8eca32cb7f8555104a82bdd2b117229e1ad96c7509c442c208336b7c"
+    },
+    "r91_v6": {
+      "lora_sha256": "d2a213d18bd85bef4f6bf9a533e683e35d47478524b8fe1d23c9c814a2ca8dbf",
+      "merger_sha256": "9d76d59883fc08de013f4b7bcbfad35825c98db2e3a224f31f2d5178f78a71bd"
+    }
+  },
+  "inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round95-20261213\\inputs\\r95_q2_2boards_sub448_inputs_only.json",
+  "inputs_sha256": "584388376e5e7e4cf29a0ee050f88925cbf655976193ccb61dcdfea555eded28",
+  "counts_by_side": {
+    "s1_front": 416,
+    "s30_front": 468
+  },
+  "hypotheses": {
+    "H1_full_6fam_upgrade": "Across full DSLR_DEV_6FAM (583 GT) and 5-fresh (472 GT), qwen2_r95_union_v4_rot4 and qwen2_r95_union_v6_rot4 beat R85 T768+v4 Rot4 (0.4117) and R91 T768+v6 Rot4 (0.4082) on >= 5/6 families, achieve Micro-F1 >= 0.50, and materially raise Stage-1 Geometry Recall & Oracle F1 ceiling.",
+    "H2_calibration_and_threshold_sweep": "Dual-scoring Union+v4 vs Union+v6 across conf thresholds (0.0, 0.50, 0.70), 10-bin ECE, COCO AP, and weak classes quantifies v6 calibration/precision advantage vs v4 recall and establishes official Table C standings."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 38.642,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "7363db06153483df08384e598827182b64243066a56897cc7f8b3073a8c998f6",
+    "calls.jsonl": "5466f6616a852bbc0a0e1b36fdb095c1f0a079e5faecbe5cf729dc1cdf741821",
+    "predictions.jsonl": "920a5fbe845d5475a6f46b58ee08e58d1a3ebe5eafd678f406ad8ff37e4ae2d2",
+    "results.csv": "e4ef1c4722683adae12aba40e1a81989b619568d88d70f24ca7da47021905c04",
+    "costs.csv": "78a1f7bf68dbcc94982be63182397812212970113c533b42997830cbd8f4f0b1",
+    "phase1_round95_score_report.json": "3c5e7b9dbddcadb279ff67b0171c22bd42f57a2f4f80a4b47800eecdf6502265",
+    "phase1_round95_summary.md": "45d02657830696256da57fa13c5289a9c3a926c12bd6566c6cf1eee6d7ba61b6",
+    "master_tables_r68_r95.json": "6004b3d024b1ddc78f8e29df3c6465d2fd3d4fc24c383f111e1f9025629ac549",
+    "PHASE1_THESIS_EVIDENCE_R68_R95.md": "4d8c514e6c7232d17ffe773c54429836d7751eb426550e9a0dc3947c09c7223a",
+    "handoff.md": "28b4213f46aeb8599475c8ecd826a0394a048151728dc3c014d2c6e2b6167d22"
+  }
+}

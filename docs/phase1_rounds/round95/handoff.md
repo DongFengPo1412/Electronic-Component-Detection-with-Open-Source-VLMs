@@ -1,0 +1,3 @@
+- **6fam_r85_ref**: Micro-F1=0.4117, Macro-F1=0.2940
+- **6fam_union_v4_rot4**: Micro-F1=0.5278, Macro-F1=0.3788, 5fresh=0.5410
+- **6fam_union_v6_rot4**: Micro-F1=0.5433, Macro-F1=0.3948, 5fresh=0.5599

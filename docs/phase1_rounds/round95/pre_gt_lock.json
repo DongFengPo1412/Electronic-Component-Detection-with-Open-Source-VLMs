@@ -1,0 +1,79 @@
+{
+  "schema_version": "r95_pre_gt_lock_v1",
+  "round": "phase1_round95",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "new_calls_locked": 3316,
+  "artifacts": {
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\calls.jsonl",
+      "bytes": 2026385,
+      "sha256": "5466f6616a852bbc0a0e1b36fdb095c1f0a079e5faecbe5cf729dc1cdf741821"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\predictions.jsonl",
+      "bytes": 371745,
+      "sha256": "920a5fbe845d5475a6f46b58ee08e58d1a3ebe5eafd678f406ad8ff37e4ae2d2"
+    },
+    "qwen2_r95_sub448_s1.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\qwen2_r95_sub448_s1.jsonl",
+      "bytes": 52702,
+      "sha256": "76c71f71f219ba607757524c9c6a531b4885d272e3d5ca81352877bab518d36c"
+    },
+    "qwen2_r95_sub448_v4_rot4.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\qwen2_r95_sub448_v4_rot4.jsonl",
+      "bytes": 76801,
+      "sha256": "adcdd4f99ec77b54bf7bdd471d2da2b1316475b8ccc1ad6ea254564176efad24"
+    },
+    "qwen2_r95_sub448_v6_rot4.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\qwen2_r95_sub448_v6_rot4.jsonl",
+      "bytes": 65385,
+      "sha256": "e6afdac53d5219c6755cfac3eef2dc73d495d5265448be1d653c0a9df50be64a"
+    },
+    "qwen2_r95_union_v4_rot4.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\qwen2_r95_union_v4_rot4.jsonl",
+      "bytes": 97232,
+      "sha256": "76251bb67e4528573aef862a7bf3b2b40d78c78e0ec91c82a191baf911224af2"
+    },
+    "qwen2_r95_union_v6_rot4.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\qwen2_r95_union_v6_rot4.jsonl",
+      "bytes": 79625,
+      "sha256": "f18557df4d8f1a6eab5a31325b3e67c977b42ec41e0778e3ac16fd3dd9add8c1"
+    },
+    "r95_q2_2boards_s2_v4_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round95-20261213\\raw\\r95_q2_2boards_s2_v4_rot4_calls.jsonl",
+      "bytes": 774703,
+      "sha256": "19993ec86708a8f2a2cb8a1e7b447bf10efb107f12905689a6a60de1a3d3ad31"
+    },
+    "r95_q2_2boards_s2_v6_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round95-20261213\\raw\\r95_q2_2boards_s2_v6_rot4_calls.jsonl",
+      "bytes": 779619,
+      "sha256": "6b8783dcddebc3c78f65620c2795b3d31f986b527a55efaef8034767637179ee"
+    },
+    "r95_q2_2boards_sub448_s1_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round95-20261213\\raw\\r95_q2_2boards_sub448_s1_calls.jsonl",
+      "bytes": 472063,
+      "sha256": "e0ba1b670f9e6f0d2ad26acb41bdc8dbd84a5bfc4c44c548ee3dbac14b34b7b2"
+    },
+    "union_v4_conf50.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\union_v4_conf50.jsonl",
+      "bytes": 90604,
+      "sha256": "42c98b84370f5aa29820c6baf9e3e3ecbedecbcf3d485c5be290bce762071bae"
+    },
+    "union_v4_conf70.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\union_v4_conf70.jsonl",
+      "bytes": 75895,
+      "sha256": "38cb5d6c164e97f0ff83b23f78ff3b12255a86f4850d80bc2d19bb906ca5d040"
+    },
+    "union_v6_conf50.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\union_v6_conf50.jsonl",
+      "bytes": 67965,
+      "sha256": "f6550b048d0d91221b799b301bd82c0c5aa4b63683a456d07e031c1b59aed599"
+    },
+    "union_v6_conf70.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round95-20261213\\preds\\union_v6_conf70.jsonl",
+      "bytes": 49909,
+      "sha256": "41f7d7b6db49908bfc070d5e3083fe2da9ef8fae03576d5d3eeea5fc2b13a93f"
+    }
+  }
+}
