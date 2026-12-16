@@ -1,0 +1,85 @@
+{
+  "schema_version": "r97_protocol_v1",
+  "round": "phase1_round97",
+  "status": "COMPLETED",
+  "goal": "Attack Qwen3-VL-2B weak-class Stage-2 bottleneck (inductor/diode/transistor -> ic) via Stage-2 self-hard-mining on 355 pure-train components + wide-context silkscreen-aware Crop7-v8 (504px ctx=2.6, box_expand=0.05, box_width=2).",
+  "warmstart_from": "R92 qwen3_r92_crop7v7",
+  "warmstart_lora_sha256": "b07cb70405be86c0f19a9c59d102a83f56d00bd6880d939075235033c39e80f3",
+  "s2_mine_stats": {
+    "wrong": 28,
+    "low_conf": 30,
+    "hard_total": 58,
+    "by_cls": {
+      "diode": 6,
+      "ic": 5,
+      "inductor": 1,
+      "transistor": 46
+    }
+  },
+  "corpus": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round97-20261213\\corpus\\crop7_v8_wide_504_1680.json",
+    "sha256": "0fd25513524f5956f2d8f5f4f67a8815c295e9c1cb7b09f28e306b4a63981994",
+    "stats": {
+      "total": 1680,
+      "class_counts": {
+        "background": 360,
+        "capacitor": 180,
+        "diode": 240,
+        "ic": 240,
+        "inductor": 240,
+        "resistor": 180,
+        "transistor": 240
+      },
+      "source_counts": {
+        "rand_bg": 45,
+        "s1_mined_low_iou_bg": 16,
+        "s1_mined_pure_bg": 165,
+        "s1_mined_wrong_cls": 282,
+        "s2_self_mined_weak": 148,
+        "shift_bg": 134,
+        "train_gt": 890
+      },
+      "render_params": {
+        "out_size": 504,
+        "context_scale": 2.6,
+        "min_side": 128.0,
+        "box_expand": 0.05,
+        "box_width": 2
+      }
+    }
+  },
+  "eval_inputs": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round97-20261213\\inputs\\r97_607_v8_wide_rot4_inputs_only.json",
+    "sha256": "4da83d0af85fdc6c90ddafad6e874542dabb80a8898e11b4a1d5e7bd77b778c1",
+    "views": 2428
+  },
+  "hypotheses": {
+    "H1_weak_and_macro": "qwen3_r97_v8_wide_rot4 and multi-context ensembles (v6+v8, v6+v7+v8, v6_3seed+v7+v8) raise weak-class TP (ind/dio/tra) and Macro-F1 above R92 v6s101_v7_dualscale_8v (0.5728) while keeping Micro-F1 >= 0.795 and pure_bg_fp <= 25.",
+    "H2_prob_shift_boundary": "Quantify per-item p(true) vs p(ic) across v6 -> v7 -> v8_wide on all 34 covered weak GT to isolate package visual ambiguity vs training-pool diversity."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 436.201,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "a5ae5a10f70d4d97f9697184b5c003aa9d6357eb6843bb917fae67265d9bc608",
+    "calls.jsonl": "a3cf1854ac13be97da8aa8b1f3d54ed1db7f595c77997ef2242d87ee520ed835",
+    "predictions.jsonl": "aaa71578a46638562b9342f7232f1a0b81a57e43d67a907ae242c04a4fb88f05",
+    "results.csv": "a9f0103942e37de4fa6b38d64ca8c061f24415322e48e8e34c97e7cef94a0872",
+    "costs.csv": "9784b710f7b13caf96f43138e7f3ab5629a0c25e0a6c09350c0ec6dfb93143d1",
+    "phase1_round97_score_report.json": "e9ec027beb7b79c466e9cab32001fff5365d342265918eae2e0c82b6564cfbd2",
+    "phase1_round97_summary.md": "0a662564637b1153c4af1c31535cdc31a81bfeab070765b46a746bce3ea4898d",
+    "master_tables_r68_r97.json": "efab1efc5cab6840c389ada7463436033ab354161c8b04bc777d238ea43879ae",
+    "PHASE1_THESIS_EVIDENCE_R68_R97.md": "41d92eec52f84a5e559fde30c52016276c4ce36fa692d7eee2e2d0f14e268228",
+    "handoff.md": "1bc65b2945e603b234b5517318ccec23c6d2ded32ac575b92d26bebc15473e9c"
+  }
+}

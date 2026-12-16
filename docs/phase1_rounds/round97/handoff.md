@@ -1,0 +1,2 @@
+- **v8_wide_rot4**: Micro-F1=0.7777, Macro-F1=0.5818, weak=`ind:9/18, dio:11/20, tra:1/6`
+- **best_macro (qwen3_r97_v6s101_v8wide_8v)**: Micro-F1=0.8149, Macro-F1=0.6116, weak=`ind:8/18, dio:11/20, tra:1/6`
