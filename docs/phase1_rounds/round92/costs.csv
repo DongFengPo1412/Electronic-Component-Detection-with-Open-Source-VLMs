@@ -1,0 +1,3 @@
+phase,calls,wall_s,peak_vram_mib
+qwen3_train_crop7v7,120,2641.204,5415.8
+qwen3_infer_v7_rot4,2428,683.112,5651.5

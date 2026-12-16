@@ -1,0 +1,69 @@
+{
+  "schema_version": "r92_protocol_v1",
+  "round": "phase1_round92",
+  "status": "COMPLETED",
+  "goal": "Complete 2x2 Scale x Hard-Mining factorial ({448px ctx=1.8, 504px ctx=2.0 pin-unoccluded} x {Synthetic, Real Stage-1 Hard-Mined}) on Qwen3-VL-2B (Crop7-v7), and test clean hard-mined dual-scale ensembles (v6+v7) on DSLR_DEV_6FAM (583 GT).",
+  "warmstart_from": "R84 qwen3_crop7_v5",
+  "warmstart_lora_sha256": "b84db0280ae04a0a40fe827679e8b5d50ef90c000902f92d7f198e85e753f06d",
+  "eval_v5_rot4_sha256": "e2151a6e10bbcbce468704593103b76673d1326ab0331fb3b266785b5bc687b7",
+  "corpus": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round92-20261213\\corpus\\crop7_v7_hardmine_504_1440.json",
+    "sha256": "8db7e7321ccccdddf800a89361c12d2514a0fa9f8fefff49610d4e9867c2f70f",
+    "stats": {
+      "total": 1440,
+      "class_counts": {
+        "background": 360,
+        "capacitor": 165,
+        "diode": 195,
+        "ic": 165,
+        "inductor": 185,
+        "resistor": 165,
+        "transistor": 205
+      },
+      "source_counts": {
+        "rand_bg": 45,
+        "s1_mined_low_iou_bg": 16,
+        "s1_mined_pure_bg": 165,
+        "s1_mined_wrong_cls": 316,
+        "shift_bg": 134,
+        "train_gt": 764
+      },
+      "render_params": {
+        "out_size": 504,
+        "context_scale": 2.0,
+        "min_side": 112.0,
+        "box_expand": 0.05,
+        "box_width": 2
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_504_transfer": "qwen3_r92_v7_rot4 beats R84 qwen3_r84_crop7v5_rot4_tta (0.7526) by >= +0.025 Micro-F1, cuts pure_bg FP >= 50%, ECE < 0.08.",
+    "H2_clean_dualscale": "qwen3_r92_v6_3seed_plus_v7_16v beats contaminated R90 v6_3seed + old v5 (0.7910) and pushes Micro-F1 > 0.800 or Macro-F1 > 0.5607."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 205.669,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "d9d5abeed98752bc95de388179899685e40f20a1a5aed734c4b8948315e5254c",
+    "calls.jsonl": "ec84ccef28b606a0f8e1a3858ab116fda5c424cb4c04a7041e8d615371e60b81",
+    "predictions.jsonl": "01494fe2e3a8a8892b99fbf47e1578e5b63496475808e952efebbcf35459c2b1",
+    "results.csv": "38297ede21995481a2a8caa866bc31163cadb6930dcf9ea4e58f1f68022f63bd",
+    "costs.csv": "e7bc208a3a62ee506ecca308e272d8543d8f4d2addf5efc887a94d250e452d3a",
+    "phase1_round92_score_report.json": "c578d2c70bd7510531fae14404e994b8a5af065a247d36ca82c0e9def2ec0c6b",
+    "phase1_round92_summary.md": "ba34af725e95d5221792db073ebb48a88dd8a42966e2f5cd1acf324f0464c8e3",
+    "master_tables_r68_r92.json": "3796db116bb1e3e88879e9515056830f21f5fe10e7c0882849375ca64520a066",
+    "PHASE1_THESIS_EVIDENCE_R68_R92.md": "3b6761a352a57be18a556850605bcb1a800e1e3fe42ded530fb9fded83edf1d2",
+    "handoff.md": "50f5d570aaaa541cb28e069df07f1f231ef9c71b320dc47a37ff3fa3d6152657"
+  }
+}

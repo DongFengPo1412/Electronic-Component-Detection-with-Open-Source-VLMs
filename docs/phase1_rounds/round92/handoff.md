@@ -1,0 +1,3 @@
+- **v7_rot4 (504px hard-mined)**: Micro-F1=0.7588, Macro-F1=0.5514, vs_v5=+0.0061 CI95=[-0.044597, 0.079048]
+- **v6s101_v7_dualscale_8v**: Micro-F1=0.7978, Macro-F1=0.5728
+- **v6_3seed_v7_16v**: Micro-F1=0.7963, Macro-F1=0.5633, vs_old16v=+0.0054

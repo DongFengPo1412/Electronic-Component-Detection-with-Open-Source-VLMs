@@ -1,0 +1,44 @@
+{
+  "schema_version": "r92_pre_gt_lock_v1",
+  "round": "phase1_round92",
+  "gt_read_during_inference": false,
+  "gt_read_during_reconstruction": false,
+  "total_calls_locked": 2428,
+  "artifacts": {
+    "calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\calls.jsonl",
+      "bytes": 1491107,
+      "sha256": "ec84ccef28b606a0f8e1a3858ab116fda5c424cb4c04a7041e8d615371e60b81"
+    },
+    "predictions.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\predictions.jsonl",
+      "bytes": 414340,
+      "sha256": "01494fe2e3a8a8892b99fbf47e1578e5b63496475808e952efebbcf35459c2b1"
+    },
+    "qwen3_r92_v6_3seed_plus_v7_16v.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\preds\\qwen3_r92_v6_3seed_plus_v7_16v.jsonl",
+      "bytes": 108039,
+      "sha256": "8ccef2972e8ae2a4d41d7288fedd6e7e92b2ec25e4c5a6bc203d655739e304c3"
+    },
+    "qwen3_r92_v6s101_v7_dualscale_8v.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\preds\\qwen3_r92_v6s101_v7_dualscale_8v.jsonl",
+      "bytes": 105548,
+      "sha256": "49b3f71e24f0f9710ddcc53be7e7fa5143353edda9b323a73a558ace49e15e19"
+    },
+    "qwen3_r92_v7_1v.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\preds\\qwen3_r92_v7_1v.jsonl",
+      "bytes": 100783,
+      "sha256": "4544bb1badd1f0dfae7f74f51ab31acd1d67e33188c6ac8a98158b82f4fcb265"
+    },
+    "qwen3_r92_v7_rot4.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\artifacts\\pcb-phase1-round92-20261213\\preds\\qwen3_r92_v7_rot4.jsonl",
+      "bytes": 99970,
+      "sha256": "4149102e19d0b5d6c697bba61145e832191d9bacf079f4cfcd4f96f0bce7c624"
+    },
+    "r92_v7_rot4_calls.jsonl": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round92-20261213\\raw\\r92_v7_rot4_calls.jsonl",
+      "bytes": 1491107,
+      "sha256": "ec84ccef28b606a0f8e1a3858ab116fda5c424cb4c04a7041e8d615371e60b81"
+    }
+  }
+}
