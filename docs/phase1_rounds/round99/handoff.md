@@ -1,0 +1,3 @@
+- **q2_fpic12_union_v7**: Micro-F1=0.0461, Macro-F1=0.0701, GeomTP=10/189
+- **q2_fpic12_sub448_v7**: Micro-F1=0.0386, Macro-F1=0.0591
+- **q2_rob90_union_v7**: clean=0.5646, mean_5cond=0.5058, jpeg=0.5895

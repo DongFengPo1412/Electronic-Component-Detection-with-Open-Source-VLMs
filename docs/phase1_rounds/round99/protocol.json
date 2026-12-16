@@ -1,0 +1,63 @@
+{
+  "schema_version": "r99_protocol_v1",
+  "round": "phase1_round99",
+  "status": "COMPLETED",
+  "goal": "Evaluate upgraded Qwen2-VL-2B R96 Multi-Scale Union Pipeline (R76 T768 + R93 Sub-448 -> R96 Crop7-v7 Rot4) symmetrically on zero-shot cross-domain FPIC12 (189 GT) and Rob90 mobile-degradation stress (5x176 GT).",
+  "adapters": {
+    "r76_s1_t768": {
+      "lora_sha256": "3964ab935c6f834673d7108b938c6d4faee8226b3f6c9ef768ca70c6f5cf504e",
+      "merger_sha256": "34af7711600ddfc77d71c310919b0faf133c42fe25d55cae2dc7c990b3a4d0b7"
+    },
+    "r93_s1_sub448": {
+      "lora_sha256": "6057a4c42d470d66fa10d672ac6a2354b31ab9c01e3ada11b845c0b682194cf9",
+      "merger_sha256": "a82f7cefa029401d8fcd937e1d5ba9245bc965eb7a024301936ce0566aa5b3bc"
+    },
+    "r96_s2_v7": {
+      "lora_sha256": "f93e8aec2ec945c2c1faa4b219509b3413e9eac40ce64bbb9ddc6bb85b41b43d",
+      "merger_sha256": "70bc07d815d9e674ea08c8a35494fc9a9f6703989a77a70109103bc1d60107b0"
+    }
+  },
+  "inputs": {
+    "fpic12": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round99-20261213\\inputs\\r99_fpic12_q2_inputs_only.json",
+      "sha256": "2912adc8c29e11bc4069445ec2926322c7eb0c8f117c8dd0e25d065e5ecbff92",
+      "t768": 12,
+      "subtiles": 48
+    },
+    "rob90": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round99-20261213\\inputs\\r99_rob90_q2_inputs_only.json",
+      "sha256": "80ad2aadc506823b7278d3009fd2090422b0c926ba6d3f549aba229130b3e08b",
+      "t768": 90,
+      "subtiles": 360
+    }
+  },
+  "hypotheses": {
+    "H1_fpic12": "qwen2_r99_fpic12_union_v7_rot4 and sub448_v7_rot4 substantially outperform R82 Qwen2 0.0279.",
+    "H2_rob90": "qwen2_r99_rob90_union_v7_rot4 outperforms t768_v7_rot4 across >=4/5 degradation conditions."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 11.745,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "48272255d08a1e466ba2558c69325fcd44c769a14728ebad31ab990b2d2659bb",
+    "calls.jsonl": "1fef995184b726f27c840fc70bbfe440c16270a59aeca68c0e7b9d99867e424c",
+    "predictions.jsonl": "7fcc450792ff9218002c3e6ea1976ce89339ced7c5d95a9ae465508288891cbf",
+    "results.csv": "722b274f2128aae5e72b95a1ca4342094445db4783bc8608c9758d9b8bf3c512",
+    "costs.csv": "6eacc7e78eac8273624c8a4de6410e0b3e4b1ee301d51ff29a961e5867bdebde",
+    "phase1_round99_score_report.json": "27b270e4da71cd210eccbcb5eddad94e81d3e024c277fa32e66c4a48108ddaed",
+    "phase1_round99_summary.md": "2521f6dcaf6bf193fce0b3287126dd3c791172fe225a380220fc081566240661",
+    "master_tables_r68_r99.json": "769730f15ac270061640afc5b46fb5c0a71f4611255804c22831c1258b599fb4",
+    "PHASE1_THESIS_EVIDENCE_R68_R99.md": "4b53c3be6ac1f3799bb5e48c52fce2f21dabdc663673a8022948e36162ee6025",
+    "handoff.md": "85fe3b5397594112f29f854809219657b5535a42a3f70a7b5734bb5f7a5882dd"
+  }
+}

@@ -1,0 +1,7 @@
+phase,calls,wall_s,peak_vram_mib
+qwen2_fpic12_s1_t768,12,279.266,5469.0
+qwen2_fpic12_s1_sub448,48,543.588,4551.6
+qwen2_fpic12_s2_v7_rot4,1016,311.125,5179.8
+qwen2_rob90_s1_t768,90,1570.833,5469.0
+qwen2_rob90_s1_sub448,360,6511.918,4551.6
+qwen2_rob90_s2_v7_rot4,5740,1948.053,5180.3
