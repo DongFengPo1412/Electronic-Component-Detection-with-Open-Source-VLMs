@@ -1,0 +1,4 @@
+- **fpic12_v6_v8_8v**: Micro-F1=0.3309, Macro-F1=0.2731
+- **nl60_v6v8_scoped / cpu**: 0.7115 (leaks=1) / 0.8432
+- **nl60_q2_r96_cpu**: 0.5408 (leaks=9)
+- **rob90_v6_v8_8v**: mean_5cond=0.7284 (jpeg=0.6643)

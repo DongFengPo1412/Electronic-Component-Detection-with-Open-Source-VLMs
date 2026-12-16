@@ -1,0 +1,4 @@
+phase,calls,wall_s,peak_vram_mib
+qwen3_r98_v8_wide_fpic12,644,164.591,5866.9
+qwen3_r98_v8_wide_nl60,884,219.852,5866.9
+qwen3_r98_v8_wide_rob90,2992,755.807,5867.9

@@ -1,0 +1,54 @@
+{
+  "schema_version": "r98_protocol_v1",
+  "round": "phase1_round98",
+  "status": "COMPLETED",
+  "goal": "Evaluate frozen Qwen3 R97 Crop7-v8 Wide (ctx=2.6) & v6+v8 8-view ensemble across FPIC12 (189 GT), NL60 (251 GT), and Rob90 (5x176 GT), plus project Qwen2 R96 Multi-Scale Union onto NL60 CPU-filter.",
+  "r97_lora_sha256": "490b681b8ffee7f659c6081fb6e781571c9949c32153a0872b33712406294bde",
+  "inputs": {
+    "fpic12": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round98-20261213\\inputs\\r98_fpic12_v8_wide_rot4_inputs_only.json",
+      "sha256": "4a5e19cb10bb58a91d34add2f4d70be19f146a67792ad18fe7cb93b18f39b926",
+      "views": 644
+    },
+    "nl60": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round98-20261213\\inputs\\r98_nl60_v8_wide_rot4_inputs_only.json",
+      "sha256": "0030fbc142036a32d987112d992ddcdc899b8a1304577692b8626330a9572b32",
+      "views": 884
+    },
+    "rob90": {
+      "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round98-20261213\\inputs\\r98_rob90_v8_wide_rot4_inputs_only.json",
+      "sha256": "fc97a7a2e24de6ba4c3d5d20a2810433c3e7e50f74eec33fbccfbdcb589d782e",
+      "views": 2992
+    }
+  },
+  "hypotheses": {
+    "H1_fpic12": "v8_wide and v6+v8_wide 8v improve zero-shot cross-domain FPIC12 Micro-F1 & Macro-F1 over R89 v6 (0.3393 / 0.2749).",
+    "H2_nl60": "v8_wide and v6+v8_wide lift Direct Scoped NL60 Micro-F1 over R89 v6 Scoped (0.6887) and Path F CPU-filter over 0.8161 while maintaining 12/12 absent empty.",
+    "H3_rob90": "v6+v8_wide 8v improves Rob90 robustness across >=4/5 degradation conditions over R89 v6."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 307.97,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "57e89acb04d9c2d2e1b1d799896cfd97e9a52ccfae93a595e4a96f644fddc9b4",
+    "calls.jsonl": "9658231a9364bba3f26f10fbc6eac8830c24f05df257fb32da112aae3354dc4c",
+    "predictions.jsonl": "8f15c01f7bff2db4384c60c6fa32551c5e614a1a27ca7adc73485e2c49318c7d",
+    "results.csv": "0a0f4c432603784b22194defa62937f4a0559e2841d63088a35f9d47214a1b64",
+    "costs.csv": "0203161a0b4236e5dc6c08087ca4df67f9eab8864fbec10c42a050e0c1238b21",
+    "phase1_round98_score_report.json": "4d5637c907c85803db465aebd0b6583327785fa3e5780ce5375e382662d4b5b1",
+    "phase1_round98_summary.md": "46332b2af787edbf90f2a602a441bfe67c7b7217d370aaaa56eef172c703c556",
+    "master_tables_r68_r98.json": "cf34ada29e92c14a1f5390243e6ce91bbe91bc5c0b82a0ecdeff6ded9c1d84ff",
+    "PHASE1_THESIS_EVIDENCE_R68_R98.md": "fbc28aa812a71dd0cf48f16e17e19d5714b79a5aa45d67ec2b64680c6ab07dbf",
+    "handoff.md": "22f4e2b5f10a7a64d64de2fe560eb2da8dc069c61dcb7b16147ddef77ab145b9"
+  }
+}
