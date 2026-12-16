@@ -1,0 +1,55 @@
+{
+  "schema_version": "r94_protocol_v1",
+  "round": "phase1_round94",
+  "status": "COMPLETED",
+  "goal": "Scale R93 Qwen2-VL-2B matched-scale Sub-448 Stage-1 (qwen2_r93_s1_sub448) + frozen R81 v4 & R91 v6 Rot4 Stage-2 + Multi-Scale Union (T768+Sub448) to s2_front, s3_front, s4_front (1,000 sub-tiles; 162 fresh GT; 4-family 273 GT combined).",
+  "adapters": {
+    "r93_s1_sub448": {
+      "lora_sha256": "6057a4c42d470d66fa10d672ac6a2354b31ab9c01e3ada11b845c0b682194cf9",
+      "merger_sha256": "a82f7cefa029401d8fcd937e1d5ba9245bc965eb7a024301936ce0566aa5b3bc"
+    },
+    "r81_v4": {
+      "lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+      "merger_sha256": "17a5089d8eca32cb7f8555104a82bdd2b117229e1ad96c7509c442c208336b7c"
+    },
+    "r91_v6": {
+      "lora_sha256": "d2a213d18bd85bef4f6bf9a533e683e35d47478524b8fe1d23c9c814a2ca8dbf",
+      "merger_sha256": "9d76d59883fc08de013f4b7bcbfad35825c98db2e3a224f31f2d5178f78a71bd"
+    }
+  },
+  "inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round94-20261213\\inputs\\r94_q2_3boards_sub448_inputs_only.json",
+  "inputs_sha256": "ab1a6b3a78f2c67771647fc19b43e27268729fa972a38b8e322afc1f0d04093b",
+  "counts_by_side": {
+    "s2_front": 352,
+    "s3_front": 384,
+    "s4_front": 264
+  },
+  "hypotheses": {
+    "H1_cross_board": "Across unseen s2/s3/s4 (162 GT) and 4-family combined (+s20, 273 GT), qwen2_r94_union_v6_rot4 and qwen2_r94_union_v4_rot4 beat R85 T768+v4 Rot4 on >= 3/4 families and lift 4-family Micro-F1 by >= +0.060."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 50.404,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "00219aa46efd361dd6e717ace37ba470b608600d90d4ef1520f9a29c5eaeb119",
+    "calls.jsonl": "9e280ccd621f85ec301a829ec1707019dc97f623111967491a43a6aec85912b5",
+    "predictions.jsonl": "dd20cedd44a91fc1e33e028fc503884cb5cbe82bafc64690f2f8d85a4537b5ac",
+    "results.csv": "192e42a76964868ff61a904e5afbd441713503f23b7f556cf799d7f772af3b97",
+    "costs.csv": "58a4c6caca1b25317f9066a44f9097dd5be729a62694b62007d7afaf7ec958a2",
+    "phase1_round94_score_report.json": "6aea3b3535736e9bc4ad6fec23cbf556501b98dfaae8cd1b859f48f1acd699f1",
+    "phase1_round94_summary.md": "5dd2ab50687da2713fb7f6aad056205cc6d4a70d54402c13c18864da1efd9258",
+    "master_tables_r68_r94.json": "a388590c2dc4ff5269d94d03ede9541f8a0e985a4de2bc8172bef6f011da81a8",
+    "PHASE1_THESIS_EVIDENCE_R68_R94.md": "88358167d07d925044ec66404ea6fe78f423eb1ba9959ecfd88ba5e12dbe8fdf",
+    "handoff.md": "c813610887d3cfb15b1b804aa76b71dd0b4264cd2c8b7a3b4a688da9ce8f4ae3"
+  }
+}

@@ -1,0 +1,4 @@
+phase,calls,wall_s,peak_vram_mib
+qwen2_infer_s1_sub448_3boards_1000tiles,1000,2918.923,4551.6
+qwen2_infer_3boards_s2_v4_rot4,808,286.992,5180.0
+qwen2_infer_3boards_s2_v6_rot4,808,278.489,5180.3

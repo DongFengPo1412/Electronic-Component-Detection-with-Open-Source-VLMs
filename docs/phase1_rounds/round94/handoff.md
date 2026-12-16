@@ -1,0 +1,3 @@
+- **4fam_r85_ref**: Micro-F1=0.4279, Macro-F1=0.3018
+- **4fam_union_v4_rot4**: Micro-F1=0.5226, Macro-F1=0.3590, 3board_fresh=0.5565
+- **4fam_union_v6_rot4**: Micro-F1=0.5160, Macro-F1=0.3783, 3board_fresh=0.5455
