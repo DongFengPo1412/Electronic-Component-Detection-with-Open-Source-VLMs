@@ -1,0 +1,46 @@
+{
+  "schema_version": "r100_protocol_v1",
+  "round": "phase1_round100",
+  "status": "COMPLETED",
+  "goal": "Establish 3-seed reproducibility (s97/s202/s303) & 24-view dual-context saturation audit for Qwen3-VL-2B Crop7-v8 Wide (504px ctx=2.6) and matched Crop7-v6+v8 ensembles on DSLR_DEV_6FAM (583 GT).",
+  "warmstart_from": "R92 qwen3_r92_crop7v7",
+  "warmstart_lora_sha256": "b07cb70405be86c0f19a9c59d102a83f56d00bd6880d939075235033c39e80f3",
+  "corpus_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round97-20261213\\corpus\\crop7_v8_wide_504_1680.json",
+  "corpus_sha256": "0fd25513524f5956f2d8f5f4f67a8815c295e9c1cb7b09f28e306b4a63981994",
+  "eval_inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round97-20261213\\inputs\\r97_607_v8_wide_rot4_inputs_only.json",
+  "eval_inputs_sha256": "4da83d0af85fdc6c90ddafad6e874542dabb80a8898e11b4a1d5e7bd77b778c1",
+  "r97_s97_calls_sha256": "a05c8298c2a6e359e9891d8d6e529c59b80c791a37f3573d695470294ffdf2bd",
+  "seeds": [
+    97,
+    202,
+    303
+  ],
+  "hypotheses": {
+    "H1_3seed_stability": "3-seed standalone v8_wide maintains mean Macro-F1 >= 0.565, and matched v6+v8 pairs beat v6 alone on 3/3 seeds in Micro-F1 & Macro-F1.",
+    "H2_24view_saturation": "v6_3seed + v8_3seed 24-view ensemble beats R90 v6_3seed 12v (0.7974 / Macro 0.5607) and R92 16v (0.7963 / Macro 0.5633) and holds >= 0.810 Micro / >= 0.600 Macro."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "b5d8a3becb0c2a6d22b7b5fdade6b560d08395e0201d726325341f5a0128d50f",
+    "calls.jsonl": "8934e62f59a2e6cc803cc745f2f958198641e317817132ea21c17eab40170198",
+    "predictions.jsonl": "8ca1ceca0ea25032dc38700b0af25c19ab00d64ca406684b48406a4f3a0acf9d",
+    "results.csv": "39abb6f89c96953f480d6d5e8ea3492ee0a86ed48a106ef16ee45bfbfe8d7c4e",
+    "costs.csv": "29b04787fa6e88b09cc1f22ce1a22aa922edeaa094611067f88a03fa6da9d6c4",
+    "phase1_round100_score_report.json": "d870f862ba9fc3a4f9ae636ec5ee57ed427e49547bde8f488352fed1fa23ef54",
+    "phase1_round100_summary.md": "a7625319b4869bb0164c0cd4ef1f1b9d693a140c94b89e8419c294548ea26637",
+    "master_tables_r68_r100.json": "a6f58edcbc496d557996180b5394c254b751cbc10d04069ffbb3c38fe9578384",
+    "PHASE1_THESIS_EVIDENCE_R68_R100.md": "0694bbd47c4cbfea305da43c4908eccc56349ab33ae31fa979d0bb07bd7cf2c6",
+    "handoff.md": "b59d9cc10851d0230d29e57eea2aa423208fd600372f57ed3202ffddcf84c16a"
+  }
+}

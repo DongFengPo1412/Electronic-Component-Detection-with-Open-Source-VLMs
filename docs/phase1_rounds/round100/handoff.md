@@ -1,0 +1,4 @@
+- **v8_3seed_mean**: Micro=0.7659±0.0108, Macro=0.5766±0.0119
+- **pair_8v_3seed_mean**: Micro=0.7988±0.0144, Macro=0.6011±0.0154
+- **r100_24v**: Micro=0.8033, Macro=0.6094, ECE=0.0421
+- **r100_28v**: Micro=0.8051, Macro=0.6106
