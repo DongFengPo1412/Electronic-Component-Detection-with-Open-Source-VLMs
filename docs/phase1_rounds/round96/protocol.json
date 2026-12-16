@@ -1,0 +1,90 @@
+{
+  "schema_version": "r96_protocol_v1",
+  "round": "phase1_round96",
+  "status": "COMPLETED",
+  "goal": "Test whether Qwen2-VL-2B Multi-Scale Real Stage-1 Hard-Mined Stage-2 (Crop7-v7, mining both Sub-448 and T768 real Stage-1 errors; warm-started cleanly from R81 Crop7-v4) closes the gap toward its 0.8234 Oracle ceiling across DSLR_DEV_6FAM (583 GT, 4,612 Rot4 views).",
+  "model": {
+    "id": "Qwen/Qwen2-VL-2B-Instruct",
+    "transformers_version_required": "4.46.x_no_overlay",
+    "warmstart_from": "R81 qwen2_r81_crop7v4",
+    "warmstart_lora_sha256": "f3e9906f8a4130e54ef0c985c5c0ebd3763c4f1dcde666e8ab84247a00a8a3e7",
+    "warmstart_merger_sha256": "17a5089d8eca32cb7f8555104a82bdd2b117229e1ad96c7509c442c208336b7c",
+    "min_max_pixels": 102400
+  },
+  "sub448_hard_mine_stats": {
+    "wrong_cls_pos": 80,
+    "low_iou_bg": 56,
+    "pure_bg": 89
+  },
+  "corpus": {
+    "path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\corpus\\q2_crop7_v7_multiscale_1680.json",
+    "sha256": "2ace233b83b238d058dcd5f930a2651684811ed51d046837823add77767a38b0",
+    "stats": {
+      "total": 1680,
+      "class_counts": {
+        "background": 480,
+        "capacitor": 200,
+        "diode": 200,
+        "ic": 200,
+        "inductor": 200,
+        "resistor": 200,
+        "transistor": 200
+      },
+      "source_counts": {
+        "rand_bg": 30,
+        "s1_sub448_low_iou_bg": 120,
+        "s1_sub448_pure_bg": 80,
+        "s1_sub448_wrong_cls": 213,
+        "s1_t768_low_iou_bg": 96,
+        "s1_t768_pure_bg": 64,
+        "s1_t768_wrong_cls": 83,
+        "shift_bg": 90,
+        "train_gt": 904
+      },
+      "render_params": {
+        "out_size": 448,
+        "context_scale": 1.8,
+        "min_side": 96.0,
+        "box_expand": 0.0,
+        "box_width": 3
+      }
+    }
+  },
+  "eval_inputs": {
+    "t768_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\inputs\\r96_q2_t768_2200_rot4_inputs_only.json",
+    "t768_sha256": "0ff3052f4686322c896c6dd4f2524d5ed22c5ea252c042fe38e085e7f2771bd2",
+    "t768_views": 2200,
+    "sub448_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round96-20261213\\inputs\\r96_q2_sub448_2412_rot4_inputs_only.json",
+    "sub448_sha256": "2f1c3bf51e293a25e97f988deacd536f03177f4079e300f32cb3507d67b574be",
+    "sub448_views": 2412
+  },
+  "hypotheses": {
+    "H1_multiscale_hardmine": "qwen2_r96_union_v7_rot4 improves 6-family DSLR_DEV_6FAM Micro-F1 and Macro-F1 over R95 qwen2_r95_union_v6_rot4 (0.5433 / 0.3948) and R95 union_v4 (0.5278) by suppressing Sub-448 low_iou_bg & pure_bg FPs while protecting recall.",
+    "H2_ensemble_and_calibration": "Blending Crop7-v6 + Crop7-v7 (8-view) or v4+v6+v7 (12-view) achieves new all-time Qwen2 Micro-F1, Macro-F1, AP50, and calibrated 10-bin ECE across 583 GT & 5-fresh 472 GT."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "elapsed_s": 197.801,
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "3d419c03e831670b166591a70b69d6ccc3a6339626312e1ed9713cc7c256c059",
+    "calls.jsonl": "263f1323675244c153adb4a901a429635392bc816ec9debca35dc731093e0cbe",
+    "predictions.jsonl": "2b62e4ab46252b12162d2ecd230500bb6a0f7f4fbf5a56f7c5d9099377de10d5",
+    "results.csv": "010aa8d5a1ffe14dfd736a909a0a9229e25ba493c681da93d73dd2e931ead808",
+    "costs.csv": "a14d6b98234bd1dfef695b2c9d69e165fa056c0c6350680d76498b16c11371d4",
+    "phase1_round96_score_report.json": "38cd9f5abd30a558cb3fe7de98720860d4cc5ada4634fbd4b4f1f6441d27a105",
+    "phase1_round96_summary.md": "2394ba5b60f4406bf6549ccf8dc9f22a0828ab8e8f1ea2252c08c98a6b26e66e",
+    "master_tables_r68_r96.json": "e82f8ea192d038b5c9713f361670ce13a319064073a8fcd9079a1e626b6d1840",
+    "PHASE1_THESIS_EVIDENCE_R68_R96.md": "f5a0e7a96674d75ecb4fc4b4b57174293728963109f274747b1b0aa73dc1d0f9",
+    "handoff.md": "33f873df433baac510349d18f581a091a49ccfb7fd06b2cadc1883142d3ac8ea"
+  }
+}

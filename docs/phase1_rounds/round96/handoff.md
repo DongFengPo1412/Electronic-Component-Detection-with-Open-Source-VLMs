@@ -1,0 +1,3 @@
+- **6fam_union_v7_rot4**: Micro-F1=0.5567, Macro-F1=0.4104, ECE=0.1168
+- **6fam_union_v6v7_8v**: Micro-F1=0.5539, Macro-F1=0.4097, ECE=0.1394
+- **6fam_union_v4v6v7_12v**: Micro-F1=0.5592, Macro-F1=0.4031, ECE=0.1806
