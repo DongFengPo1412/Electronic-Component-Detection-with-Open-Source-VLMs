@@ -23,10 +23,10 @@ R107 从原始生成文本确认 R69 Qwen2 的 12 个历史显式空答字段实
 
 在有 NumPy 与 SciPy 的 Python 环境运行以下命令，命令中的训练数据和权重均从合法本地快照取得。
 
-\`\`\`text
+```text
 python -B scripts/phase1_rounds/round107-110/replay.py --self-test
 python -B scripts/phase1_rounds/round107-110/replay.py --predictions PATH_TO_FROZEN_PRED_JSONL --predictions-sha256 EXPECTED_SHA256 --annotations PATH_TO_R70_GT --output NEW_CSV
 python -B scripts/phase1_rounds/round107-110/run_matrix.py --inputs INPUTS_ONLY_MANIFEST --config MODEL_CONFIG --data-root DATA --weights-root WEIGHTS --output FRESH_RUN_DIR --python ENV_PYTHON
-\`\`\`
+```
 
-本地交接中的 \`inputs_only.json\` 和 \`model_config.json\` 提供格式。跨机器使用时把 \`whole_roi_png\`、\`image_path\` 改成相对数据根，\`snapshot_dir\` 与 \`overlay\` 改成相对模型资源根，保留源 SHA-256。DeepSeek 的 overlay 指向本地 deepseek_vl 包，Qwen3 的 overlay 指向 Transformers 4.57.6 的依赖覆盖目录，其他两款使用 4.46.3。公开运行入口生成全部 W/T 调用，历史小样复查、断点账本和预测封存由执行交接中的本地协调脚本负责。运行脚本仅接收无标注输入，评分需要已锁预测及单独的六板标注。
+本地交接中的 `inputs_only.json` 和 `model_config.json` 提供格式。跨机器使用时把 `whole_roi_png`、`image_path` 改成相对数据根，`snapshot_dir` 与 `overlay` 改成相对模型资源根，保留源 SHA-256。DeepSeek 的 overlay 指向本地 deepseek_vl 包，Qwen3 的 overlay 指向 Transformers 4.57.6 的依赖覆盖目录，其他两款使用 4.46.3。公开运行入口生成全部 W/T 调用，历史小样复查、断点账本和预测封存由执行交接中的本地协调脚本负责。运行脚本仅接收无标注输入，评分需要已锁预测及单独的六板标注。

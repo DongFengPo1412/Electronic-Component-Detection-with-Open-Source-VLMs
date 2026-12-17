@@ -61,13 +61,13 @@
   - `src/pcb_vlm/evaluation/tile_consistency.py` & `scripts/eval_tile_consistency.py` — 开发集候选对照方法 `A`（跨切片一致性过滤）
   - `src/pcb_vlm/evaluation/candidate_verifier.py` & `src/pcb_vlm/inference/candidate_verifier_runner.py` & `scripts/run_candidate_verifier.py` — 冻结方法 `B_other`（候选框 10% 外扩裁剪与二阶段分类核验）
   - `src/pcb_vlm/evaluation/gt_free_pipeline.py` — 无 GT 上传图重映射、切片去重与 `B_other` 过滤导出链路
-  - `src/pcb_vlm/evaluation/final_demo_service.py` & `scripts/fics_final_demo.py` — 完整端到端演示后端与双页签 Web UI（无 GT 新图上传、单模型与三模型同图串行对比队列 `/api/comparisons`、6 类中英文筛选与颜色图例、原图/ROI 坐标对齐切换、轻量同图对比报告导出、前端会话代号与 `AbortController` 防跨任务迟到响应串台/停轮询、同会话单飞与终态锁防重叠轮询回退、只读回放示例前后端双重重推拦截、`--config relative_to` 便携路径锚点、后端取消与派发原子锁、可安全取消子进程树、可选事后 GT 身份核验、只读 8 板研究回放与离线轻量包只读回放降级提示）
+  - `src/pcb_vlm/evaluation/final_demo_service.py` & `scripts/fics_final_demo.py` — 完整端到端演示后端与三页签 Web UI（无 GT 新图上传、单模型与三模型同图串行对比队列 `/api/comparisons`、6 类中英文筛选与颜色图例、原图/ROI 坐标对齐切换、轻量同图对比报告导出、前端会话代号与 `AbortController` 防跨任务迟到响应串台/停轮询、同会话单飞与终态锁防重叠轮询回退、只读回放示例前后端双重重推拦截、`--config relative_to` 便携路径锚点、后端取消与派发原子锁、可安全取消子进程树、可选事后 GT 身份核验、只读 8 板研究回放与离线轻量包只读回放降级提示）
 
 ---
 
-## 3. 常用命令与复现流程
+## 4. 常用命令与复现流程
 
-### 3.1 运行 CPU 合同与回归测试
+### 4.1 运行 CPU 合同与回归测试
 ```bash
 # 运行核心单元测试
 python -m unittest discover -s tests -v
@@ -77,7 +77,7 @@ python -m pytest tests/test_final_demo.py tests/test_gt_free_pipeline.py tests/t
 ```
 > 若同时设置环境变量 `FICS_HELDOUT_ARTIFACT_DIR` 与 `FICS_RESULTS_INDEX` 指向真实 Held-Out/8 板索引产物，可追加触发对应真实产物 CPU 重建完整性回归测试。
 
-### 3.2 启动最终端到端演示与 8 板回放系统（GT-free）
+### 4.2 启动最终端到端演示与 8 板回放系统（GT-free）
 1. **模型路径配置**（仅 `--runtime-config` YAML）：复制 `configs/fics_local_runtime.example.yaml` 至本地仓库外路径并填写 `qwen2` / `deepseek` / `qwen3` 权重目录及 `qwen3` `overlay_dir`。
 2. **可选服务启动 JSON**（`--config` JSON，命令行参数优先级高于 JSON 字段）：复制 `configs/fics_final_demo.example.json` 并填入本机 `workspace_root`、`runtime_config`、`results_index`。
 3. **启动服务端**（若仅做 8 板只读回放与功能测试，可省略 `--runtime-config`）：
@@ -95,17 +95,17 @@ python scripts/fics_final_demo.py \
 - 新图上传推理全过程**严格不读取 Ground Truth**（结果页默认标记“模型预测 / 未做精度评价”，不把预测框数等同于真实器件数，不展示 `score=1.0` 为 100% 置信度）；支持单模型运行与 **三模型（`Qwen2-VL-2B-Instruct`、`deepseek-vl-1.3b-chat（v1）`、`Qwen3-VL-2B-Instruct`）同图串行队列对比**，界面显式区分“完成（检出预测框）”、“无有效框（不等于板上无元器件）”与“运行失败/已取消（不生成伪造空成绩）”。
 - 事后上传可选 COCO GT 时，系统校验类别、像素尺寸及声明 SHA-256（**已知哈希冲突直接拒绝**）；若无 SHA 且文件名不一致（即使单图 COCO 或指定了 `target_image_id`），必须由用户显式勾选人工确认并如实标记 `image_identity_verified=false`。当某类 GT 支持数为 `0` 时，Recall 与 F1 规范输出 `null` / `N/A (GT=0)` 并保留真实 `FP` 计数。
 
-### 3.3 集成推理入口与离线 CPU 回放
+### 4.3 集成推理入口与离线 CPU 回放
 - **集成推理 CLI（默认安全 `--dry-run`）**：`python scripts/run_fics_matrix.py --plan <frozen_plan.json> --runtime-config <local_runtime.yaml> --output-dir <new_dir> [--execute]`
 - **二阶段核验 CLI（默认安全 `--dry-run`）**：`python scripts/run_candidate_verifier.py --manifest <verifier_manifest.json> --output-dir <new_dir> [--execute]`
 - **可复现 CPU 回放评价**：`python scripts/replay_fics_eval.py --gt-coco <combined_coco.json> --replay-manifest <replay_identity_manifest.json> --runs-dir <runs_dir> --plan <frozen_plan.json> --output <new_report.json>`
 
-### 3.4 外部运行依赖说明
+### 4.4 外部运行依赖说明
 仓库与小型 CPU 证据包均不包含数 GB 级本地预训练权重、`transformers 4.57.6` 覆盖包及 FICS-PCB 原图。真实 GPU 推理需预先在本地准备：`Qwen/Qwen2-VL-2B-Instruct`（本地 `snapshots/master`，`revision=null`）、`deepseek-ai/deepseek-vl-1.3b-chat`（本地 `snapshots/master`，`revision=null`）、`Qwen/Qwen3-VL-2B-Instruct`（commit `89644892e4d85e24eaac8bacfd4f463576704203`），以及 CUDA 12.1 环境（`>= 8 GB` 显存，双门限要求 `nvidia-smi >= 5500 MiB` 与 `torch.cuda.mem_get_info >= 6144 MiB`）。
 
 ---
 
-## 4. 历史工作归档（WACV 2019 11 类 / QLoRA R6-R7）
+## 5. 历史工作归档（WACV 2019 11 类 / QLoRA R6-R7）
 
 以下内容属于早期在 **WACV 2019 11 类 PCB 数据集** 上的基准探索、QLoRA 监督微调（R6 / R7）及旧版入口，与当前 FICS-PCB 6 类 8 板研究与最终演示主线完全解耦：
 - 类别与任务旧配置：`configs/classes.yaml`、`configs/task.yaml`、`configs/lora*.yaml`
