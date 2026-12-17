@@ -1,0 +1,325 @@
+﻿config,scope,label,gt,pred,tp,fp,fn,precision,recall,f1
+DeepSeek S1,matched_old2,capacitor,64,40,1,39,63,0.025,0.015625,0.019231
+DeepSeek S1,matched_old2,resistor,65,50,1,49,64,0.02,0.015385,0.017391
+DeepSeek S1,matched_old2,inductor,6,4,0,4,6,0.0,0.0,0.0
+DeepSeek S1,matched_old2,diode,10,4,1,3,9,0.25,0.1,0.142857
+DeepSeek S1,matched_old2,transistor,6,12,1,11,5,0.083333,0.166667,0.111111
+DeepSeek S1,matched_old2,ic,12,1,0,1,12,0.0,0.0,0.0
+DeepSeek S1,matched_available,capacitor,269,241,15,226,254,0.062241,0.055762,0.058824
+DeepSeek S1,matched_available,resistor,227,214,9,205,218,0.042056,0.039648,0.040816
+DeepSeek S1,matched_available,inductor,18,9,0,9,18,0.0,0.0,0.0
+DeepSeek S1,matched_available,diode,20,11,1,10,19,0.090909,0.05,0.064516
+DeepSeek S1,matched_available,transistor,6,34,1,33,5,0.029412,0.166667,0.05
+DeepSeek S1,matched_available,ic,43,5,0,5,43,0.0,0.0,0.0
+DeepSeek S1,all_available,capacitor,269,241,15,226,254,0.062241,0.055762,0.058824
+DeepSeek S1,all_available,resistor,227,214,9,205,218,0.042056,0.039648,0.040816
+DeepSeek S1,all_available,inductor,18,9,0,9,18,0.0,0.0,0.0
+DeepSeek S1,all_available,diode,20,11,1,10,19,0.090909,0.05,0.064516
+DeepSeek S1,all_available,transistor,6,34,1,33,5,0.029412,0.166667,0.05
+DeepSeek S1,all_available,ic,43,5,0,5,43,0.0,0.0,0.0
+DeepSeek S1,s4_front,capacitor,22,11,1,10,21,0.090909,0.045455,0.060606
+DeepSeek S1,s4_front,resistor,18,14,0,14,18,0.0,0.0,0.0
+DeepSeek S1,s4_front,inductor,3,1,0,1,3,0.0,0.0,0.0
+DeepSeek S1,s4_front,diode,1,0,0,0,1,0.0,0.0,0.0
+DeepSeek S1,s4_front,transistor,4,7,1,6,3,0.142857,0.25,0.181818
+DeepSeek S1,s4_front,ic,4,1,0,1,4,0.0,0.0,0.0
+DeepSeek S1,s20_front,capacitor,42,29,0,29,42,0.0,0.0,0.0
+DeepSeek S1,s20_front,resistor,47,36,1,35,46,0.027778,0.021277,0.024096
+DeepSeek S1,s20_front,inductor,3,3,0,3,3,0.0,0.0,0.0
+DeepSeek S1,s20_front,diode,9,4,1,3,8,0.25,0.111111,0.153846
+DeepSeek S1,s20_front,transistor,2,5,0,5,2,0.0,0.0,0.0
+DeepSeek S1,s20_front,ic,8,0,0,0,8,0.0,0.0,0.0
+DeepSeek S1,s1_front,capacitor,34,39,3,36,31,0.076923,0.088235,0.082192
+DeepSeek S1,s1_front,resistor,43,75,2,73,41,0.026667,0.046512,0.033898
+DeepSeek S1,s1_front,inductor,2,0,0,0,2,0.0,0.0,0.0
+DeepSeek S1,s1_front,diode,0,3,0,3,0,0.0,,
+DeepSeek S1,s1_front,transistor,0,4,0,4,0,0.0,,
+DeepSeek S1,s1_front,ic,6,0,0,0,6,0.0,0.0,0.0
+DeepSeek S1,s2_front,capacitor,11,19,1,18,10,0.052632,0.090909,0.066667
+DeepSeek S1,s2_front,resistor,33,51,4,47,29,0.078431,0.121212,0.095238
+DeepSeek S1,s2_front,inductor,0,2,0,2,0,0.0,,
+DeepSeek S1,s2_front,diode,8,2,0,2,8,0.0,0.0,0.0
+DeepSeek S1,s2_front,transistor,0,6,0,6,0,0.0,,
+DeepSeek S1,s2_front,ic,6,1,0,1,6,0.0,0.0,0.0
+DeepSeek S1,s3_front,capacitor,22,24,4,20,18,0.166667,0.181818,0.173913
+DeepSeek S1,s3_front,resistor,18,33,2,31,16,0.060606,0.111111,0.078431
+DeepSeek S1,s3_front,inductor,1,1,0,1,1,0.0,0.0,0.0
+DeepSeek S1,s3_front,diode,2,1,0,1,2,0.0,0.0,0.0
+DeepSeek S1,s3_front,transistor,0,5,0,5,0,0.0,,
+DeepSeek S1,s3_front,ic,9,1,0,1,9,0.0,0.0,0.0
+DeepSeek S1,s30_front,capacitor,138,119,6,113,132,0.05042,0.043478,0.046693
+DeepSeek S1,s30_front,resistor,68,5,0,5,68,0.0,0.0,0.0
+DeepSeek S1,s30_front,inductor,9,2,0,2,9,0.0,0.0,0.0
+DeepSeek S1,s30_front,diode,0,1,0,1,0,0.0,,
+DeepSeek S1,s30_front,transistor,0,7,0,7,0,0.0,,
+DeepSeek S1,s30_front,ic,10,2,0,2,10,0.0,0.0,0.0
+DeepSeek S2,matched_old2,capacitor,64,11,1,10,63,0.090909,0.015625,0.026667
+DeepSeek S2,matched_old2,resistor,65,18,1,17,64,0.055556,0.015385,0.024096
+DeepSeek S2,matched_old2,inductor,6,4,0,4,6,0.0,0.0,0.0
+DeepSeek S2,matched_old2,diode,10,9,2,7,8,0.222222,0.2,0.210526
+DeepSeek S2,matched_old2,transistor,6,3,0,3,6,0.0,0.0,0.0
+DeepSeek S2,matched_old2,ic,12,6,0,6,12,0.0,0.0,0.0
+DeepSeek S2,matched_available,capacitor,269,82,18,64,251,0.219512,0.066914,0.102564
+DeepSeek S2,matched_available,resistor,227,94,10,84,217,0.106383,0.044053,0.062305
+DeepSeek S2,matched_available,inductor,18,7,0,7,18,0.0,0.0,0.0
+DeepSeek S2,matched_available,diode,20,13,2,11,18,0.153846,0.1,0.121212
+DeepSeek S2,matched_available,transistor,6,10,0,10,6,0.0,0.0,0.0
+DeepSeek S2,matched_available,ic,43,13,0,13,43,0.0,0.0,0.0
+DeepSeek S2,all_available,capacitor,269,82,18,64,251,0.219512,0.066914,0.102564
+DeepSeek S2,all_available,resistor,227,94,10,84,217,0.106383,0.044053,0.062305
+DeepSeek S2,all_available,inductor,18,7,0,7,18,0.0,0.0,0.0
+DeepSeek S2,all_available,diode,20,13,2,11,18,0.153846,0.1,0.121212
+DeepSeek S2,all_available,transistor,6,10,0,10,6,0.0,0.0,0.0
+DeepSeek S2,all_available,ic,43,13,0,13,43,0.0,0.0,0.0
+DeepSeek S2,s4_front,capacitor,22,4,1,3,21,0.25,0.045455,0.076923
+DeepSeek S2,s4_front,resistor,18,1,0,1,18,0.0,0.0,0.0
+DeepSeek S2,s4_front,inductor,3,1,0,1,3,0.0,0.0,0.0
+DeepSeek S2,s4_front,diode,1,0,0,0,1,0.0,0.0,0.0
+DeepSeek S2,s4_front,transistor,4,1,0,1,4,0.0,0.0,0.0
+DeepSeek S2,s4_front,ic,4,4,0,4,4,0.0,0.0,0.0
+DeepSeek S2,s20_front,capacitor,42,7,0,7,42,0.0,0.0,0.0
+DeepSeek S2,s20_front,resistor,47,17,1,16,46,0.058824,0.021277,0.03125
+DeepSeek S2,s20_front,inductor,3,3,0,3,3,0.0,0.0,0.0
+DeepSeek S2,s20_front,diode,9,9,2,7,7,0.222222,0.222222,0.222222
+DeepSeek S2,s20_front,transistor,2,2,0,2,2,0.0,0.0,0.0
+DeepSeek S2,s20_front,ic,8,2,0,2,8,0.0,0.0,0.0
+DeepSeek S2,s1_front,capacitor,34,20,4,16,30,0.2,0.117647,0.148148
+DeepSeek S2,s1_front,resistor,43,30,2,28,41,0.066667,0.046512,0.054795
+DeepSeek S2,s1_front,inductor,2,1,0,1,2,0.0,0.0,0.0
+DeepSeek S2,s1_front,diode,0,0,0,0,0,0.0,,
+DeepSeek S2,s1_front,transistor,0,1,0,1,0,0.0,,
+DeepSeek S2,s1_front,ic,6,0,0,0,6,0.0,0.0,0.0
+DeepSeek S2,s2_front,capacitor,11,6,1,5,10,0.166667,0.090909,0.117647
+DeepSeek S2,s2_front,resistor,33,18,5,13,28,0.277778,0.151515,0.196078
+DeepSeek S2,s2_front,inductor,0,0,0,0,0,0.0,,
+DeepSeek S2,s2_front,diode,8,1,0,1,8,0.0,0.0,0.0
+DeepSeek S2,s2_front,transistor,0,4,0,4,0,0.0,,
+DeepSeek S2,s2_front,ic,6,1,0,1,6,0.0,0.0,0.0
+DeepSeek S2,s3_front,capacitor,22,15,5,10,17,0.333333,0.227273,0.27027
+DeepSeek S2,s3_front,resistor,18,13,2,11,16,0.153846,0.111111,0.129032
+DeepSeek S2,s3_front,inductor,1,1,0,1,1,0.0,0.0,0.0
+DeepSeek S2,s3_front,diode,2,1,0,1,2,0.0,0.0,0.0
+DeepSeek S2,s3_front,transistor,0,1,0,1,0,0.0,,
+DeepSeek S2,s3_front,ic,9,2,0,2,9,0.0,0.0,0.0
+DeepSeek S2,s30_front,capacitor,138,30,7,23,131,0.233333,0.050725,0.083333
+DeepSeek S2,s30_front,resistor,68,15,0,15,68,0.0,0.0,0.0
+DeepSeek S2,s30_front,inductor,9,1,0,1,9,0.0,0.0,0.0
+DeepSeek S2,s30_front,diode,0,2,0,2,0,0.0,,
+DeepSeek S2,s30_front,transistor,0,1,0,1,0,0.0,,
+DeepSeek S2,s30_front,ic,10,4,0,4,10,0.0,0.0,0.0
+qwen3_r97_v6s101_v8wide_8v,matched_old2,capacitor,64,51,48,3,16,0.941176,0.75,0.834783
+qwen3_r97_v6s101_v8wide_8v,matched_old2,resistor,65,52,46,6,19,0.884615,0.707692,0.786325
+qwen3_r97_v6s101_v8wide_8v,matched_old2,inductor,6,6,3,3,3,0.5,0.5,0.5
+qwen3_r97_v6s101_v8wide_8v,matched_old2,diode,10,7,7,0,3,1.0,0.7,0.823529
+qwen3_r97_v6s101_v8wide_8v,matched_old2,transistor,6,1,1,0,5,1.0,0.166667,0.285714
+qwen3_r97_v6s101_v8wide_8v,matched_old2,ic,12,26,11,15,1,0.423077,0.916667,0.578947
+qwen3_r97_v6s101_v8wide_8v,matched_available,capacitor,269,229,218,11,51,0.951965,0.810409,0.875502
+qwen3_r97_v6s101_v8wide_8v,matched_available,resistor,227,194,177,17,50,0.912371,0.779736,0.840855
+qwen3_r97_v6s101_v8wide_8v,matched_available,inductor,18,16,8,8,10,0.5,0.444444,0.470588
+qwen3_r97_v6s101_v8wide_8v,matched_available,diode,20,15,11,4,9,0.733333,0.55,0.628571
+qwen3_r97_v6s101_v8wide_8v,matched_available,transistor,6,4,1,3,5,0.25,0.166667,0.2
+qwen3_r97_v6s101_v8wide_8v,matched_available,ic,43,61,34,27,9,0.557377,0.790698,0.653846
+qwen3_r97_v6s101_v8wide_8v,all_available,capacitor,269,229,218,11,51,0.951965,0.810409,0.875502
+qwen3_r97_v6s101_v8wide_8v,all_available,resistor,227,194,177,17,50,0.912371,0.779736,0.840855
+qwen3_r97_v6s101_v8wide_8v,all_available,inductor,18,16,8,8,10,0.5,0.444444,0.470588
+qwen3_r97_v6s101_v8wide_8v,all_available,diode,20,15,11,4,9,0.733333,0.55,0.628571
+qwen3_r97_v6s101_v8wide_8v,all_available,transistor,6,4,1,3,5,0.25,0.166667,0.2
+qwen3_r97_v6s101_v8wide_8v,all_available,ic,43,61,34,27,9,0.557377,0.790698,0.653846
+qwen3_r97_v6s101_v8wide_8v,s1_front,capacitor,34,30,29,1,5,0.966667,0.852941,0.90625
+qwen3_r97_v6s101_v8wide_8v,s1_front,resistor,43,41,40,1,3,0.97561,0.930233,0.952381
+qwen3_r97_v6s101_v8wide_8v,s1_front,inductor,2,2,1,1,1,0.5,0.5,0.5
+qwen3_r97_v6s101_v8wide_8v,s1_front,diode,0,1,0,1,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s1_front,transistor,0,0,0,0,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s1_front,ic,6,7,4,3,2,0.571429,0.666667,0.615385
+qwen3_r97_v6s101_v8wide_8v,s2_front,capacitor,11,10,10,0,1,1.0,0.909091,0.952381
+qwen3_r97_v6s101_v8wide_8v,s2_front,resistor,33,32,31,1,2,0.96875,0.939394,0.953846
+qwen3_r97_v6s101_v8wide_8v,s2_front,inductor,0,0,0,0,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s2_front,diode,8,4,4,0,4,1.0,0.5,0.666667
+qwen3_r97_v6s101_v8wide_8v,s2_front,transistor,0,2,0,2,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s2_front,ic,6,6,4,2,2,0.666667,0.666667,0.666667
+qwen3_r97_v6s101_v8wide_8v,s3_front,capacitor,22,20,20,0,2,1.0,0.909091,0.952381
+qwen3_r97_v6s101_v8wide_8v,s3_front,resistor,18,16,16,0,2,1.0,0.888889,0.941176
+qwen3_r97_v6s101_v8wide_8v,s3_front,inductor,1,3,0,3,1,0.0,0.0,0.0
+qwen3_r97_v6s101_v8wide_8v,s3_front,diode,2,1,0,1,2,0.0,0.0,0.0
+qwen3_r97_v6s101_v8wide_8v,s3_front,transistor,0,1,0,1,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s3_front,ic,9,8,7,1,2,0.875,0.777778,0.823529
+qwen3_r97_v6s101_v8wide_8v,s4_front,capacitor,22,19,19,0,3,1.0,0.863636,0.926829
+qwen3_r97_v6s101_v8wide_8v,s4_front,resistor,18,8,8,0,10,1.0,0.444444,0.615385
+qwen3_r97_v6s101_v8wide_8v,s4_front,inductor,3,4,1,3,2,0.25,0.333333,0.285714
+qwen3_r97_v6s101_v8wide_8v,s4_front,diode,1,0,0,0,1,0.0,0.0,0.0
+qwen3_r97_v6s101_v8wide_8v,s4_front,transistor,4,0,0,0,4,0.0,0.0,0.0
+qwen3_r97_v6s101_v8wide_8v,s4_front,ic,4,12,3,9,1,0.25,0.75,0.375
+qwen3_r97_v6s101_v8wide_8v,s20_front,capacitor,42,32,29,3,13,0.90625,0.690476,0.783784
+qwen3_r97_v6s101_v8wide_8v,s20_front,resistor,47,44,38,6,9,0.863636,0.808511,0.835165
+qwen3_r97_v6s101_v8wide_8v,s20_front,inductor,3,2,2,0,1,1.0,0.666667,0.8
+qwen3_r97_v6s101_v8wide_8v,s20_front,diode,9,7,7,0,2,1.0,0.777778,0.875
+qwen3_r97_v6s101_v8wide_8v,s20_front,transistor,2,1,1,0,1,1.0,0.5,0.666667
+qwen3_r97_v6s101_v8wide_8v,s20_front,ic,8,14,8,6,0,0.571429,1.0,0.727273
+qwen3_r97_v6s101_v8wide_8v,s30_front,capacitor,138,118,111,7,27,0.940678,0.804348,0.867188
+qwen3_r97_v6s101_v8wide_8v,s30_front,resistor,68,53,44,9,24,0.830189,0.647059,0.727273
+qwen3_r97_v6s101_v8wide_8v,s30_front,inductor,9,5,4,1,5,0.8,0.444444,0.571429
+qwen3_r97_v6s101_v8wide_8v,s30_front,diode,0,2,0,2,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s30_front,transistor,0,0,0,0,0,0.0,,
+qwen3_r97_v6s101_v8wide_8v,s30_front,ic,10,14,8,6,2,0.571429,0.8,0.666667
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,capacitor,64,36,32,4,32,0.888889,0.5,0.64
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,resistor,65,49,26,23,39,0.530612,0.4,0.45614
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,inductor,6,10,4,6,2,0.4,0.666667,0.5
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,diode,10,7,3,4,7,0.428571,0.3,0.352941
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,transistor,6,4,1,3,5,0.25,0.166667,0.2
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_old2,ic,12,26,11,15,1,0.423077,0.916667,0.578947
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,capacitor,269,217,158,59,111,0.728111,0.587361,0.650206
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,resistor,227,157,101,56,126,0.643312,0.444934,0.526042
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,inductor,18,24,10,14,8,0.416667,0.555556,0.47619
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,diode,20,17,3,14,17,0.176471,0.15,0.162162
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,transistor,6,13,1,12,5,0.076923,0.166667,0.105263
+qwen2_r101_union_v4_v6_v7_3seed_20v,matched_available,ic,43,90,35,55,8,0.388889,0.813953,0.526316
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,capacitor,269,217,158,59,111,0.728111,0.587361,0.650206
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,resistor,227,157,101,56,126,0.643312,0.444934,0.526042
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,inductor,18,24,10,14,8,0.416667,0.555556,0.47619
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,diode,20,17,3,14,17,0.176471,0.15,0.162162
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,transistor,6,13,1,12,5,0.076923,0.166667,0.105263
+qwen2_r101_union_v4_v6_v7_3seed_20v,all_available,ic,43,90,35,55,8,0.388889,0.813953,0.526316
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,capacitor,34,29,22,7,12,0.758621,0.647059,0.698413
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,resistor,43,42,30,12,13,0.714286,0.697674,0.705882
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,inductor,2,3,1,2,1,0.333333,0.5,0.4
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,diode,0,5,0,5,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,transistor,0,1,0,1,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s1_front,ic,6,17,5,12,1,0.294118,0.833333,0.434783
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,capacitor,11,8,5,3,6,0.625,0.454545,0.526316
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,resistor,33,35,21,14,12,0.6,0.636364,0.617647
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,inductor,0,0,0,0,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,diode,8,2,0,2,8,0.0,0.0,0.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,transistor,0,5,0,5,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s2_front,ic,6,15,3,12,3,0.2,0.5,0.285714
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,capacitor,22,17,16,1,6,0.941176,0.727273,0.820513
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,resistor,18,16,16,0,2,1.0,0.888889,0.941176
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,inductor,1,4,0,4,1,0.0,0.0,0.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,diode,2,2,0,2,2,0.0,0.0,0.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,transistor,0,2,0,2,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s3_front,ic,9,16,8,8,1,0.5,0.888889,0.64
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,capacitor,22,20,18,2,4,0.9,0.818182,0.857143
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,resistor,18,8,6,2,12,0.75,0.333333,0.461538
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,inductor,3,7,1,6,2,0.142857,0.333333,0.2
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,diode,1,2,0,2,1,0.0,0.0,0.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,transistor,4,1,0,1,4,0.0,0.0,0.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s4_front,ic,4,15,4,11,0,0.266667,1.0,0.421053
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,capacitor,42,16,14,2,28,0.875,0.333333,0.482759
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,resistor,47,41,20,21,27,0.487805,0.425532,0.454545
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,inductor,3,3,3,0,0,1.0,1.0,1.0
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,diode,9,5,3,2,6,0.6,0.333333,0.428571
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,transistor,2,3,1,2,1,0.333333,0.5,0.4
+qwen2_r101_union_v4_v6_v7_3seed_20v,s20_front,ic,8,11,7,4,1,0.636364,0.875,0.736842
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,capacitor,138,127,83,44,55,0.653543,0.601449,0.626415
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,resistor,68,15,8,7,60,0.533333,0.117647,0.192771
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,inductor,9,7,5,2,4,0.714286,0.555556,0.625
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,diode,0,1,0,1,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,transistor,0,1,0,1,0,0.0,,
+qwen2_r101_union_v4_v6_v7_3seed_20v,s30_front,ic,10,16,8,8,2,0.5,0.8,0.615385
+Qwen3 R97 S1,matched_old2,capacitor,64,71,37,34,27,0.521127,0.578125,0.548148
+Qwen3 R97 S1,matched_old2,resistor,65,68,29,39,36,0.426471,0.446154,0.43609
+Qwen3 R97 S1,matched_old2,inductor,6,0,0,0,6,0.0,0.0,0.0
+Qwen3 R97 S1,matched_old2,diode,10,4,0,4,10,0.0,0.0,0.0
+Qwen3 R97 S1,matched_old2,transistor,6,2,0,2,6,0.0,0.0,0.0
+Qwen3 R97 S1,matched_old2,ic,12,25,9,16,3,0.36,0.75,0.486486
+Qwen3 R97 S1,matched_available,capacitor,269,306,190,116,79,0.620915,0.70632,0.66087
+Qwen3 R97 S1,matched_available,resistor,227,211,124,87,103,0.587678,0.546256,0.56621
+Qwen3 R97 S1,matched_available,inductor,18,2,0,2,18,0.0,0.0,0.0
+Qwen3 R97 S1,matched_available,diode,20,7,0,7,20,0.0,0.0,0.0
+Qwen3 R97 S1,matched_available,transistor,6,22,0,22,6,0.0,0.0,0.0
+Qwen3 R97 S1,matched_available,ic,43,59,31,28,12,0.525424,0.72093,0.607843
+Qwen3 R97 S1,all_available,capacitor,269,306,190,116,79,0.620915,0.70632,0.66087
+Qwen3 R97 S1,all_available,resistor,227,211,124,87,103,0.587678,0.546256,0.56621
+Qwen3 R97 S1,all_available,inductor,18,2,0,2,18,0.0,0.0,0.0
+Qwen3 R97 S1,all_available,diode,20,7,0,7,20,0.0,0.0,0.0
+Qwen3 R97 S1,all_available,transistor,6,22,0,22,6,0.0,0.0,0.0
+Qwen3 R97 S1,all_available,ic,43,59,31,28,12,0.525424,0.72093,0.607843
+Qwen3 R97 S1,s1_front,capacitor,34,44,32,12,2,0.727273,0.941176,0.820513
+Qwen3 R97 S1,s1_front,resistor,43,47,38,9,5,0.808511,0.883721,0.844444
+Qwen3 R97 S1,s1_front,inductor,2,0,0,0,2,0.0,0.0,0.0
+Qwen3 R97 S1,s1_front,diode,0,3,0,3,0,0.0,,
+Qwen3 R97 S1,s1_front,transistor,0,0,0,0,0,0.0,,
+Qwen3 R97 S1,s1_front,ic,6,6,4,2,2,0.666667,0.666667,0.666667
+Qwen3 R97 S1,s2_front,capacitor,11,14,10,4,1,0.714286,0.909091,0.8
+Qwen3 R97 S1,s2_front,resistor,33,32,31,1,2,0.96875,0.939394,0.953846
+Qwen3 R97 S1,s2_front,inductor,0,0,0,0,0,0.0,,
+Qwen3 R97 S1,s2_front,diode,8,0,0,0,8,0.0,0.0,0.0
+Qwen3 R97 S1,s2_front,transistor,0,4,0,4,0,0.0,,
+Qwen3 R97 S1,s2_front,ic,6,9,4,5,2,0.444444,0.666667,0.533333
+Qwen3 R97 S1,s3_front,capacitor,22,34,22,12,0,0.647059,1.0,0.785714
+Qwen3 R97 S1,s3_front,resistor,18,24,18,6,0,0.75,1.0,0.857143
+Qwen3 R97 S1,s3_front,inductor,1,2,0,2,1,0.0,0.0,0.0
+Qwen3 R97 S1,s3_front,diode,2,0,0,0,2,0.0,0.0,0.0
+Qwen3 R97 S1,s3_front,transistor,0,16,0,16,0,0.0,,
+Qwen3 R97 S1,s3_front,ic,9,6,6,0,3,1.0,0.666667,0.8
+Qwen3 R97 S1,s4_front,capacitor,22,33,21,12,1,0.636364,0.954545,0.763636
+Qwen3 R97 S1,s4_front,resistor,18,8,4,4,14,0.5,0.222222,0.307692
+Qwen3 R97 S1,s4_front,inductor,3,0,0,0,3,0.0,0.0,0.0
+Qwen3 R97 S1,s4_front,diode,1,0,0,0,1,0.0,0.0,0.0
+Qwen3 R97 S1,s4_front,transistor,4,0,0,0,4,0.0,0.0,0.0
+Qwen3 R97 S1,s4_front,ic,4,12,3,9,1,0.25,0.75,0.375
+Qwen3 R97 S1,s30_front,capacitor,138,143,89,54,49,0.622378,0.644928,0.633452
+Qwen3 R97 S1,s30_front,resistor,68,40,8,32,60,0.2,0.117647,0.148148
+Qwen3 R97 S1,s30_front,inductor,9,0,0,0,9,0.0,0.0,0.0
+Qwen3 R97 S1,s30_front,diode,0,0,0,0,0,0.0,,
+Qwen3 R97 S1,s30_front,transistor,0,0,0,0,0,0.0,,
+Qwen3 R97 S1,s30_front,ic,10,13,8,5,2,0.615385,0.8,0.695652
+Qwen3 R97 S1,s20_front,capacitor,42,38,16,22,26,0.421053,0.380952,0.4
+Qwen3 R97 S1,s20_front,resistor,47,60,25,35,22,0.416667,0.531915,0.46729
+Qwen3 R97 S1,s20_front,inductor,3,0,0,0,3,0.0,0.0,0.0
+Qwen3 R97 S1,s20_front,diode,9,4,0,4,9,0.0,0.0,0.0
+Qwen3 R97 S1,s20_front,transistor,2,2,0,2,2,0.0,0.0,0.0
+Qwen3 R97 S1,s20_front,ic,8,13,6,7,2,0.461538,0.75,0.571429
+Qwen2 R101 S1,matched_old2,capacitor,64,56,25,31,39,0.446429,0.390625,0.416667
+Qwen2 R101 S1,matched_old2,resistor,65,160,25,135,40,0.15625,0.384615,0.222222
+Qwen2 R101 S1,matched_old2,inductor,6,6,1,5,5,0.166667,0.166667,0.166667
+Qwen2 R101 S1,matched_old2,diode,10,12,3,9,7,0.25,0.3,0.272727
+Qwen2 R101 S1,matched_old2,transistor,6,3,0,3,6,0.0,0.0,0.0
+Qwen2 R101 S1,matched_old2,ic,12,17,6,11,6,0.352941,0.5,0.413793
+Qwen2 R101 S1,matched_available,capacitor,269,353,144,209,125,0.407932,0.535316,0.463023
+Qwen2 R101 S1,matched_available,resistor,227,446,113,333,114,0.253363,0.497797,0.33581
+Qwen2 R101 S1,matched_available,inductor,18,19,3,16,15,0.157895,0.166667,0.162162
+Qwen2 R101 S1,matched_available,diode,20,20,3,17,17,0.15,0.15,0.15
+Qwen2 R101 S1,matched_available,transistor,6,27,0,27,6,0.0,0.0,0.0
+Qwen2 R101 S1,matched_available,ic,43,100,29,71,14,0.29,0.674419,0.405594
+Qwen2 R101 S1,all_available,capacitor,269,353,144,209,125,0.407932,0.535316,0.463023
+Qwen2 R101 S1,all_available,resistor,227,446,113,333,114,0.253363,0.497797,0.33581
+Qwen2 R101 S1,all_available,inductor,18,19,3,16,15,0.157895,0.166667,0.162162
+Qwen2 R101 S1,all_available,diode,20,20,3,17,17,0.15,0.15,0.15
+Qwen2 R101 S1,all_available,transistor,6,27,0,27,6,0.0,0.0,0.0
+Qwen2 R101 S1,all_available,ic,43,100,29,71,14,0.29,0.674419,0.405594
+Qwen2 R101 S1,s1_front,capacitor,34,49,22,27,12,0.44898,0.647059,0.53012
+Qwen2 R101 S1,s1_front,resistor,43,95,27,68,16,0.284211,0.627907,0.391304
+Qwen2 R101 S1,s1_front,inductor,2,0,0,0,2,0.0,0.0,0.0
+Qwen2 R101 S1,s1_front,diode,0,2,0,2,0,0.0,,
+Qwen2 R101 S1,s1_front,transistor,0,2,0,2,0,0.0,,
+Qwen2 R101 S1,s1_front,ic,6,19,5,14,1,0.263158,0.833333,0.4
+Qwen2 R101 S1,s2_front,capacitor,11,10,2,8,9,0.2,0.181818,0.190476
+Qwen2 R101 S1,s2_front,resistor,33,54,20,34,13,0.37037,0.606061,0.45977
+Qwen2 R101 S1,s2_front,inductor,0,3,0,3,0,0.0,,
+Qwen2 R101 S1,s2_front,diode,8,3,0,3,8,0.0,0.0,0.0
+Qwen2 R101 S1,s2_front,transistor,0,6,0,6,0,0.0,,
+Qwen2 R101 S1,s2_front,ic,6,25,3,22,3,0.12,0.5,0.193548
+Qwen2 R101 S1,s3_front,capacitor,22,52,11,41,11,0.211538,0.5,0.297297
+Qwen2 R101 S1,s3_front,resistor,18,40,17,23,1,0.425,0.944444,0.586207
+Qwen2 R101 S1,s3_front,inductor,1,6,0,6,1,0.0,0.0,0.0
+Qwen2 R101 S1,s3_front,diode,2,0,0,0,2,0.0,0.0,0.0
+Qwen2 R101 S1,s3_front,transistor,0,2,0,2,0,0.0,,
+Qwen2 R101 S1,s3_front,ic,9,25,8,17,1,0.32,0.888889,0.470588
+Qwen2 R101 S1,s4_front,capacitor,22,25,16,9,6,0.64,0.727273,0.680851
+Qwen2 R101 S1,s4_front,resistor,18,43,10,33,8,0.232558,0.555556,0.327869
+Qwen2 R101 S1,s4_front,inductor,3,6,1,5,2,0.166667,0.333333,0.222222
+Qwen2 R101 S1,s4_front,diode,1,0,0,0,1,0.0,0.0,0.0
+Qwen2 R101 S1,s4_front,transistor,4,2,0,2,4,0.0,0.0,0.0
+Qwen2 R101 S1,s4_front,ic,4,12,4,8,0,0.333333,1.0,0.5
+Qwen2 R101 S1,s20_front,capacitor,42,31,9,22,33,0.290323,0.214286,0.246575
+Qwen2 R101 S1,s20_front,resistor,47,117,15,102,32,0.128205,0.319149,0.182927
+Qwen2 R101 S1,s20_front,inductor,3,0,0,0,3,0.0,0.0,0.0
+Qwen2 R101 S1,s20_front,diode,9,12,3,9,6,0.25,0.333333,0.285714
+Qwen2 R101 S1,s20_front,transistor,2,1,0,1,2,0.0,0.0,0.0
+Qwen2 R101 S1,s20_front,ic,8,5,2,3,6,0.4,0.25,0.307692
+Qwen2 R101 S1,s30_front,capacitor,138,186,84,102,54,0.451613,0.608696,0.518519
+Qwen2 R101 S1,s30_front,resistor,68,97,24,73,44,0.247423,0.352941,0.290909
+Qwen2 R101 S1,s30_front,inductor,9,4,2,2,7,0.5,0.222222,0.307692
+Qwen2 R101 S1,s30_front,diode,0,3,0,3,0,0.0,,
+Qwen2 R101 S1,s30_front,transistor,0,14,0,14,0,0.0,,
+Qwen2 R101 S1,s30_front,ic,10,14,7,7,3,0.5,0.7,0.583333
