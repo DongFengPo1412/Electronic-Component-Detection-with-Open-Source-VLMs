@@ -1,0 +1,5 @@
+phase,calls,wall_s,peak_vram_mib
+qwen2_train_nl_s1_v2_120steps,120,2834.904,7144.6
+qwen2_infer_nl60_s1_v2,60,888.339,4507.8
+qwen2_infer_nl60_s2_v7_rot4,384,117.306,5179.7
+qwen2_infer_nl60_s2_v6_rot4,384,117.666,5179.7

@@ -1,0 +1,6 @@
+round,track,split,arm,gt_total,tp,fp,fn,precision,recall,f1,unauth_leaks,absent_empty,dual_match_exact
+phase1_round102,nl60_qwen2_direct,nl_60q_251gt,qwen2_r102_nl_s1_v2,251,11,85,240,0.114583,0.043825,0.063401,7,12/12,True
+phase1_round102,nl60_qwen2_direct,nl_60q_251gt,qwen2_r102_nl_2stage_v7_pure,251,11,11,240,0.5,0.043825,0.080586,1,12/12,True
+phase1_round102,nl60_qwen2_direct,nl_60q_251gt,qwen2_r102_nl_2stage_v7_scoped,251,11,10,240,0.52381,0.043825,0.080882,0,12/12,True
+phase1_round102,nl60_qwen2_direct,nl_60q_251gt,qwen2_r102_nl_2stage_v6v7_pure,251,11,11,240,0.5,0.043825,0.080586,1,12/12,True
+phase1_round102,nl60_qwen2_direct,nl_60q_251gt,qwen2_r102_nl_2stage_v6v7_scoped,251,11,10,240,0.52381,0.043825,0.080882,0,12/12,True

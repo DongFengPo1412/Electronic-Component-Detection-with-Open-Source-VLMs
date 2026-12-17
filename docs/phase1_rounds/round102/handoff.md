@@ -1,0 +1,3 @@
+- **qwen2_r102_nl_s1_v2**: Micro-F1=0.0634, leaks=7, absent=12/12
+- **qwen2_r102_nl_2stage_v7_scoped**: Micro-F1=0.0809, leaks=0, absent=12/12
+- **qwen2_r102_nl_2stage_v6v7_scoped**: Micro-F1=0.0809, leaks=0, absent=12/12

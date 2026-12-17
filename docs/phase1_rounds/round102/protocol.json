@@ -1,0 +1,56 @@
+{
+  "schema_version": "r102_protocol_v1",
+  "round": "phase1_round102",
+  "status": "COMPLETED",
+  "goal": "Symmetric Qwen2-VL-2B warm-start direct NL60 re-inference (from R76 qwen2_s1_600 on 960 balanced EN/ZH NL pairs) + Stage-2 Crop7-v7 & Crop7-v6 (pure and scoped) on R78 NL60 (60 queries / 251 in-scope GT).",
+  "warmstart_from": "R76 qwen2_s1_600",
+  "warmstart_shas": {
+    "lora_sha256": "3964ab935c6f834673d7108b938c6d4faee8226b3f6c9ef768ca70c6f5cf504e",
+    "merger_sha256": "34af7711600ddfc77d71c310919b0faf133c42fe25d55cae2dc7c990b3a4d0b7"
+  },
+  "s2_v7_shas": {
+    "lora_sha256": "f93e8aec2ec945c2c1faa4b219509b3413e9eac40ce64bbb9ddc6bb85b41b43d",
+    "merger_sha256": "70bc07d815d9e674ea08c8a35494fc9a9f6703989a77a70109103bc1d60107b0"
+  },
+  "s2_v6_shas": {
+    "lora_sha256": "d2a213d18bd85bef4f6bf9a533e683e35d47478524b8fe1d23c9c814a2ca8dbf",
+    "merger_sha256": "9d76d59883fc08de013f4b7bcbfad35825c98db2e3a224f31f2d5178f78a71bd"
+  },
+  "corpus_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round102-20261213\\corpus\\q2_nl_train_v2_960.json",
+  "corpus_sha256": "5338b213cb72160ca9498767983348dc49a4925d89f2bdbe9ac95ba474614854",
+  "nl60_inputs_path": "C:\\Users\\Liu\\.codex\\cache\\tasks\\pcb-phase1-round78-20261213\\corpus\\r78_nl_eval_60_inputs_only.json",
+  "nl60_inputs_sha256": "ffd2d3c24f704cee89ff89f65accb9f38bb4302c5b6bfeddb6ff7c3965d0c6e4",
+  "seed": 102,
+  "vram_safe_pixels": {
+    "min_pixels": 65536,
+    "max_pixels": 200704
+  },
+  "hypotheses": {
+    "H1_direct_s1_nl": "Warm-start qwen2_r102_nl_s1_v2 cuts R78 unauthorized leaks (143) by >=50%, raises absent-null true empty from 1/12 to >=9/12, and raises NL60 Micro-F1 well above R78 (0.1479).",
+    "H2_direct_2stage_scoped": "Adding frozen R96 Crop7-v7 (and v6+v7 8-view) Stage-2 with query-scope filtering substantially lifts direct true-VLM-reinfer NL60 Micro-F1 toward R98 Path F CPU-filter (0.5553) while holding leaks <= 10."
+  },
+  "forbidden_sealed_boards": [
+    "pcb_21f_cc_12",
+    "pcb_48f_cc_26",
+    "pcb_64f_cc_32",
+    "s10",
+    "s12",
+    "s16",
+    "s19",
+    "s24",
+    "s31",
+    "s31_front"
+  ],
+  "deliverable_sha256": {
+    "pre_gt_lock.json": "daf3a7edb51ae70b9318cf720e1e29cab0d602a43f8e6aaba422d47a7dcc61df",
+    "calls.jsonl": "9b4cf258fa8c3bdc5b7f7d129c6686443a100e0bc34cf28c25f294e10b341f3a",
+    "predictions.jsonl": "3e23be87187cf69b78b0dcffb3232156f39601ac92ce317171981911abf6e9a2",
+    "results.csv": "7960be0fc6a8a4450ffd270fd4f7744a620b37f21c8af04aade5cbb6d155f87c",
+    "costs.csv": "1b9d85d055fe140aa9dc9313f7eb3e6bedd00f2874fcc1ecc6c20b1f90cdffec",
+    "phase1_round102_score_report.json": "9ada82c18cc50f11eb1fba3dc3422cfa8d674828ab7e245740c36bbd2c9b3f2a",
+    "phase1_round102_summary.md": "018f1cc32662c6cc51f27dd27829608570972ece68a62726f3138d70be7f28a1",
+    "master_tables_r68_r102.json": "1ed0c4bc607ed47793e627e43d02b72cfaab55d1e9f8bf8daaa9a9fe31c76004",
+    "PHASE1_THESIS_EVIDENCE_R68_R102.md": "bfb46fe66f45d16053705c98bcb6565ae115d2e8cc73707925b5d1c42531dddc",
+    "handoff.md": "d8235746cf6f41099d3bf8383043f8464e152ee375caa3dde77a3c64b3225b44"
+  }
+}
