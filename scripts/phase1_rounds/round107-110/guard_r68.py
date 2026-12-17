@@ -11,6 +11,7 @@ FORBIDDEN_SEALED_BOARDS = frozenset({
     "s10",
     "s16",
     "s19",
+    "s31",
     "pcb_48f_cc_26",
     "pcb_64f_cc_32",
     "pcb_21f_cc_12",
@@ -24,7 +25,7 @@ _FORBIDDEN_STEM_TOKENS = (
     "pcb_64b_cc_32",
     "pcb_21b_cc_12",
 )
-_SEALED_FICS_RE = re.compile(r"(?:^|[\\/_\-\.])(s12|s24|s10|s16|s19)(?:$|[\\/_\-\.])", re.IGNORECASE)
+_SEALED_FICS_RE = re.compile(r"(?:^|[\\/_\-\.])(s12|s24|s10|s16|s19|s31)(?:$|[\\/_\-\.])", re.IGNORECASE)
 _SEALED_FPIC_RE = re.compile(r"(?:^|[\\/_\-\.])(pcb_(?:48|64|21)[fb]_cc_(?:26|32|12))(?:$|[\\/_\-\.])", re.IGNORECASE)
 
 
@@ -47,8 +48,8 @@ def assert_not_sealed_board(board_id: str) -> None:
 
 def assert_not_sealed_path(path: pathlib.Path | str) -> None:
     p_str = str(path)
-    p = pathlib.Path(p_str)
-    for part in (p.name, p.stem, p_str):
+    p = pathlib.Path(p_str).resolve()
+    for part in (p.name, p.stem, p_str, str(p)):
         if _SEALED_FICS_RE.search(part.lower()) or _SEALED_FPIC_RE.search(part.lower()):
             raise PermissionError(f"SEALED HOLDOUT BAN: Attempted file open on forbidden sealed path '{p_str}'")
 

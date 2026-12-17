@@ -1,0 +1,93 @@
+{
+  "batch_acceptance": "executed_pending_review",
+  "scope": "48 selected cores, exposed six DSLR boards, 162 ground-truth instances",
+  "model_process_seconds": 4361.375999999815,
+  "models": {
+    "qwen3": {
+      "configs_spent": 1,
+      "configs_ceiling": 4,
+      "remaining_cycle_configurations": 3,
+      "waves_remaining": 1,
+      "next_wave_max_configurations": 2,
+      "shared_comparison_complete": true,
+      "used_s": 1681.9520000000484,
+      "cap_s": 14400,
+      "actual_updates": 24,
+      "peak_training_alloc_mib": 4753.6435546875,
+      "decision": {
+        "gates": {
+          "complete": true,
+          "micro": true,
+          "macro": true,
+          "families": false,
+          "loo": false,
+          "class_protection": true,
+          "overfit_clear": false
+        },
+        "passed": false,
+        "class_drops": [],
+        "overfit_step": 24,
+        "stall_warning": 24,
+        "decision": "unmet"
+      }
+    },
+    "qwen2": {
+      "configs_spent": 1,
+      "configs_ceiling": 4,
+      "remaining_cycle_configurations": 3,
+      "waves_remaining": 1,
+      "next_wave_max_configurations": 2,
+      "shared_comparison_complete": true,
+      "used_s": 2203.548000000068,
+      "cap_s": 14400,
+      "actual_updates": 24,
+      "peak_training_alloc_mib": 5619.82861328125,
+      "decision": {
+        "gates": {
+          "complete": true,
+          "micro": true,
+          "macro": false,
+          "families": false,
+          "loo": false,
+          "class_protection": false,
+          "overfit_clear": true
+        },
+        "passed": false,
+        "class_drops": [
+          "ic"
+        ],
+        "overfit_step": null,
+        "stall_warning": 12,
+        "decision": "unmet"
+      }
+    },
+    "deepseek": {
+      "configs_spent": 1,
+      "configs_ceiling": 4,
+      "remaining_cycle_configurations": 3,
+      "waves_remaining": 1,
+      "next_wave_max_configurations": 2,
+      "shared_comparison_complete": true,
+      "used_s": 475.87599999969825,
+      "cap_s": 14400,
+      "actual_updates": 24,
+      "peak_training_alloc_mib": 5726.37158203125,
+      "decision": {
+        "gates": {
+          "complete": true,
+          "micro": false,
+          "macro": true,
+          "families": false,
+          "loo": true,
+          "class_protection": true,
+          "overfit_clear": true
+        },
+        "passed": false,
+        "class_drops": [],
+        "overfit_step": null,
+        "stall_warning": 12,
+        "decision": "unmet"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 第一阶段 R107–R110 实验归档
 
-执行已结账，待负责人独立复核。当前共同评测覆盖 6/6 板、583/583 个标注，已完成 1536/1536 条逻辑请求。
+负责人已限定范围复核。当前共同评测覆盖 6/6 板、583/583 个标注，已完成 1536/1536 条逻辑请求。
 
 在已曝光的 DSLR 开发范围内比较三款基础模型。W512 使用单次整板 ROI 输入，T768/512 使用 768px 重叠切片及同类 NMS。共用标注、类别及评分。每次生成的 token 上限相同，两种方法的总调用和图像预算不同。
 
@@ -25,8 +25,10 @@ R107 从原始生成文本确认 R69 Qwen2 的 12 个历史显式空答字段实
 
 ```text
 python -B scripts/phase1_rounds/round107-110/replay.py --self-test
-python -B scripts/phase1_rounds/round107-110/replay.py --predictions PATH_TO_FROZEN_PRED_JSONL --predictions-sha256 EXPECTED_SHA256 --annotations PATH_TO_R70_GT --output NEW_CSV
+python -B scripts/phase1_rounds/round107-110/replay.py --predictions PRED_JSONL --predictions-sha256 PRED_SHA256 --annotations R70_GT --annotations-sha256 GT_SHA256 --requests REQUEST_STATUS_CSV --requests-sha256 REQUEST_SHA256 --output NEW_CSV
 python -B scripts/phase1_rounds/round107-110/run_matrix.py --inputs INPUTS_ONLY_MANIFEST --config MODEL_CONFIG --data-root DATA --weights-root WEIGHTS --output FRESH_RUN_DIR --python ENV_PYTHON
 ```
 
 本地交接中的 `inputs_only.json` 和 `model_config.json` 提供格式。跨机器使用时把 `whole_roi_png`、`image_path` 改成相对数据根，`snapshot_dir` 与 `overlay` 改成相对模型资源根，保留源 SHA-256。DeepSeek 的 overlay 指向本地 deepseek_vl 包，Qwen3 的 overlay 指向 Transformers 4.57.6 的依赖覆盖目录，其他两款使用 4.46.3。公开运行入口生成全部 W/T 调用，历史小样复查、断点账本和预测封存由执行交接中的本地协调脚本负责。运行脚本仅接收无标注输入，评分需要已锁预测及单独的六板标注。
+
+R111 补充空答、候选范围、源像素尺度与复现勘误。严格重放要求核对标注、预测、请求清单和完整矩阵。见 [本批勘误与复现说明](../round111-114/README.md)。

@@ -1,0 +1,2 @@
+{"model": "qwen3", "side_id": "example_board", "mode": "A0", "protocol": "synthetic-v1", "complete": true, "logical_seen": 1, "logical_expected": 1, "call_ids": ["example_tile"], "boxes": []}
+{"model": "qwen3", "side_id": "example_board", "mode": "step24", "protocol": "synthetic-v1", "complete": true, "logical_seen": 1, "logical_expected": 1, "call_ids": ["example_tile"], "boxes": [{"label": "capacitor", "bbox": [4, 4, 18, 18]}]}

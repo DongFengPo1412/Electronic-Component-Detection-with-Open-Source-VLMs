@@ -1,0 +1,10 @@
+model,mode,track,calls,strict_empty,truncated,fully_parsed,partial_recovered,format_failure,zero_area,only_degenerate,parsed,trunc_and_format,mapped,owned,post_nms,boundary_loss,nms_loss,mapping_loss_excluding_degenerate
+qwen3,W,main,6,0,6,0,6,0,0,0,86,0,84,84,74,0,10,2
+qwen3,T,main,506,0,218,288,218,0,12,0,4009,0,3753,2714,2366,1039,348,244
+qwen3,T,long,6,0,3,3,3,0,0,0,103,0,103,71,18,32,53,0
+qwen2,W,main,6,0,1,1,0,5,0,0,6,1,6,6,6,0,0,0
+qwen2,T,main,506,0,14,122,1,383,0,0,692,14,692,630,628,62,2,0
+qwen2,T,long,6,0,1,2,0,4,0,0,7,1,7,7,7,0,0,0
+deepseek,W,main,6,0,1,0,0,6,0,0,0,1,0,0,0,0,0,0
+deepseek,T,main,506,0,17,3,7,496,81,9,82,13,1,1,1,0,0,0
+deepseek,T,long,6,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0

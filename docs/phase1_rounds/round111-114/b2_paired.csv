@@ -1,0 +1,4 @@
+model,paired_complete,windows_baseline,windows_candidate,baseline_gt,baseline_tp,baseline_fp,baseline_fn,baseline_f1,candidate_gt,candidate_tp,candidate_fp,candidate_fn,candidate_f1,candidate_macro6,scored_candidate_boards,scoped_base_f1,delta_pp,baseline_macro6,candidate_tp75,candidate_geom,baseline_tp75,baseline_geom
+qwen3,True,48,48,162,60,213,102,0.27586206896551724,162,43,80,119,0.3017543859649123,0.24092831736824158,6,0.27586206896551724,2.5892316999395035,0.20468110273935516,19,88,10,102
+qwen2,True,48,48,162,13,108,149,0.09187279151943463,162,14,33,148,0.1339712918660287,0.045925925925925926,6,0.09187279151943463,4.209850034659408,0.06336712383224012,1,21,4,17
+deepseek,True,48,48,162,0,0,162,0.0,162,0,0,162,0.0,0.0,6,0.0,0.0,0.0,0,0,0,0

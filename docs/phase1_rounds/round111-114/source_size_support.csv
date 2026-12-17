@@ -1,0 +1,4 @@
+size_band,DSLR_n,DSLR_family_n,FPIC12_n,FPIC12_family_n,joint_size_support,matched_density_and_scope_effect
+source_lt48,61,2,113,3,True,NA
+source_48_to_lt96,373,6,27,4,True,NA
+source_ge96,149,6,49,3,True,NA
