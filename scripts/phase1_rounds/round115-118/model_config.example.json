@@ -1,0 +1,26 @@
+{
+  "models": {
+    "Qwen2-VL-2B-Instruct": {
+      "snapshot_dir": "model_snapshots/Qwen2-VL-2B-Instruct",
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output using Qwen2 grounding tags for every component as <|object_ref_start|>label<|object_ref_end|><|box_start|>(x1,y1),(x2,y2)<|box_end|> with integer coordinates in [0, 1000], or output [] if none are visible.",
+      "overlay": null,
+      "runtime_transformers": "4.46.3"
+    },
+    "DeepSeek-VL-1.3B-Chat": {
+      "snapshot_dir": "model_snapshots/DeepSeek-VL-1.3B-Chat",
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "overlay": "deepseek_source/deepseek_vl",
+      "runtime_transformers": "4.46.3"
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "snapshot_dir": "model_snapshots/Qwen3-VL-2B-Instruct",
+      "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a JSON array only: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"class_name\"}] with integer coordinates in [0, 1000], or [] if none are visible.",
+      "overlay": "dependency_overlay_qwen3",
+      "runtime_transformers": "4.57.6"
+    }
+  },
+  "generation_config": {
+    "max_new_tokens": 512,
+    "seed": 69
+  }
+}

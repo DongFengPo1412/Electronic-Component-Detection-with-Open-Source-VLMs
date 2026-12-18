@@ -1,0 +1,4 @@
+model,activity,candidate_advanced,wave2_status,attempted_configurations,effective_configurations,remaining_waves,remaining_configurations,independent_confirmation,reason,untested
+qwen3,stopped,False,evaluated,2,2,0,0,unexecuted,2-wave cycle ended,"other learning rates or loss weights, other modules or resources"
+qwen2,stopped,False,technical_incomplete,2,1,0,0,unexecuted,2-wave cycle ended,"other learning rates or loss weights, other modules or resources"
+deepseek,stopped,False,technical_incomplete,2,1,0,0,unexecuted,2-wave cycle ended,"other learning rates or loss weights, other modules or resources"

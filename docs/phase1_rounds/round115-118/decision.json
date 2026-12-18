@@ -1,0 +1,44 @@
+{
+  "models": {
+    "qwen3": {
+      "state": "evaluated",
+      "passed": false,
+      "development": {
+        "micro": false,
+        "macro": false,
+        "families": false,
+        "loo": false,
+        "class_protection": false,
+        "no_overfit": true,
+        "technical": true
+      },
+      "mechanism": {
+        "capacitor_at_least_19": false,
+        "tp_at_least_54": false,
+        "no_alert": true
+      },
+      "family_wins": 2,
+      "class_drops": [
+        "inductor"
+      ],
+      "overfit_step": null,
+      "stall_warning": null,
+      "seconds": 1478.3739999999525,
+      "delta_base_pp": -3.979649519502544,
+      "delta_prior_pp": -6.568881219442048
+    },
+    "qwen2": {
+      "state": "technical_incomplete",
+      "passed": false,
+      "seconds": 114.26599999994505
+    },
+    "deepseek": {
+      "state": "technical_incomplete",
+      "passed": false,
+      "seconds": 63.57700000004843
+    }
+  },
+  "full": false,
+  "phase_search": "stopped",
+  "independent_confirmation": "unexecuted"
+}

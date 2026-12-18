@@ -1,0 +1,13 @@
+model,against,side,shared,gained,lost,both_miss,capacitor_original_retained
+qwen3,A0,s1_front,3,1,10,7,1
+qwen3,A0,s20_front,2,2,4,28,0
+qwen3,A0,s2_front,5,0,3,1,0
+qwen3,A0,s30_front,5,4,11,28,1
+qwen3,A0,s3_front,1,4,8,8,0
+qwen3,A0,s4_front,2,7,6,12,0
+qwen3,B2-1,s1_front,4,0,10,7,1
+qwen3,B2-1,s20_front,2,2,3,29,0
+qwen3,B2-1,s2_front,3,2,0,4,0
+qwen3,B2-1,s30_front,6,3,4,35,0
+qwen3,B2-1,s3_front,5,0,0,16,0
+qwen3,B2-1,s4_front,6,3,0,18,0

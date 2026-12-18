@@ -1,0 +1,4 @@
+model,arm,side,call_id,status
+qwen3,A0,demo,demo__T_000,received
+qwen3,B2-1,demo,demo__T_000,received
+qwen3,B2-2,demo,demo__T_000,received

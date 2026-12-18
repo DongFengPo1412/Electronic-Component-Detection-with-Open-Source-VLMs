@@ -1,0 +1,16 @@
+{
+  "protocol": "synthetic-wave2",
+  "models": [
+    "qwen3"
+  ],
+  "arms": [
+    "A0",
+    "B2-1",
+    "B2-2"
+  ],
+  "boards": {
+    "demo": [
+      "demo__T_000"
+    ]
+  }
+}
