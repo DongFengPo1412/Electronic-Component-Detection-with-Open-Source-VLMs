@@ -6,3 +6,5 @@
 - [本地配置与复现](round121-124/REPRODUCTION.md)
 - [R121–R124 独立审查勘误](round121-124/ERRATA.md)
 - [R125–R128 定向修复与回归](round125-128/README.md)
+
+- [R128 负责人裁决与结题准备](../RESEARCH_CLOSEOUT.md)
