@@ -1,6 +1,6 @@
 # R129–R132 结题准备
 
-已执行，待负责人复核。本批核对冻结研究资料并整理复现路径。
+R129–R132 的科研复算已获独立接纳，结题准备获得有限接纳。R133–R134 已整理终审前证据和复现导航，待负责人复核。本人终稿及正式答辩仍待完成。
 
 ## 科研主结果
 
@@ -14,7 +14,7 @@
 
 独立目录从固定 Git 提交 edd34c1 按范围提取脚本。CPU 重放 36 行严格对照，逐字段与签收表吻合，216 条逐类计数及 IoU75 命中一致。公开合成例和六条单测通过。本批新增模型请求为 0。历史 8 图 375 GT 属于单独评测，B2 两轮无入围者，独立确认未执行。模型理论上限仍未知。
 
-可用公开的 [回放入口](../scripts/phase1_rounds/round115-118/replay.py) 和 [合成夹具](../../scripts/phase1_rounds/round115-118/synthetic)。真实重放配合授权的 R109 锁定输入。参见[第一阶段签收归档](../phase1_rounds/round119-120/README.md)。
+真实 A 表由[评分入口](../scripts/phase1_rounds/round107-110/replay.py)、[同目录度量](../scripts/phase1_rounds/round107-110/metrics.py)和[相邻校验器](../scripts/phase1_rounds/round111-114/verify_replay.py)读取授权的 R109 锁定预测、标注和请求表。另有公开的 [B2 合成评分入口](../scripts/phase1_rounds/round115-118/replay.py)和[合成夹具](../scripts/phase1_rounds/round115-118/synthetic/)，可验证评分流程。真实重放的记录和范围见[第一阶段签收归档](phase1_rounds/round119-120/README.md)。
 
 FICS-PCB DSLR 原数据出处为 [Lu 等，2020](https://eprint.iacr.org/2020/366)。第二阶段 FPIC 的出处为 [Jessurun 等，2023](https://doi.org/10.1145/3588032)。旧参考索引中的合并条目不应用于主数据集的引文。
 
