@@ -5549,11 +5549,32 @@ class LiveDemoService:
             "roi": res["roi"],
             "overlay_url": f"/api/composite/query_overlay/{job_id}/{qid}",
             "created_at": _now_iso(),
+            "created_at_ns": time.time_ns(),
         }
         q_dir = jdir / "composite_queries"
         q_dir.mkdir(parents=True, exist_ok=True)
         _write_json_atomic(q_dir / f"{qid}.json", q_doc)
         return q_doc
+
+    def get_latest_composite_query(self, *, job_id: str) -> Optional[Dict[str, Any]]:
+        query_dir = self._job_dir(job_id) / "composite_queries"
+        latest = None
+        for path in query_dir.glob("*.json"):
+            if not re.fullmatch(r"cq_[A-Za-z0-9_-]{4,61}", path.stem):
+                continue
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if document.get("job_id") != job_id or document.get("query_id") != path.stem:
+                continue
+            # Rescoring updates mtime but preserves the original query timestamp.
+            created = document.get("created_at")
+            if not isinstance(created, str):
+                continue
+            key = (created, document.get("created_at_ns") or path.stat().st_ctime_ns, path.stem)
+            if latest is None or key > latest:
+                latest = key
+        if latest is None:
+            return None
+        return self.get_composite_query(job_id=job_id, query_id=latest[2])
 
     def get_composite_query(self, *, job_id: str, query_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)

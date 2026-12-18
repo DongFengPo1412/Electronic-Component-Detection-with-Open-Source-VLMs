@@ -6,6 +6,8 @@ import argparse
 import functools
 import json
 import pathlib
+import re
+import threading
 import socket
 import sys
 import urllib.parse
@@ -553,6 +555,23 @@ async function pollComparison(sess, tid) {
 
 
 class FinalDemoHandler(BaseHTTPRequestHandler):
+    _submission_receipts: Dict[str, Dict[str, Any]] = {}
+    _receipt_lock = threading.Lock()
+
+    def _submission_id(self) -> Optional[str]:
+        token = self.headers.get("X-Submission-ID")
+        if token is not None and not re.fullmatch(r"[a-f0-9-]{36}", token):
+            raise DemoError("无效提交标识", status_code=400)
+        return token
+
+    def _store_submission_receipt(self, token, upload_id, result, key):
+        if token is None:
+            return
+        with self._receipt_lock:
+            self._submission_receipts[token] = {"upload_id": upload_id, key: result[key]}
+            if len(self._submission_receipts) > 256:
+                self._submission_receipts.pop(next(iter(self._submission_receipts)))
+
     def __init__(self, *args: Any, service: LiveDemoService, **kwargs: Any) -> None:
         self.service = service
         super().__init__(*args, **kwargs)
@@ -596,6 +615,13 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
         try:
             if path == "/":
                 self._send_bytes(HTTPStatus.OK, HTML_PAGE.encode("utf-8"), "text/html; charset=utf-8")
+            elif path.startswith("/api/submission_receipts/"):
+                token = path.rsplit("/", 1)[1]
+                with self._receipt_lock:
+                    receipt = self._submission_receipts.get(token)
+                if receipt is None:
+                    raise DemoError("尚无对应提交回执", status_code=404)
+                self._send_json(HTTPStatus.OK, receipt)
             elif path in ("/static_r28/r28_app.css", "/static_r28/r28_app.js"):
                 fname = path.rsplit("/", 1)[-1]
                 asset_p = pathlib.Path(__file__).resolve().parent / "static_r28" / fname
@@ -675,6 +701,9 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                             query_id=urllib.parse.unquote(parts[1]),
                         ),
                     )
+                elif len(parts) == 1:
+                    query = self.service.get_latest_composite_query(job_id=urllib.parse.unquote(parts[0]))
+                    self._send_json(HTTPStatus.OK, {"query": query})
                 else:
                     self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
             elif path == "/api/comparisons":
@@ -738,6 +767,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 u_inst = body.get("user_instruction")
                 if path in ("/api/jobs/instruct", "/api/experimental/spatial_job") and u_inst is None:
                     u_inst = ""
+                token = self._submission_id()
                 out = self.service.submit_job(
                     upload_id=str(body.get("upload_id") or ""),
                     model_key=str(body.get("model_key") or ""),
@@ -749,6 +779,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                     allow_experimental_spatial=(path == "/api/experimental/spatial_job"),
                     **({"phase2_query": str(body["phase2_query"])} if "phase2_query" in body else {}),
                 )
+                self._store_submission_receipt(token, str(body.get("upload_id") or ""), out, "job_id")
                 self._send_json(HTTPStatus.ACCEPTED, out)
             elif path == "/api/jobs/verify_candidates":
                 body = json.loads(self._read_body().decode("utf-8"))
@@ -784,6 +815,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, out)
             elif path == "/api/comparisons":
                 body = json.loads(self._read_body().decode("utf-8"))
+                token = self._submission_id()
                 out = self.service.submit_comparison(
                     upload_id=str(body.get("upload_id") or ""),
                     model_keys=list(body.get("model_keys") or []),
@@ -791,6 +823,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                     preset=str(body.get("preset") or "baseline"),
                     include_qwen3_b_other=bool(body.get("include_qwen3_b_other")),
                 )
+                self._store_submission_receipt(token, str(body.get("upload_id") or ""), out, "comparison_id")
                 self._send_json(HTTPStatus.ACCEPTED, out)
             elif path == "/api/comparisons/from_jobs":
                 body = json.loads(self._read_body().decode("utf-8"))
