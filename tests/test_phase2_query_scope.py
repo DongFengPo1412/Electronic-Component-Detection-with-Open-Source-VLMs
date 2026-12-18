@@ -1,0 +1,65 @@
+import json
+from unittest.mock import patch
+
+import pytest
+
+from pcb_vlm.evaluation.composite_detector import parse_composite_query
+from pcb_vlm.evaluation.final_demo_service import DemoError
+from test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
+
+
+def test_query_score_uses_only_annotated_windows(tmp_path):
+    service, job_id = _setup_service_with_job(str(tmp_path))
+    result_path = service.jobs_dir / job_id / "job_result.json"
+    original = result_path.read_bytes()
+    q = {
+        "query_spec": {"target_classes": ["resistor"], "region_mode": "left_half"},
+        "orig_wh": [1000, 1000],
+        "predictions": [
+            {"label": "resistor", "bbox_xyxy": [100, 100, 140, 120]},
+            {"label": "resistor", "bbox_xyxy": [100, 800, 140, 820]},
+        ],
+    }
+    query_dir = result_path.parent / "composite_queries"
+    query_dir.mkdir()
+    with patch.object(service, "get_composite_query", return_value=q):
+        scored = service.evaluate_composite_query_posthoc_gt(
+            job_id=job_id, query_id="query_test", coco_gt=_make_base_coco()
+        )
+    assert scored["post_hoc_query_eval"]["pred_count"] == 1
+    assert scored["post_hoc_query_eval"]["gt_count"] == 1
+    assert scored["post_hoc_query_eval"]["outside_eval_windows"] == 1
+    assert result_path.read_bytes() == original
+    assert len(scored["predictions"]) == 2
+
+
+def test_partial_windows_disallow_cross_window_matching(tmp_path):
+    service, job_id = _setup_service_with_job(str(tmp_path))
+    coco = _make_base_coco()
+    coco["annotations"] = [dict(coco["annotations"][0], bbox=[452, 100, 100, 20])]
+    path = service.jobs_dir / job_id / "job_result.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    job["predictions"] = [{"label": "resistor", "bbox_xyxy": [448, 100, 548, 120]}]
+    path.write_text(json.dumps(job), encoding="utf-8")
+    scores = service.evaluate_job_with_coco(job_id=job_id, coco_gt=coco)["post_hoc_eval"]["metrics"]
+    assert (scores["tp"], scores["fp"], scores["fn"]) == (0, 1, 1)
+
+
+@pytest.mark.parametrize("query", ["除电阻外的所有器件都找出来并计数", "所有器件但不要电阻"])
+def test_exclusion_of_known_class(query):
+    result = parse_composite_query(query)
+    assert result["ok"]
+    assert set(result["target_classes"]) == {"capacitor", "inductor", "diode", "transistor", "ic"}
+
+
+@pytest.mark.parametrize("query", ["所有器件但不要芯片座", "只找电阻但不要电阻", "左半边右半边电阻"])
+def test_unclear_or_conflicting_query(query):
+    assert not parse_composite_query(query)["ok"]
+
+
+def test_invalid_ground_truth_is_rejected(tmp_path):
+    service, job_id = _setup_service_with_job(str(tmp_path))
+    coco = _make_base_coco()
+    coco["annotations"][0]["bbox"][2] = float("inf")
+    with pytest.raises(DemoError):
+        service.evaluate_job_with_coco(job_id=job_id, coco_gt=coco)

@@ -102,6 +102,8 @@
     $("btnRunCompositeQuery").disabled = true;
     $("detectStatusBox").style.display = "none";
     $("queryFeedbackBox").style.display = "none";
+    $("queryScopeScore").hidden = true;
+    STATE.liveCoco = null;
     $("rawOutputPre").textContent = "暂无原始输出";
     if ($("predCountLabel")) $("predCountLabel").textContent = "整板预测框数（未核真值）";
     if ($("liveGtStatus")) {
@@ -134,7 +136,7 @@
       $("btnRunPrimary").textContent = "启动纯 VLM 检测（Qwen3 R5/R8）";
       $("queryModeHint").textContent = "纯 VLM 新指令独立推理（支持单类指令；将触发新 GPU 任务）";
       $("vlmInstructionBox").style.display = "block";
-      $("compositeQueryBox").style.display = "none";
+      $("compositeQueryBox").style.display = STATE.activeResult?.phase2_path === "V" ? "block" : "none";
     }
   }
 
@@ -383,7 +385,10 @@
       });
       if (STATE.activeJobId !== jid) return;
       STATE.activeResult = ev;
+      STATE.liveCoco = coco;
+      $("queryScopeScore").hidden = true;
       renderLiveGtResult(ev.post_hoc_eval);
+      if (STATE.activeQuery) await scoreActiveQuery(STATE.activeQuery, coco);
     } catch (err) {
       if (STATE.activeJobId !== jid) return;
       const hasValidPrev = Boolean(STATE.activeResult && unwrapPostHocEval(STATE.activeResult.post_hoc_eval));
@@ -393,6 +398,8 @@
   }
 
   function applyCompletedResult(res) {
+    STATE.liveCoco = null;
+    $("queryScopeScore").hidden = true;
     STATE.activeResult = res;
     STATE.activeQuery = null;
     const preds = res.predictions || [];
@@ -408,7 +415,8 @@
     }
     $("btnExportJson").disabled = false;
     $("btnExportPng").disabled = false;
-    $("btnRunCompositeQuery").disabled = !(res.mode === "COMPOSITE_YOLO" || res.mode === "COMPOSITE_YOLO_QWEN3");
+    if (res.phase2_path === "V") $("compositeQueryBox").style.display = "block";
+    $("btnRunCompositeQuery").disabled = !(res.mode === "COMPOSITE_YOLO" || res.mode === "COMPOSITE_YOLO_QWEN3" || res.phase2_path === "V");
     if ($("btnEvalLiveGt")) {
       const hasLiveFile = Boolean($("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0]);
       $("btnEvalLiveGt").disabled = !hasLiveFile;
@@ -481,6 +489,20 @@
     }
   }
 
+  async function scoreActiveQuery(query, coco) {
+    const scored = await apiJson("/api/composite/query_evaluate_gt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job_id: query.job_id, query_id: query.query_id, coco_gt: coco }),
+    });
+    if (STATE.activeQuery !== query || STATE.liveCoco !== coco) return;
+    STATE.activeQuery = scored;
+    const ev = scored.post_hoc_query_eval;
+    const label = ev.eval_scope === "partial_windows" ? "局部查询评分" : "整图查询评分";
+    $("queryScopeScore").textContent = `${label} · 预测 ${ev.pred_count} / 标注 ${ev.gt_count} · F1 ${ev.f1_display}`;
+    $("queryScopeScore").hidden = false;
+  }
+
   async function runCompositeQuery(qText) {
     const box = $("queryFeedbackBox");
     box.style.display = "none";
@@ -496,16 +518,21 @@
       box.style.display = "block";
       return;
     }
+    const jid = STATE.activeJobId;
+    const querySeq = (STATE.querySeq || 0) + 1;
+    STATE.querySeq = querySeq;
+    $("queryScopeScore").hidden = true;
     try {
       const q = await apiJson("/api/composite/query", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ job_id: STATE.activeJobId, query_text: qText }),
       });
+      if (STATE.activeJobId !== jid || STATE.querySeq !== querySeq) return;
       STATE.activeQuery = q;
       const cnt = Number(q.predicted_count || 0);
       const wholeCnt = Array.isArray(STATE.activeResult.predictions) ? STATE.activeResult.predictions.length : cnt;
-      if ($("predCountLabel")) $("predCountLabel").textContent = "当前查询筛选框数";
+      if ($("predCountLabel")) $("predCountLabel").textContent = "当前查询筛选框数（预测数量，需复核）";
       $("totalPredCount").textContent = String(cnt);
       renderClassCounts(q.class_counts || {});
       box.className = cnt === 0 ? "notice n-warn" : "notice n-ok";
@@ -514,7 +541,9 @@
         : `当前查询 ${cnt} 框（区域外排除 ${q.class_matched_excluded_by_region || 0}；整板预测共 ${wholeCnt} 框）｜${q.execution_path_label || "筛选已生成的检测结果（0 GPU）"}`;
       box.style.display = "block";
       renderOverlay();
+      if (STATE.liveCoco) await scoreActiveQuery(q, STATE.liveCoco);
     } catch (err) {
+      if (STATE.activeJobId !== jid || STATE.querySeq !== querySeq) return;
       box.className = "notice n-err";
       box.textContent = `当前主线不支持该查询或参数有误：${err.message}`;
       box.style.display = "block";
@@ -699,7 +728,7 @@
     const totalSec = cmp.wall_elapsed_seconds !== undefined && cmp.wall_elapsed_seconds !== null
       ? cmp.wall_elapsed_seconds
       : cmp.sum_job_elapsed_seconds;
-    $("cmpStatusNote").textContent = `对比状态：${cmp.status || "-"} ｜ 图像：${cmp.safe_filename || "-"} ｜ 总耗时：${fmtSec(totalSec)}`;
+    $("cmpStatusNote").textContent = `对比状态：${cmp.status || "-"} ｜ 图像：${cmp.safe_filename || "-"} ｜ ${cmp.comparison_execution === "existing_jobs" ? "既有任务汇总：" + fmtSec(cmp.sum_job_elapsed_seconds) + "（无新增调用）" : "总耗时：" + fmtSec(totalSec)}`;
     if (cmp.safe_filename) $("cmpUploadInfo").textContent = `当前对比图像：${cmp.safe_filename}`;
 
     const container = $("cmpColumns");
@@ -751,7 +780,7 @@
 
       const outcome = slot.outcome || {};
       const cnt = slot.kept_predictions_count !== null && slot.kept_predictions_count !== undefined ? slot.kept_predictions_count : "-";
-      addRow("配置", `${slot.preset || cmp.preset || "baseline"} (${slot.mode || cmp.mode || "W"})`);
+      addRow("配置", `${slot.preset_display_name || slot.preset || cmp.preset || "baseline"} (${slot.mode || cmp.mode || "W"})`);
       addRow("耗时", fmtSec(slot.elapsed_seconds));
       addRow("预测数量", el("strong", {}, String(cnt)));
 
@@ -971,7 +1000,7 @@
 
   async function refreshHistoryLists() {
     try {
-      const jData = await apiJson("/api/jobs");
+      const jData = await apiJson("/api/jobs?limit=100");
       const selJ = $("selRecentJob");
       selJ.innerHTML = `<option value="">（选择本地实时任务 · 共 ${(jData.jobs || []).length} 条）</option>`;
       for (const j of (jData.jobs || [])) {
@@ -1071,13 +1100,23 @@
       mode: $("selModelMode").value,
       preset: ($("livePreset") || $("selModelPreset")).value,
     });
-    $("btnStartInstructionJob").onclick = () => startJob("/api/jobs/instruct", {
+    $("btnStartInstructionJob").onclick = async () => {
+      const defaults = await apiJson("/api/config");
+      if (defaults.phase2_frozen_vlm) {
+        return startJob("/api/jobs", {
+          upload_id: STATE.upload.upload_id,
+          model_key: "qwen3", mode: "W", preset: "baseline",
+          phase2_query: $("inpLangInstruction").value,
+        });
+      }
+      return startJob("/api/jobs/instruct", {
       upload_id: STATE.upload.upload_id,
       model_key: $("selSingleModel").value,
       mode: $("selModelMode").value,
       preset: ($("livePreset") || $("selModelPreset")).value,
       user_instruction: $("inpLangInstruction").value,
-    });
+      });
+    };
     $("btnStartExpSpatialJob").onclick = () => startJob("/api/experimental/spatial_job", {
       upload_id: STATE.upload.upload_id,
       model_key: "qwen3",

@@ -149,6 +149,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               <button type="button" class="btn-sm btn-inst-quick" data-inst="只找电容并计数">只找电容</button>
             </div>
           </div>
+          <div id="queryScopeScore" class="notice" hidden></div>
           <div id="queryFeedbackBox" class="notice" style="display:none;"></div>
           <div class="row" style="margin-top:10px;">
             <button id="btnExportJson" type="button" disabled style="flex:1;">导出 JSON</button>
@@ -621,7 +622,13 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 self._send_bytes(HTTPStatus.OK, jpg, "image/jpeg")
             elif path == "/api/jobs":
                 uid_filter = (qs.get("upload_id") or [None])[0]
-                self._send_json(HTTPStatus.OK, {"jobs": self.service.list_jobs(upload_id=uid_filter)})
+                raw_limit = (qs.get("limit") or ["30"])[0]
+                if not raw_limit.isascii() or not raw_limit.isdecimal() or len(raw_limit) > 3:
+                    raise DemoError("limit must be an integer from 1 to 100", status_code=400)
+                limit = int(raw_limit)
+                if not 1 <= limit <= 100:
+                    raise DemoError("limit must be an integer from 1 to 100", status_code=400)
+                self._send_json(HTTPStatus.OK, {"jobs": self.service.list_jobs(limit=limit, upload_id=uid_filter)})
             elif path.startswith("/api/jobs/"):
                 parts = [p for p in path[len("/api/jobs/"):].split("/") if p]
                 if len(parts) == 1:
@@ -740,6 +747,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                     source_proposal_job_id=body.get("source_proposal_job_id"),
                     user_instruction=u_inst,
                     allow_experimental_spatial=(path == "/api/experimental/spatial_job"),
+                    **({"phase2_query": str(body["phase2_query"])} if "phase2_query" in body else {}),
                 )
                 self._send_json(HTTPStatus.ACCEPTED, out)
             elif path == "/api/jobs/verify_candidates":
@@ -976,6 +984,12 @@ def preflight_validate_launch(opts: Dict[str, Any]) -> Dict[str, Any]:
             rt_data = yaml.safe_load(rt_path.read_text(encoding="utf-8")) or {}
         except Exception as exc:
             raise SystemExit(f"Failed to parse runtime config YAML ({rt_path}): {exc}") from exc
+        if isinstance(rt_data, dict) and rt_data.get("phase2_vlm_protocol"):
+            for field in ("phase2_vlm_protocol", "phase2_vlm_questions"):
+                path = pathlib.Path(str(rt_data.get(field) or ""))
+                if not path.is_absolute() or not path.is_file():
+                    raise SystemExit(f"Missing absolute phase 2 configuration asset: {field}")
+                checked_paths[field] = str(path)
         models_cfg = rt_data.get("models") if isinstance(rt_data, dict) else None
         if isinstance(models_cfg, dict):
             for model_key, entry in models_cfg.items():

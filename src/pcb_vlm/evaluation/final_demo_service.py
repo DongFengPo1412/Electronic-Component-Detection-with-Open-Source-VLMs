@@ -696,6 +696,24 @@ def _write_json_atomic(path: pathlib.Path, payload: Mapping[str, Any]) -> None:
                 pass
 
 
+def _assign_box_to_eval_window(
+    box_xyxy: Sequence[Any],
+    windows: Sequence[Mapping[str, Any]],
+    orig_w: int,
+    orig_h: int,
+) -> Optional[str]:
+    if len(box_xyxy) != 4:
+        return None
+    cx = (float(box_xyxy[0]) + float(box_xyxy[2])) / 2.0
+    cy = (float(box_xyxy[1]) + float(box_xyxy[3])) / 2.0
+    for w in windows:
+        wx1, wy1, wx2, wy2 = w["bbox_xyxy"]
+        in_x = (wx1 <= cx < wx2) or (wx2 >= float(orig_w) and cx == wx2)
+        in_y = (wy1 <= cy < wy2) or (wy2 >= float(orig_h) and cy == wy2)
+        if in_x and in_y:
+            return str(w["window_id"])
+    return None
+
 def _match_preds_with_gt(
     gts: Sequence[Mapping[str, Any]],
     preds: Sequence[Mapping[str, Any]],
@@ -703,18 +721,18 @@ def _match_preds_with_gt(
     iou_thresh: float = 0.50,
 ) -> Dict[str, Any]:
     """Match board GT boxes and predictions one-to-one using repository evaluate.py logic."""
-    gts_by_cat: Dict[str, List[Tuple[int, Dict[str, Any]]]] = {}
+    gts_by_cat: Dict[Tuple[str, str], List[Tuple[int, Dict[str, Any]]]] = {}
     for gi, g in enumerate(gts):
         cat = str(g["label"]).strip().lower()
-        gts_by_cat.setdefault(cat, []).append(
+        gts_by_cat.setdefault((cat, g.get("eval_window_id", "")), []).append(
             (gi, {"bbox": [float(v) for v in g["bbox_xyxy"]], "category": cat})
         )
 
-    preds_by_cat: Dict[str, List[Tuple[int, Dict[str, Any]]]] = {}
+    preds_by_cat: Dict[Tuple[str, str], List[Tuple[int, Dict[str, Any]]]] = {}
     for pi, p in enumerate(preds):
         cat = str(p["label"]).strip().lower()
         score = float(p.get("score", 1.0)) if p.get("score") is not None else 1.0
-        preds_by_cat.setdefault(cat, []).append(
+        preds_by_cat.setdefault((cat, p.get("eval_window_id", "")), []).append(
             (pi, {"bbox": [float(v) for v in p["bbox_xyxy"]], "category": cat, "score": score})
         )
 
@@ -837,16 +855,23 @@ def _match_preds_with_gt_class_agnostic(
         }
         for p in preds
     ]
-    match_res = repo_eval.match_category_predictions_one_to_one(
-        any_gts,
-        any_preds,
-        iou_threshold=iou_thresh,
-    )
+    grouped_gts: Dict[str, List[int]] = {}
+    grouped_preds: Dict[str, List[int]] = {}
+    for i, row in enumerate(gts):
+        grouped_gts.setdefault(row.get("eval_window_id", ""), []).append(i)
+    for i, row in enumerate(preds):
+        grouped_preds.setdefault(row.get("eval_window_id", ""), []).append(i)
     pred_match: Dict[int, Tuple[int, float]] = {}
     gt_match: Dict[int, Tuple[int, float]] = {}
-    for p_idx, g_idx, ov in match_res["matched_pairs"]:
-        pred_match[p_idx] = (int(gts[g_idx]["id"]), round(float(ov), 4))
-        gt_match[g_idx] = (p_idx, round(float(ov), 4))
+    for window in grouped_gts.keys() & grouped_preds.keys():
+        gi, pi = grouped_gts[window], grouped_preds[window]
+        match_res = repo_eval.match_category_predictions_one_to_one(
+            [any_gts[i] for i in gi], [any_preds[i] for i in pi], iou_threshold=iou_thresh
+        )
+        for p_idx, g_idx, ov in match_res["matched_pairs"]:
+            p, g = pi[p_idx], gi[g_idx]
+            pred_match[p] = (int(gts[g]["id"]), round(float(ov), 4))
+            gt_match[g] = (p, round(float(ov), 4))
 
     gt_rows: List[Dict[str, Any]] = []
     for gi, g in enumerate(gts):
@@ -1631,6 +1656,7 @@ class LiveDemoService:
                 "available": bool(ic_path_str and pathlib.Path(ic_path_str).is_file()),
             })
         return {
+            "phase2_frozen_vlm": bool(self.runtime_config.get("phase2_vlm_protocol")),
             "single_model_defense": {
                 "model_key": def_model,
                 "mode": def_mode,
@@ -2462,9 +2488,19 @@ class LiveDemoService:
         user_instruction: Optional[str] = None,
         allow_experimental_spatial: bool = False,
         _from_comparison_id: Optional[str] = None,
+        phase2_query: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Acquire single-GPU-job lock, persist GT-free plan, and launch background execution."""
         mk, norm_mode = validate_model_and_mode(model_key, mode)
+        phase2 = norm_mode == "W" and (preset or "baseline") == "baseline" and not user_instruction and bool(
+            self.runtime_config.get("phase2_vlm_protocol")
+        )
+        if phase2_query is not None and (not phase2 or mk != "qwen3"):
+            raise DemoError("冻结指令只适用于本地评测配置中的 Qwen3 单图模式。", status_code=400)
+        if phase2_query is not None:
+            questions = json.loads(pathlib.Path(self.runtime_config["phase2_vlm_questions"]).read_text(encoding="utf-8"))
+            if not any(q["text"] == phase2_query for q in questions):
+                raise DemoError("请使用本地评测清单中的原始指令。", status_code=400)
         is_composite_pre = norm_mode in ("COMPOSITE_YOLO", "COMPOSITE_YOLO_QWEN3")
         is_yolo_exp_pre = norm_mode in ("YOLO_T_LOC", "YOLO_T_QWEN3_CLS") or is_composite_pre
         effective_detector_preset: Optional[str] = None
@@ -2584,6 +2620,7 @@ class LiveDemoService:
             job_spec = {
                 "job_id": job_id,
                 "comparison_id": _from_comparison_id,
+                **({"phase2_path": "G" if phase2_query is not None else "V", "phase2_query": phase2_query} if phase2 else {}),
                 "upload_id": upload_id,
                 "board_id": meta["board_id"],
                 "safe_filename": meta["safe_filename"],
@@ -3541,6 +3578,87 @@ class LiveDemoService:
             technical_complete=True,
         )
 
+    def _run_phase2_vlm(
+        self, job_spec: Mapping[str, Any], plan: Mapping[str, Any], cancel_ev: threading.Event
+    ) -> None:
+        """Run one frozen R109-style call on the uploaded image, using its original frame."""
+        job_id = job_spec["job_id"]
+        model = job_spec["model_key"]
+        folder = self._job_dir(job_id) / "phase2_vlm"
+        folder.mkdir(exist_ok=True)
+        config = json.loads(pathlib.Path(self.runtime_config["phase2_vlm_protocol"]).read_text(encoding="utf-8"))
+        names = {"qwen3": "Qwen3-VL-2B-Instruct", "qwen2": "Qwen2-VL-2B-Instruct",
+                 "deepseek": "DeepSeek-VL-1.3B-Chat"}
+        entry = config["models"][names[model]]
+        if job_spec.get("phase2_query") is not None:
+            questions = json.loads(pathlib.Path(self.runtime_config["phase2_vlm_questions"]).read_text(encoding="utf-8"))
+            entry["prompt"] = next(q["prompt"] for q in questions if q["text"] == job_spec["phase2_query"])
+        # Match the worker's image reader while honoring upload EXIF normalization.
+        upload_image = pathlib.Path(job_spec["source_image_path"])
+        with Image.open(upload_image) as original:
+            normalized = ImageOps.exif_transpose(original).convert("RGB")
+            width, height = normalized.size
+            image = folder / "input.png"
+            normalized.save(image)
+        side = job_id
+        call_id = f"{side}__W"
+        worker_plan = {
+            "gt_included": False, "attempt": 1, "call_ids": [call_id],
+            "boards": [{
+                "board_id": side, "side_id": side, "family_id": job_spec["board_id"],
+                "whole_roi_png": str(image), "whole_roi_sha256": file_sha256(image),
+                "roi_w": width, "roi_h": height, "tiles": [],
+            }],
+        }
+        config["gpu_gate"] = self.runtime_config.get("gpu_gate") or {}
+        _write_json_atomic(folder / "config.json", config)
+        _write_json_atomic(folder / "input.json", worker_plan)
+        self._update_state(job_id, status="running_base_inference", stage_label="执行冻结单图纯 VLM 推理")
+        started = time.monotonic()
+        rc = self._run_subprocess_cancellable(
+            job_id=job_id,
+            cmd=[self.python_executable, "-B", str(_SCRIPTS_ROOT / "run_phase2_vlm.py"), model, str(folder)],
+            log_path=folder / "worker.log",
+            cancel_ev=cancel_ev,
+        )
+        worker_wall = time.monotonic() - started
+        if rc != 0:
+            raise RuntimeError(f"冻结 VLM 推理失败（退出码 {rc}），详见该任务运行日志。")
+        row, = load_jsonl_records(folder / f"smoke_{model}_calls.jsonl")
+        preds = []
+        for i, item in enumerate(row["parsed_items"]):
+            x1, y1, x2, y2 = item["norm_box"]
+            box = [
+                round(min(1000, max(0, v)) * axis / 1000, 3)
+                for v, axis in zip((min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)), (width, height, width, height))
+            ]
+            if box[2] > box[0] and box[3] > box[1]:
+                preds.append({"prediction_id": f"{call_id}:{i}", "bbox_xyxy": box, "label": item["label"], "score": 1.0})
+        status = row["parse_status"]
+        explicit = bool(row["explicit_empty"] and row["eos_hit"] and not row["truncated_512"])
+        format_ok = bool(explicit or preds and status == "ok" and row["eos_hit"] and not row["dropped_invalid"])
+        termination = {
+            "total_calls": 1, "normal_eos": int(row["eos_hit"]),
+            "length_limited_without_eos": int(row["truncated_512"]),
+            "syntax_or_format_incomplete_after_eos": int(not row["truncated_512"] and not format_ok),
+            "strict_schema_ok": int(format_ok), "explicit_empty": int(explicit),
+        }
+        spec = {**job_spec, "quantization": "bf16", "preset_display_name": "R109 冻结原生单图",
+                "qwen_max_pixels": 589824, "explicit_do_sample_false": True}
+        result = self._build_final_result_payload(
+            job_spec=spec, plan=plan, recon={}, kept_predictions=preds,
+            pre_verifier_candidates=None, verifier_summary=None,
+            calls_detail={"termination_v2": termination, "calls": [{
+                **row, "raw_output": row["raw_text"], "parsed_count": len(preds), "generated_tokens": row["gen_tokens"],
+                "gpu_generate_ms": row["gpu_s"] * 1000, "merged_visual_tokens": row["vis_tokens"],
+            }]},
+        )
+        result.update(phase2_path=job_spec["phase2_path"], phase2_query=job_spec.get("phase2_query"),
+                      worker_wall_seconds=worker_wall, inference_config_sha256={"prompt_sha256": row["prompt_sha256"]})
+        _write_json_atomic(self._job_dir(job_id) / "job_result.json", result)
+        self._update_state(job_id, status="completed", technical_complete=True, finished_at_epoch=time.time(),
+                           stage_label=result["outcome"]["outcome_label"], base_calls_completed=1)
+
     def _run_job_thread(self, job_id: str, cancel_ev: threading.Event) -> None:
         jdir = self.jobs_dir / job_id
         job_spec = json.loads((jdir / "job_spec.json").read_text(encoding="utf-8"))
@@ -3836,6 +3954,10 @@ class LiveDemoService:
                     verifier_calls_completed=len(verifier_rows),
                     technical_complete=True,
                 )
+                return
+
+            if job_spec.get("phase2_path"):
+                self._run_phase2_vlm(job_spec, plan, cancel_ev)
                 return
 
             if self._custom_job_runner is not None:
@@ -4961,6 +5083,7 @@ class LiveDemoService:
         target_image_id: Optional[int] = None,
         confirm_manual_mapping: bool = False,
         manual_mapping_reason: Optional[str] = None,
+        persist: bool = True,
     ) -> Dict[str, Any]:
         """Strictly validate user-supplied COCO GT identity & dimensions for post-hoc evaluation."""
         jdir = self._job_dir(job_id)
@@ -5092,31 +5215,20 @@ class LiveDemoService:
         cat_map = {int(c["id"]): str(c["name"]).lower() for c in coco_gt["categories"]}
         target_id = int(chosen_img["id"])
         gts = []
+        seen_annotations = set()
         for ann in coco_gt.get("annotations") or []:
             if int(ann["image_id"]) != target_id:
                 continue
             x, y, w, h = [float(v) for v in ann["bbox"]]
+            ann_id = int(ann["id"])
+            if ann_id in seen_annotations or not all(math.isfinite(v) for v in (x, y, w, h)) or w <= 0 or h <= 0:
+                raise DemoError("GT 含重复标注 ID 或非法边框。", status_code=400)
+            seen_annotations.add(ann_id)
             gts.append({
                 "id": int(ann["id"]),
                 "label": cat_map[int(ann["category_id"])],
                 "bbox_xyxy": [round(x, 2), round(y, 2), round(x + w, 2), round(y + h, 2)],
             })
-
-        def _assign_box_to_eval_window(
-            box_xyxy: Sequence[Any],
-            windows: Sequence[Mapping[str, Any]],
-        ) -> Optional[str]:
-            if len(box_xyxy) != 4:
-                return None
-            cx = (float(box_xyxy[0]) + float(box_xyxy[2])) / 2.0
-            cy = (float(box_xyxy[1]) + float(box_xyxy[3])) / 2.0
-            for w in windows:
-                wx1, wy1, wx2, wy2 = w["bbox_xyxy"]
-                in_x = (wx1 <= cx < wx2) or (wx2 >= float(orig_w) and cx == wx2)
-                in_y = (wy1 <= cy < wy2) or (wy2 >= float(orig_h) and cy == wy2)
-                if in_x and in_y:
-                    return str(w["window_id"])
-            return None
 
         has_top_scope = "eval_scope" in coco_gt
         has_img_scope = "eval_scope" in chosen_img
@@ -5187,7 +5299,7 @@ class LiveDemoService:
 
             out_of_win_gts = [
                 g["id"] for g in gts
-                if _assign_box_to_eval_window(g["bbox_xyxy"], eval_windows) is None
+                if _assign_box_to_eval_window(g["bbox_xyxy"], eval_windows, orig_w, orig_h) is None
             ]
             if out_of_win_gts:
                 raise DemoError(
@@ -5196,14 +5308,20 @@ class LiveDemoService:
                     details={"out_of_window_gt_ids": out_of_win_gts[:20]},
                 )
 
+            for gt in gts:
+                gt["eval_window_id"] = _assign_box_to_eval_window(
+                    gt["bbox_xyxy"], eval_windows, orig_w, orig_h
+                )
+
         def _filter_to_eval_windows(items: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
             if not is_partial_windows:
                 return [dict(it) for it in items]
             out_items: List[Dict[str, Any]] = []
             for it in items:
                 pb = it.get("bbox_xyxy") or it.get("orig_pred_bbox_xyxy") or []
-                if _assign_box_to_eval_window(pb, eval_windows) is not None:
-                    out_items.append(dict(it))
+                window = _assign_box_to_eval_window(pb, eval_windows, orig_w, orig_h)
+                if window is not None:
+                    out_items.append({**it, "eval_window_id": window})
             return out_items
 
         eval_preds = _filter_to_eval_windows(res["predictions"])
@@ -5297,7 +5415,8 @@ class LiveDemoService:
         }
         res["gt_loaded"] = True
         res["post_hoc_eval"] = eval_bundle
-        _write_json_atomic(jdir / "job_result.json", res)
+        if persist:
+            _write_json_atomic(jdir / "job_result.json", res)
         return res
 
     def execute_composite_query(
@@ -5310,7 +5429,7 @@ class LiveDemoService:
         jdir = self._job_dir(job_id)
         res = self.get_job_result(job_id)
         mode = str(res.get("mode") or "")
-        if mode not in ("COMPOSITE_YOLO", "COMPOSITE_YOLO_QWEN3"):
+        if mode not in ("COMPOSITE_YOLO", "COMPOSITE_YOLO_QWEN3") and res.get("phase2_path") != "V":
             raise DemoError(
                 f"任务 {job_id} 模式为 {mode!r}，仅支持在复合检测任务 (COMPOSITE_YOLO / COMPOSITE_YOLO_QWEN3) 上执行复合自然语言与区域查询。",
                 status_code=400,
@@ -5396,6 +5515,7 @@ class LiveDemoService:
             target_image_id=target_image_id,
             confirm_manual_mapping=confirm_manual_mapping,
             manual_mapping_reason=manual_mapping_reason,
+            persist=False,
         )
         phe = full_eval_res["post_hoc_eval"]
         all_gts = list(phe["gts"])
@@ -5408,12 +5528,36 @@ class LiveDemoService:
             if str(g["label"]).lower() in target_set
             and box_in_composite_region(g["bbox_xyxy"], orig_wh=orig_wh, region_mode=region_mode)[0]
         ]
-        matched = _match_preds_with_gt(scoped_gts, q_doc["predictions"], iou_thresh=0.50)
+        scoped_preds = []
+        windows = phe["eval_windows"]
+        outside = 0
+        for prediction in q_doc["predictions"]:
+            if prediction["label"] not in target_set or not box_in_composite_region(
+                prediction["bbox_xyxy"], orig_wh=orig_wh, region_mode=region_mode
+            )[0]:
+                continue
+            if windows:
+                window = _assign_box_to_eval_window(prediction["bbox_xyxy"], windows, *orig_wh)
+                if window is None:
+                    outside += 1
+                    continue
+                prediction = {**prediction, "eval_window_id": window}
+            scoped_preds.append(prediction)
+        matched = _match_preds_with_gt(scoped_gts, scoped_preds, iou_thresh=0.50)
         m = matched["metrics"]
         gt_cnt = len(scoped_gts)
-        pred_cnt = len(q_doc["predictions"])
+        pred_cnt = len(scoped_preds)
         q_eval = {
             "gt_evaluated": True,
+            "eval_scope": phe["eval_scope"],
+            "eval_windows": windows,
+            "whole_board_f1_valid": False,
+            "outside_eval_windows": outside,
+            "unscored_query_predictions": len(q_doc["predictions"]),
+            "source_image_sha256": phe["source_image_sha256"],
+            "gt_sha256": hashlib.sha256(
+                json.dumps(coco_gt, sort_keys=True, ensure_ascii=False).encode("utf-8")
+            ).hexdigest(),
             "coco_image_id": phe["coco_image_id"],
             "image_identity_verified": phe["image_identity_verified"],
             "target_classes": sorted(target_set),
@@ -6067,6 +6211,7 @@ class LiveDemoService:
             "model_keys": seen_models,
             "include_qwen3_b_other": bool(addon_job_id),
             "status": overall_st,
+            "comparison_execution": "existing_jobs",
             "cancel_requested": False,
             "created_at": _now_iso(),
             "started_at_epoch": time.time(),
@@ -6216,6 +6361,9 @@ class LiveDemoService:
             "cancel_requested": bool(doc.get("cancel_requested")),
             "created_at": doc["created_at"],
             "wall_elapsed_seconds": wall_s,
+            "comparison_execution": doc.get("comparison_execution") or (
+                "existing_jobs" if "preset" not in doc and wall_s == 0.0 else "serial_run"
+            ),
             "sum_job_elapsed_seconds": round(total_elapsed, 1),
             "class_cn_names": dict(CLASS_CN_NAMES),
             "gt_free_notice": (

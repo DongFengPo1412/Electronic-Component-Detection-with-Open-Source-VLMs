@@ -1008,14 +1008,22 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
                 "error_message": f"查询目标超出 FICS-PCB 六类标准词表：{scope_name}（不会将 LED/connector 并入二极管或其他类别）。",
                 "raw_query": cleaned,
             }
-    for pat in _NEGATION_PHRASES:
-        if re.search(pat, low):
-            return {
-                "ok": False,
-                "error_code": "exclusion_unsupported",
-                "error_message": "暂不支持否定/排除类表达（如“除了/不要”），请直接指定要查找的类别与区域。",
-                "raw_query": cleaned,
-            }
+    exclusion = re.fullmatch(r"除(.+?)外的所有(?:元)?器件(?:都找出来)?(?:并(?:分别)?计数)?", low)
+    if exclusion is None:
+        exclusion = re.fullmatch(r"所有(?:元)?器件但不要(.+?)(?:并(?:分别)?计数)?", low)
+    excluded = {
+        cls for cls, patterns in _CLASS_PATTERNS
+        if exclusion and any(re.fullmatch(pat, exclusion.group(1)) for pat in patterns)
+    }
+    if (exclusion and len(excluded) != 1) or (
+        not exclusion and any(re.search(pat, low) for pat in _NEGATION_PHRASES)
+    ):
+        return {
+            "ok": False,
+            "error_code": "exclusion_unsupported",
+            "error_message": "排除查询请使用“除电阻外的所有器件”格式，并指定一种六类器件。",
+            "raw_query": cleaned,
+        }
     for pat in _UNSUPPORTED_COMPOSITE_REGION_PATTERNS:
         if re.search(pat, low):
             return {
@@ -1049,7 +1057,9 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
 
     wants_all = any(re.search(p, low) for p in _ALL_CLASSES_PHRASES)
     matched_classes = [cls for cls, pats in _CLASS_PATTERNS if any(re.search(p, low) for p in pats)]
-    if wants_all or (region_mode != "unconstrained" and not matched_classes and any(w in low for w in ("器件", "元器件", "元件", "component", "统计", "全部", "所有"))):
+    if excluded:
+        target_classes = [cls for cls in FICS_SIX_CLASSES if cls not in excluded]
+    elif wants_all or (region_mode != "unconstrained" and not matched_classes and any(w in low for w in ("器件", "元器件", "元件", "component", "统计", "全部", "所有"))):
         target_classes = list(FICS_SIX_CLASSES)
     elif matched_classes:
         target_classes = matched_classes
@@ -1141,7 +1151,7 @@ def execute_composite_query(
             continue
         cp = dict(item)
         cp["center_xy"] = [center["cx"], center["cy"]]
-        cp["detector_source"] = str(cp.get("detector_source") or "yolo11n")
+        cp["detector_source"] = str(cp.get("detector_source") or ("vlm" if base_job_mode == "W" else "yolo11n"))
         cp["vlm_intervened"] = bool(cp.get("vlm_intervened", False))
         cp["box_source"] = str(cp.get("box_source") or ("r15_official_025" if cp["detector_source"] == "yolo11n" else cp["detector_source"]))
         cp["is_low_conf_supplement"] = bool(cp.get("is_low_conf_supplement", False))
@@ -1183,7 +1193,10 @@ def execute_composite_query(
         "bottom_half": f"原图坐标系下半边：框中心 cy >= {orig_h / 2.0:.1f} px (原图高 {orig_h} px)",
     }[region_mode]
 
-    if str(base_job_mode) == "COMPOSITE_YOLO_QWEN3":
+    if base_job_mode == "W":
+        exec_path = "filter_vlm_predictions"
+        exec_label = "筛选已生成的纯 VLM 预测（0 GPU）"
+    elif str(base_job_mode) == "COMPOSITE_YOLO_QWEN3":
         exec_path = "composite_with_qwen3_bounded_verify"
         exec_label = "筛选已生成的检测结果（YOLO11n + Qwen3 有限难样本核验后结果 · CPU 筛选，本次查询不新增 GPU 调用）"
     else:
@@ -1200,7 +1213,7 @@ def execute_composite_query(
         "gpu_called_for_query": False,
         "base_job_mode": str(base_job_mode),
         "base_job_vlm_calls_count": int(vlm_calls_count),
-        "detector_preset": str(detector_preset or "wacv_yolo11n"),
+        "detector_preset": None if base_job_mode == "W" else str(detector_preset or "wacv_yolo11n"),
         "yolo_weights_sha256": yolo_weights_sha256,
         "model_participation": {
             "stage1_detector_preset": str(detector_preset or "wacv_yolo11n"),
