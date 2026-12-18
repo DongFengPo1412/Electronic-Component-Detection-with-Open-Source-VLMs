@@ -11,7 +11,16 @@
   const CLS_COLOR = Object.fromEntries(CLS_META.map(c => [c.key, c.color]));
   const CLS_CN = Object.fromEntries(CLS_META.map(c => [c.key, c.cn]));
 
+  const terminalStatuses = new Set([
+    "completed", "failed", "cancelled", "canceled", "incomplete",
+    "partial_completed", "partial_cancelled", "partial_canceled",
+  ]);
   const STATE = {
+    uploadSeq: 0,
+    previewSeq: 0,
+    liveGtSeq: 0,
+    submittingJob: false,
+    submittingComparison: false,
     upload: null,
     method: "composite",
     activeJobId: null,
@@ -92,6 +101,7 @@
 
   function clearStaleResults() {
     if (STATE.pollTimer) { clearTimeout(STATE.pollTimer); STATE.pollTimer = null; }
+    STATE.liveGtSeq += 1;
     STATE.activeJobId = null;
     STATE.activeJobStatus = null;
     STATE.activeResult = null;
@@ -236,6 +246,8 @@
   }
 
   function loadPreviewImage(uploadId, roi) {
+    if (STATE.upload?.upload_id !== uploadId) return;
+    const previewSeq = ++STATE.previewSeq;
     const img = $("liveImg");
     const srcMode = STATE.coordView === "roi" ? "roi" : "orig";
     const targetW = STATE.coordView === "roi" && roi ? Number(roi.width) : Number(STATE.upload.orig_wh[0]);
@@ -249,6 +261,7 @@
     img.style.width = `${previewW}px`;
     img.style.height = `${previewH}px`;
     img.onload = () => {
+      if (previewSeq !== STATE.previewSeq || STATE.upload?.upload_id !== uploadId || !img.naturalWidth) return;
       $("canvasEmptyMsg").style.display = "none";
       fitCanvasToWindow();
       renderOverlay();
@@ -258,7 +271,23 @@
 
   async function handleFileUpload(file) {
     if (!file) return;
+    const uploadSeq = ++STATE.uploadSeq;
+    STATE.previewSeq += 1;
+    STATE.upload = null;
+    $("liveImg").removeAttribute("src");
+    $("canvasEmptyMsg").style.display = "";
+    for (const id of ["btnRunPrimary", "btnStartCompositeJob", "btnStartSingleJob",
+      "btnStartInstructionJob", "btnStartExpSpatialJob", "btnRunThreeCompare", "btnExportCmpJson"]) {
+      $(id).disabled = true;
+    }
     clearStaleResults();
+    if (STATE.cmpPollTimer) clearTimeout(STATE.cmpPollTimer);
+    STATE.activeCmpId = null;
+    STATE.activeCmpData = null;
+    STATE.cmpSlotResults = {};
+    STATE.cmpGtScores = {};
+    STATE.cmpGtErrors = {};
+    $("cmpColumns").replaceChildren();
     STATE.cmpLoadSeq += 1;
     STATE.cmpGtEvalSeq += 1;
     $("uploadErrBox").style.display = "none";
@@ -269,6 +298,7 @@
         headers: { "X-Filename": encodeURIComponent(file.name) },
         body: file,
       });
+      if (uploadSeq !== STATE.uploadSeq) return;
       STATE.upload = up;
       const roi = up.roi || {
         width: up.roi_width,
@@ -290,6 +320,7 @@
       $("cmpUploadInfo").textContent = `当前对比图像：${up.safe_filename} (${up.orig_wh[0]}×${up.orig_wh[1]})`;
       loadPreviewImage(up.upload_id, roi);
     } catch (err) {
+      if (uploadSeq !== STATE.uploadSeq) return;
       $("uploadErrBox").textContent = `上传失败：${err.message}`;
       $("uploadErrBox").style.display = "block";
       $("dropZoneSub").textContent = "支持 PNG / JPG / TIFF，点击或拖拽上传";
@@ -314,7 +345,7 @@
     } else if (status === "failed") {
       badge.className = "badge b-err";
       badge.textContent = `失败：${st.error_message || "运行异常"}`;
-    } else if (status === "canceled") {
+    } else if (["cancelled", "canceled"].includes(status)) {
       badge.className = "badge b-warn";
       badge.textContent = "已取消";
     } else {
@@ -374,6 +405,7 @@
     const file = $("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0];
     const jid = STATE.activeJobId;
     if (!file || !jid) return;
+    const evalSeq = ++STATE.liveGtSeq;
     $("liveGtStatus").textContent = "正在对齐 COCO GT 计算 IoU50 指标（0 GPU）…";
     $("liveGtStatus").style.color = "var(--muted)";
     try {
@@ -383,14 +415,14 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ coco_gt: coco }),
       });
-      if (STATE.activeJobId !== jid) return;
+      if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       STATE.activeResult = ev;
       STATE.liveCoco = coco;
       $("queryScopeScore").hidden = true;
       renderLiveGtResult(ev.post_hoc_eval);
       if (STATE.activeQuery) await scoreActiveQuery(STATE.activeQuery, coco);
     } catch (err) {
-      if (STATE.activeJobId !== jid) return;
+      if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       const hasValidPrev = Boolean(STATE.activeResult && unwrapPostHocEval(STATE.activeResult.post_hoc_eval));
       $("liveGtStatus").textContent = `标注评分失败：${err.message}` + (hasValidPrev ? "（已保留上一次有效评分）" : "");
       $("liveGtStatus").style.color = "var(--err)";
@@ -430,6 +462,8 @@
       elapsed_seconds: res.elapsed_seconds,
       class_counts: counts,
       truncation_or_empty: res.outcome || null,
+      phase2_assessment: res.phase2_assessment || null,
+      raw_text: res.phase2_path ? (res.calls?.[0]?.raw_text ?? null) : undefined,
     }, null, 2);
 
     const outcome = res.outcome || {};
@@ -442,7 +476,11 @@
       badge.textContent = "解析失败（输出格式不合规）";
     } else if (preds.length === 0) {
       badge.className = "badge b-warn";
-      badge.textContent = "模型显式空 []";
+      badge.textContent = res.termination_v2?.explicit_empty ? "模型显式空 []" : "没有有效预测框";
+    }
+    if (res.phase2_assessment) {
+      $("predCountLabel").textContent = res.phase2_assessment.count_complete
+        ? "预测数量，需复核" : "可解析预测框数（回答不完整或无效）";
     }
     loadPreviewImage(res.upload_id, res.roi);
   }
@@ -459,19 +497,24 @@
         refreshHistoryLists();
         return;
       }
-      if (st.status === "failed" || st.status === "canceled") {
+      if (terminalStatuses.has(st.status)) {
         refreshHistoryLists();
         return;
       }
       STATE.pollTimer = setTimeout(() => pollJob(jobId), 1200);
     } catch (err) {
+      if (STATE.activeJobId !== jobId) return;
       $("statusStateBadge").className = "badge b-err";
       $("statusStateBadge").textContent = `状态查询失败：${err.message}`;
     }
   }
 
   async function startJob(endpoint, payload) {
-    if (!STATE.upload) return;
+    if (!STATE.upload || STATE.submittingJob || (
+      STATE.activeJobId && !terminalStatuses.has(STATE.activeJobStatus?.status)
+    )) return;
+    const uploadSeq = STATE.uploadSeq;
+    STATE.submittingJob = true;
     clearStaleResults();
     try {
       const sub = await apiJson(endpoint, {
@@ -479,6 +522,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (STATE.uploadSeq !== uploadSeq || STATE.upload?.upload_id !== payload.upload_id) return;
       STATE.activeJobId = sub.job_id;
       updateJobStatusUI({ status: "queued", stage_label: "已提交任务，等待执行…", base_calls_planned: 1, base_calls_completed: 0 });
       pollJob(sub.job_id);
@@ -486,6 +530,8 @@
       $("detectStatusBox").style.display = "block";
       $("statusStateBadge").className = "badge b-err";
       $("statusStateBadge").textContent = `提交失败：${err.message}`;
+    } finally {
+      STATE.submittingJob = false;
     }
   }
 
@@ -539,6 +585,10 @@
       box.textContent = cnt === 0
         ? `当前查询 0 框（整板预测共 ${wholeCnt} 框）｜机制：${q.execution_path_label || "筛选已生成的检测结果（0 GPU）"}`
         : `当前查询 ${cnt} 框（区域外排除 ${q.class_matched_excluded_by_region || 0}；整板预测共 ${wholeCnt} 框）｜${q.execution_path_label || "筛选已生成的检测结果（0 GPU）"}`;
+      if (q.count_complete === false) {
+        box.className = "notice n-warn";
+        box.textContent += "｜基础模型输出不完整或无效，筛选数量需复核";
+      }
       box.style.display = "block";
       renderOverlay();
       if (STATE.liveCoco) await scoreActiveQuery(q, STATE.liveCoco);
@@ -866,10 +916,15 @@
       expBtn.disabled = !(qStatus === "completed" && slot.job_id);
       expBtn.onclick = () => { if (slot.job_id) window.location.href = `/api/jobs/${encodeURIComponent(slot.job_id)}/export/json`; };
       actRow.appendChild(expBtn);
+      if (slot.phase2_path === "V" && !expBtn.disabled) {
+        const filterBtn = el("button", {type: "button", className: "btn-sm f-v-open"}, "使用该列筛选");
+        filterBtn.onclick = () => loadExistingJob(slot.job_id);
+        actRow.appendChild(filterBtn);
+      }
       col.appendChild(actRow);
 
       const rawDrawer = el("details", { className: "drawer" });
-      rawDrawer.appendChild(el("summary", {}, "原始调用与输出"));
+      rawDrawer.appendChild(el("summary", {}, "原始输出预览（最多 500 字，完整原文见 JSON）"));
       const jobRes = STATE.cmpSlotResults[mk];
       const rawPre = el("pre", { style: "font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto;margin:6px 0 0;" });
       if (jobRes && Array.isArray(jobRes.calls) && jobRes.calls.length) {
@@ -893,7 +948,10 @@
   }
 
   async function startThreeModelCompare() {
-    if (!STATE.upload) return;
+    if (!STATE.upload || STATE.submittingComparison || (
+      STATE.activeCmpId && !terminalStatuses.has(STATE.activeCmpData?.status)
+    )) return;
+    STATE.submittingComparison = true;
     if (STATE.cmpPollTimer) { clearTimeout(STATE.cmpPollTimer); STATE.cmpPollTimer = null; }
     const loadSeq = ++STATE.cmpLoadSeq;
     STATE.cmpGtEvalSeq += 1;
@@ -919,6 +977,8 @@
       pollComparison(sub.comparison_id, loadSeq);
     } catch (err) {
       $("cmpStatusNote").textContent = `对比启动失败：${err.message}`;
+    } finally {
+      STATE.submittingComparison = false;
     }
   }
 
@@ -930,7 +990,7 @@
       STATE.activeCmpData = cmp;
       extractPersistedGtScoresFromCmp(cmp);
       renderComparisonColumns(cmp);
-      if (cmp.status === "completed" || cmp.status === "failed" || cmp.status === "canceled") {
+      if (terminalStatuses.has(cmp.status)) {
         $("btnExportCmpJson").disabled = false;
         await hydrateCmpSlotResults(cmp, seq);
         refreshHistoryLists();
@@ -1101,7 +1161,10 @@
       preset: ($("livePreset") || $("selModelPreset")).value,
     });
     $("btnStartInstructionJob").onclick = async () => {
+      const upload = STATE.upload;
+      if (!upload) return;
       const defaults = await apiJson("/api/config");
+      if (STATE.upload !== upload) return;
       if (defaults.phase2_frozen_vlm) {
         return startJob("/api/jobs", {
           upload_id: STATE.upload.upload_id,
@@ -1237,12 +1300,19 @@
       };
     });
 
-    $("btnLoadRecentJob").onclick = async () => {
-      const jid = $("selRecentJob").value;
+    $("btnLoadRecentJob").onclick = () => loadExistingJob($("selRecentJob").value);
+    $("btnLoadRecentCmp").onclick = loadRecentComparison;
+    $("btnLoadResearchBoard").onclick = loadSelectedResearchBoard;
+  }
+
+  async function loadExistingJob(jid) {
       if (!jid) return;
+      const seq = ++STATE.uploadSeq;
+      clearStaleResults();
       try {
         const res = await apiJson(`/api/jobs/${encodeURIComponent(jid)}/result`);
         const up = await apiJson(`/api/uploads/${encodeURIComponent(res.upload_id)}`);
+        if (seq !== STATE.uploadSeq) return;
         STATE.upload = up;
         STATE.activeJobId = jid;
         $("dropZone").classList.add("dropzone-compact");
@@ -1254,10 +1324,13 @@
         updateJobStatusUI({ status: "completed", stage_label: "历史任务已读回（0 新增 GPU）", elapsed_seconds: res.elapsed_seconds });
         applyCompletedResult(res);
       } catch (err) {
-        alert(`载入任务失败：${err.message}`);
+        if (seq !== STATE.uploadSeq) return;
+        $("uploadErrBox").textContent = `载入任务失败：${err.message}`;
+        $("uploadErrBox").style.display = "block";
       }
-    };
-    $("btnLoadRecentCmp").onclick = async () => {
+  }
+
+  async function loadRecentComparison() {
       const cid = $("selRecentCmp").value;
       if (!cid) return;
       if (STATE.cmpPollTimer) { clearTimeout(STATE.cmpPollTimer); STATE.cmpPollTimer = null; }
@@ -1277,7 +1350,7 @@
         updateCmpGtStatusBanner(cmp, { restored: true });
         renderComparisonColumns(cmp);
         $("btnExportCmpJson").disabled = false;
-        if (cmp.status === "completed" || cmp.status === "failed" || cmp.status === "canceled") {
+        if (terminalStatuses.has(cmp.status)) {
           await hydrateCmpSlotResults(cmp, loadSeq);
         } else {
           pollComparison(cid, loadSeq);
@@ -1286,13 +1359,29 @@
         if (loadSeq !== STATE.cmpLoadSeq) return;
         $("cmpStatusNote").textContent = `载入对比失败：${err.message}`;
       }
-    };
-    $("btnLoadResearchBoard").onclick = loadSelectedResearchBoard;
+  }
+
+  async function showFrozenQuestions() {
+    try {
+      const config = await apiJson("/api/config");
+      if (!config.phase2_frozen_vlm) return;
+      const list = el("datalist", { id: "phase2Questions" });
+      for (const question of config.phase2_g_questions || []) {
+        list.appendChild(el("option", { value: question.text }, question.id));
+      }
+      const input = $("inpLangInstruction");
+      input.setAttribute("list", list.id);
+      input.insertAdjacentElement("afterend", list);
+      $("btnStartInstructionJob").textContent = "Qwen3 按冻结指令重推";
+    } catch (error) {
+      $("btnStartInstructionJob").title = error.message;
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     wireEvents();
     setMethod("composite");
+    showFrozenQuestions();
     renderClassCounts({});
     refreshHistoryLists();
   });

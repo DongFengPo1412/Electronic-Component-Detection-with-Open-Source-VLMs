@@ -85,6 +85,9 @@ DEFAULT_FICS_R15_WEIGHTS_PATH = r"C:\Users\Liu\.codex\artifacts\pcb-detection-it
 DEFAULT_FICS_R15_WEIGHTS_SHA256 = "4d92fd1d8093ea7498c13b3aac6dd5a6e5c21b9965b96667270883aed571009e"
 DEFAULT_ULTRALYTICS_OVERLAY_DIR = r"C:\Users\Liu\.codex\cache\tasks\pcb-train-prep-20261104\dependency-overlay"
 SUPPORTED_IMAGE_SUFFIXES: Tuple[str, ...] = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp")
+from pcb_vlm.evaluation.phase2_application import apply_assessment
+
+
 TERMINAL_JOB_STATUSES: Tuple[str, ...] = ("completed", "failed", "cancelled", "incomplete")
 MAX_UPLOAD_BYTES: int = 256 * 1024 * 1024
 MIN_IMAGE_DIM: int = 32
@@ -730,6 +733,8 @@ def _match_preds_with_gt(
 
     preds_by_cat: Dict[Tuple[str, str], List[Tuple[int, Dict[str, Any]]]] = {}
     for pi, p in enumerate(preds):
+        if p.get("phase2_unauthorized"):
+            continue
         cat = str(p["label"]).strip().lower()
         score = float(p.get("score", 1.0)) if p.get("score") is not None else 1.0
         preds_by_cat.setdefault((cat, p.get("eval_window_id", "")), []).append(
@@ -1655,7 +1660,15 @@ class LiveDemoService:
                 "ic_conf_threshold": ic_thr,
                 "available": bool(ic_path_str and pathlib.Path(ic_path_str).is_file()),
             })
+        question_path = self.runtime_config.get("phase2_vlm_questions")
+        phase2_questions = []
+        if question_path and pathlib.Path(question_path).is_file():
+            phase2_questions = [
+                {"id": item["id"], "text": item["text"]}
+                for item in json.loads(pathlib.Path(question_path).read_text(encoding="utf-8"))
+            ]
         return {
+            "phase2_g_questions": phase2_questions,
             "phase2_frozen_vlm": bool(self.runtime_config.get("phase2_vlm_protocol")),
             "single_model_defense": {
                 "model_key": def_model,
@@ -3590,9 +3603,11 @@ class LiveDemoService:
         names = {"qwen3": "Qwen3-VL-2B-Instruct", "qwen2": "Qwen2-VL-2B-Instruct",
                  "deepseek": "DeepSeek-VL-1.3B-Chat"}
         entry = config["models"][names[model]]
+        question = None
         if job_spec.get("phase2_query") is not None:
             questions = json.loads(pathlib.Path(self.runtime_config["phase2_vlm_questions"]).read_text(encoding="utf-8"))
-            entry["prompt"] = next(q["prompt"] for q in questions if q["text"] == job_spec["phase2_query"])
+            question = next(q for q in questions if q["text"] == job_spec["phase2_query"])
+            entry["prompt"] = question["prompt"]
         # Match the worker's image reader while honoring upload EXIF normalization.
         upload_image = pathlib.Path(job_spec["source_image_path"])
         with Image.open(upload_image) as original:
@@ -3655,6 +3670,9 @@ class LiveDemoService:
         )
         result.update(phase2_path=job_spec["phase2_path"], phase2_query=job_spec.get("phase2_query"),
                       worker_wall_seconds=worker_wall, inference_config_sha256={"prompt_sha256": row["prompt_sha256"]})
+        if question is not None:
+            result["phase2_scope"] = {key: question[key] for key in ("id", "labels", "region")}
+        apply_assessment(result)
         _write_json_atomic(self._job_dir(job_id) / "job_result.json", result)
         self._update_state(job_id, status="completed", technical_complete=True, finished_at_epoch=time.time(),
                            stage_label=result["outcome"]["outcome_label"], base_calls_completed=1)
@@ -5073,7 +5091,30 @@ class LiveDemoService:
                 f"任务 {job_id} 尚未生成最终结果（当前状态：{st['status']}）。",
                 status_code=409 if st["status"] in ("queued", "running_base_inference", "preparing_verifier", "running_verifier") else 404,
             )
-        return json.loads(res_p.read_text(encoding="utf-8"))
+        result = apply_assessment(json.loads(res_p.read_text(encoding="utf-8")))
+        old_eval = result.get("post_hoc_eval")
+        if result.get("phase2_path") == "G" and old_eval and not old_eval.get("phase2_scope"):
+            result["legacy_post_hoc_eval"] = result.pop("post_hoc_eval")
+            result["gt_loaded"] = False
+        return result
+
+    def _phase2_query_scope(self, result: Mapping[str, Any]) -> Dict[str, Any]:
+        scope = result.get("phase2_scope")
+        path = self.runtime_config.get("phase2_vlm_questions")
+        if scope is None and path:
+            questions = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+            for entry in questions:
+                prompt_sha = hashlib.sha256(entry["prompt"].encode("utf-8")).hexdigest()
+                if entry["text"] == result.get("phase2_query") and prompt_sha == (
+                    result.get("inference_config_sha256") or {}
+                ).get("prompt_sha256"):
+                    scope = {key: entry[key] for key in ("id", "labels", "region")}
+                    break
+        if (not isinstance(scope, Mapping) or not scope.get("labels")
+            or not set(scope["labels"]) <= set(FICS_SIX_CLASSES)
+            or scope.get("region") not in ("unconstrained", "left_half", "right_half", "top_half", "bottom_half")):
+            raise DemoError("缺少可核验的冻结指令范围，无法评分。", status_code=400)
+        return dict(scope)
 
     def evaluate_job_with_coco(
         self,
@@ -5331,6 +5372,22 @@ class LiveDemoService:
             else None
         )
 
+        phase2_scope = None
+        if res.get("phase2_path") == "G":
+            phase2_scope = self._phase2_query_scope(res)
+            def within_query(item: Mapping[str, Any]) -> bool:
+                return item["label"] in phase2_scope["labels"] and box_in_composite_region(
+                    item["bbox_xyxy"], orig_wh=(orig_w, orig_h), region_mode=phase2_scope["region"]
+                )[0]
+
+            gts = [gt for gt in gts if within_query(gt)]
+            eval_preds = [{**pred, "phase2_unauthorized": not within_query(pred)} for pred in eval_preds]
+            unauthorized = [pred.get("prediction_id") for pred in eval_preds if pred["phase2_unauthorized"]]
+            phase2_scope.update(
+                unauthorized_prediction_ids=unauthorized,
+                count_complete=bool(res["phase2_assessment"]["count_complete"] and not unauthorized),
+            )
+
         if res.get("mode") == "YOLO_T_LOC":
             kept_eval = _match_preds_with_gt_class_agnostic(gts, eval_preds, iou_thresh=0.50)
             aux_eval_25 = _match_preds_with_gt_class_agnostic(gts, eval_preds, iou_thresh=0.25)
@@ -5349,7 +5406,9 @@ class LiveDemoService:
         class_agnostic_eval = (
             kept_eval["metrics"]
             if res.get("mode") == "YOLO_T_LOC"
-            else _match_preds_with_gt_class_agnostic(gts, eval_preds, iou_thresh=0.50)["metrics"]
+            else _match_preds_with_gt_class_agnostic(
+                gts, [pred for pred in eval_preds if not pred.get("phase2_unauthorized")], iou_thresh=0.50
+            )["metrics"]
         )
         single_class_eval: Optional[Dict[str, Any]] = None
         if isinstance(res.get("instruction_spec"), Mapping) and res["instruction_spec"].get("target_class"):
@@ -5381,11 +5440,17 @@ class LiveDemoService:
         eval_bundle = {
             "gt_evaluated": True,
             "eval_scope": "partial_windows" if is_partial_windows else "full_image",
-            "whole_board_f1_valid": not is_partial_windows,
+            "whole_board_f1_valid": not is_partial_windows and phase2_scope is None,
+            "phase2_scope": phase2_scope,
+            "gt_sha256": hashlib.sha256(
+                json.dumps(coco_gt, sort_keys=True, ensure_ascii=False).encode("utf-8")
+            ).hexdigest(),
             "eval_windows": eval_windows if is_partial_windows else None,
             "window_attribution_rule": "box_center_half_open_with_image_edge_closure_unique_window" if is_partial_windows else None,
             "scope_notice": (
-                f"局部已核窗口评分（{len(eval_windows)} 个窗口 / {len(gts)} GT），不产生整板 F1"
+                f"独立指令评分（{phase2_scope['id']}，{len(gts)} GT，非整板 F1）"
+                if phase2_scope is not None
+                else f"局部已核窗口评分（{len(eval_windows)} 个窗口 / {len(gts)} GT），不产生整板 F1"
                 if is_partial_windows
                 else f"整图标注评分（{len(gts)} GT）"
             ),
@@ -5405,7 +5470,10 @@ class LiveDemoService:
                 "coco_file_name": chosen_img.get("file_name"),
             },
             "iou_threshold": 0.50,
-            "metrics": kept_eval["metrics"],
+            "metrics": {
+                **kept_eval["metrics"],
+                "precision": kept_eval["metrics"]["precision"] if eval_preds else None,
+            },
             "class_agnostic_eval": class_agnostic_eval,
             "single_class_eval": single_class_eval,
             "gts": kept_eval["gts"],
@@ -5456,6 +5524,20 @@ class LiveDemoService:
                 status_code=400,
                 details=q_res,
             )
+        base_assessment = res.get("phase2_assessment")
+        if res.get("phase2_path") == "V":
+            q_res.update(
+                detector_preset=None,
+                yolo_weights_sha256=None,
+                execution_path_label="F-V 筛选已有单图 VLM 预测（本次 0 GPU）",
+                base_job_vlm_calls_count=len(res.get("calls") or []),
+                model_participation={
+                    "base_model": res["model_key"], "base_model_calls": len(res.get("calls") or []),
+                    "filter_model_calls": 0,
+                },
+                phase2_base_assessment=base_assessment,
+                count_complete=bool(base_assessment and base_assessment["count_complete"]),
+            )
         q_doc = {
             **q_res,
             "job_id": job_id,
@@ -5480,7 +5562,13 @@ class LiveDemoService:
         qp = jdir / "composite_queries" / f"{query_id}.json"
         if not qp.is_file():
             raise DemoError(f"复合查询记录不存在：{query_id!r}", status_code=404)
-        return json.loads(qp.read_text(encoding="utf-8"))
+        query = json.loads(qp.read_text(encoding="utf-8"))
+        if query.get("post_hoc_query_eval"):
+            current = self.get_job_result(job_id).get("post_hoc_eval") or {}
+            if query["post_hoc_query_eval"].get("gt_sha256") != current.get("gt_sha256") or not current.get("gt_sha256"):
+                query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
+                query["gt_loaded"] = False
+        return query
 
     def export_composite_query_overlay(self, *, job_id: str, query_id: str) -> Tuple[bytes, str, str]:
         q_doc = self.get_composite_query(job_id=job_id, query_id=query_id)
@@ -5569,7 +5657,8 @@ class LiveDemoService:
             "tp": int(m["tp"]),
             "fp": int(m["fp"]),
             "fn": int(m["fn"]),
-            "precision": m["precision"],
+            "precision": m["precision"] if pred_cnt else None,
+            "count_complete": bool(q_doc.get("count_complete", True)),
             "recall": m["recall"],
             "recall_display": "N/A (GT=0)" if gt_cnt == 0 else m["recall_display"],
             "f1": m["f1"],
@@ -5635,7 +5724,15 @@ class LiveDemoService:
                 preds = res["pre_verifier_candidates"]
                 rejected: List[Mapping[str, Any]] = []
             elif res.get("post_hoc_eval"):
-                preds = res["post_hoc_eval"]["predictions_matched"]
+                scored = res["post_hoc_eval"]["predictions_matched"]
+                if res.get("phase2_path") or res.get("post_hoc_eval", {}).get("eval_scope") == "partial_windows":
+                    # Retain displayed boxes outside annotated windows, with no match classification.
+                    indexed = {item.get("prediction_id") or item.get("post_nms_id"): item for item in scored
+                               if item.get("prediction_id") or item.get("post_nms_id")}
+                    preds = [indexed.get(item.get("prediction_id") or item.get("post_nms_id"), item)
+                             for item in res["predictions"]]
+                else:
+                    preds = scored
                 rejected = [c for c in (res.get("pre_verifier_candidates") or []) if not c.get("kept")]
             else:
                 preds = res["predictions"]
@@ -6294,6 +6391,9 @@ class LiveDemoService:
                 total_elapsed += float(st.get("elapsed_seconds") or 0.0)
                 if st["status"] == "completed" and st["has_result"]:
                     res = self.get_job_result(jid)
+                    slot_out["outcome"] = res.get("outcome") or slot_out["outcome"]
+                    slot_out["phase2_assessment"] = res.get("phase2_assessment")
+                    slot_out["phase2_path"] = res.get("phase2_path")
                     slot_out["preset"] = res.get("preset", s.get("preset", "baseline"))
                     slot_out["preset_display_name"] = res.get("preset_display_name", s.get("preset_display_name"))
                     slot_out["coordinate_protocol"] = res.get("coordinate_protocol", s.get("coordinate_protocol", "xyxy_norm1000"))
