@@ -21,8 +21,9 @@
     liveGtSeq: 0,
     submittingJob: false,
     submittingComparison: false,
-    uncertainJob: false,
-    uncertainComparison: false,
+    uncertainJob: new Map(),
+    uncertainComparison: new Map(),
+    pendingQueries: new Set(),
     upload: null,
     method: "composite",
     activeJobId: null,
@@ -78,10 +79,11 @@
 
   async function apiJson(url, opts = {}) {
     const deadline = url === "/api/upload" ? 120000 : opts.method === "POST" ? 30000 : 15000;
+    const { deadlineMs, ...fetchOptions } = opts;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), deadline);
+    const timer = setTimeout(() => controller.abort(), Math.min(deadline, deadlineMs ?? deadline));
     try {
-      const response = await fetch(url, { ...opts, signal: controller.signal });
+      const response = await fetch(url, { ...fetchOptions, signal: controller.signal });
       const body = await response.text();
       let data;
       try {
@@ -451,12 +453,27 @@
       STATE.liveCoco = coco;
       $("queryScopeScore").hidden = true;
       renderLiveGtResult(ev.post_hoc_eval);
+      renderInstructionAssessment(ev);
       if (STATE.activeQuery) await scoreActiveQuery(STATE.activeQuery, coco);
     } catch (err) {
       if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       const hasValidPrev = Boolean(STATE.activeResult && unwrapPostHocEval(STATE.activeResult.post_hoc_eval));
       $("liveGtStatus").textContent = `标注评分失败：${err.message}` + (hasValidPrev ? "（已保留上一次有效评分）" : "");
       $("liveGtStatus").style.color = "var(--err)";
+    }
+  }
+
+  function renderInstructionAssessment(res) {
+    if (res.phase2_path !== "G") return;
+    const scope = res.phase2_scope || {};
+    $("queryModeHint").textContent = `任务 ${res.job_id ?? "未知"} · 指令 ${scope.id ?? "未知"} · 区域 ${scope.region ?? "未知"}`;
+    const scoredScope = unwrapPostHocEval(res.post_hoc_eval)?.phase2_scope;
+    if (scoredScope?.unauthorized_prediction_ids?.length) {
+      $("queryModeHint").textContent += ` · ${scoredScope.unauthorized_prediction_ids.length} 个越权框 · 指令计数不可用`;
+    }
+    if (res.phase2_assessment) {
+      $("predCountLabel").textContent = (scoredScope?.count_complete ?? res.phase2_assessment.count_complete)
+        ? "预测数量，需复核" : "可解析预测框数（回答不完整或无效）";
     }
   }
 
@@ -518,14 +535,7 @@
       badge.className = "badge b-warn";
       badge.textContent = res.termination_v2?.explicit_empty ? "模型显式空 []" : "没有有效预测框";
     }
-    const scoredScope = unwrapPostHocEval(res.post_hoc_eval)?.phase2_scope;
-    if (scoredScope?.unauthorized_prediction_ids?.length) {
-      $("queryModeHint").textContent += ` · ${scoredScope.unauthorized_prediction_ids.length} 个越权框 · 指令计数不可用`;
-    }
-    if (res.phase2_assessment) {
-      $("predCountLabel").textContent = (scoredScope?.count_complete ?? res.phase2_assessment.count_complete)
-        ? "预测数量，需复核" : "可解析预测框数（回答不完整或无效）";
-    }
+    renderInstructionAssessment(res);
     loadPreviewImage(res.upload_id, res.roi);
   }
 
@@ -535,11 +545,11 @@
       return;
     }
     try {
-      const st = await apiJson(`/api/jobs/${encodeURIComponent(jobId)}`);
+      const st = await apiJson(`/api/jobs/${encodeURIComponent(jobId)}`, { deadlineMs: Math.max(1, deadline - performance.now()) });
       if (STATE.activeJobId !== jobId) return;
       updateJobStatusUI(st);
       if (st.status === "completed") {
-        const res = await apiJson(`/api/jobs/${encodeURIComponent(jobId)}/result`);
+        const res = await apiJson(`/api/jobs/${encodeURIComponent(jobId)}/result`, { deadlineMs: Math.max(1, deadline - performance.now()) });
         if (STATE.activeJobId !== jobId) return;
         applyCompletedResult(res);
         refreshHistoryLists();
@@ -570,26 +580,31 @@
       return result;
     } catch (error) {
       if (error.definitiveRejection) throw error;
-      try {
-        const receipt = await apiJson(`/api/submission_receipts/${requestId}`);
-        if (receipt.upload_id === payload.upload_id && receipt[idKey]) return receipt;
-      } catch {
-        // The original submission remains uncertain when its receipt cannot be obtained.
+      for (const backoff of [0, 300, 900]) {
+        if (backoff) await new Promise(resolve => setTimeout(resolve, backoff));
+        try {
+          const receipt = await apiJson(`/api/submission_receipts/${requestId}`, { deadlineMs: 2000 });
+          if (receipt.request_id === requestId && receipt.upload_id === payload.upload_id && receipt[idKey]) return receipt;
+        } catch {
+          // Retry only the read. The POST is never replayed.
+        }
       }
+      error.submissionId = requestId;
       throw error;
     }
   }
 
   async function startJob(endpoint, payload) {
-    if (STATE.uncertainJob) {
+    if (STATE.uncertainJob?.has(STATE.upload?.upload_id)) {
       $("detectStatusBox").style.display = "block";
-      $("statusStateBadge").textContent = "上一次提交状态待核对，请在历史中核对原任务 ID";
+      $("statusStateBadge").textContent = `提交状态待核对 · ${STATE.uncertainJob.get(STATE.upload.upload_id)}`;
       return;
     }
     if (!STATE.upload || STATE.submittingJob || (
       STATE.activeJobId && !terminalStatuses.has(STATE.activeJobStatus?.status)
     )) return;
     const uploadSeq = STATE.uploadSeq;
+    const deadline = performance.now() + (payload.mode === "COMPOSITE_YOLO" ? 120000 : 300000);
     STATE.submittingJob = true;
     clearStaleResults();
     try {
@@ -597,13 +612,13 @@
       if (STATE.uploadSeq !== uploadSeq || STATE.upload?.upload_id !== payload.upload_id) return;
       STATE.activeJobId = sub.job_id;
       updateJobStatusUI({ status: "queued", stage_label: "已提交任务，等待执行…", base_calls_planned: 1, base_calls_completed: 0 });
-      pollJob(sub.job_id);
+      pollJob(sub.job_id, deadline);
     } catch (err) {
-      if (!err.definitiveRejection) STATE.uncertainJob = true;
+      if (!err.definitiveRejection) STATE.uncertainJob.set(payload.upload_id, err.submissionId);
       if (STATE.uploadSeq !== uploadSeq || STATE.upload?.upload_id !== payload.upload_id) return;
       $("detectStatusBox").style.display = "block";
       $("statusStateBadge").className = "badge b-err";
-      $("statusStateBadge").textContent = err.definitiveRejection ? `提交失败：${err.message}` : `提交状态待核对：${err.message}`;
+      $("statusStateBadge").textContent = err.definitiveRejection ? `提交失败：${err.message}` : `提交状态待核对 · ${err.submissionId} · ${err.message}`;
     } finally {
       STATE.submittingJob = false;
     }
@@ -630,6 +645,7 @@
     const box = $("queryFeedbackBox");
     $("queryScopeScore").hidden = true;
     STATE.activeQuery = q;
+    if (typeof q.query_spec?.raw_query === "string") $("inpCompositeQuery").value = q.query_spec.raw_query;
     const cnt = Number(q.predicted_count || 0);
     const wholeCnt = Array.isArray(STATE.activeResult.predictions) ? STATE.activeResult.predictions.length : cnt;
     if ($("predCountLabel")) $("predCountLabel").textContent = "当前查询筛选框数（预测数量，需复核）";
@@ -664,6 +680,8 @@
       return;
     }
     const jid = STATE.activeJobId;
+    if (STATE.pendingQueries.has(jid)) return;
+    STATE.pendingQueries.add(jid);
     const querySeq = (STATE.querySeq || 0) + 1;
     STATE.querySeq = querySeq;
     $("queryScopeScore").hidden = true;
@@ -681,6 +699,8 @@
       box.className = "notice n-err";
       box.textContent = `当前主线不支持该查询或参数有误：${err.message}`;
       box.style.display = "block";
+    } finally {
+      STATE.pendingQueries.delete(jid);
     }
   }
 
@@ -1032,13 +1052,15 @@
   }
 
   async function startThreeModelCompare() {
-    if (STATE.uncertainComparison) {
-      $("cmpStatusNote").textContent = "上一次对比提交状态待核对，请在历史中核对原对比 ID";
+    if (STATE.uncertainComparison?.has(STATE.upload?.upload_id)) {
+      $("cmpStatusNote").textContent = `对比提交状态待核对 · ${STATE.uncertainComparison.get(STATE.upload.upload_id)}`;
       return;
     }
     if (!STATE.upload || STATE.submittingComparison || (
       STATE.activeCmpId && !terminalStatuses.has(STATE.activeCmpData?.status)
     )) return;
+    const uploadId = STATE.upload.upload_id;
+    const deadline = performance.now() + 900000;
     STATE.submittingComparison = true;
     if (STATE.cmpPollTimer) { clearTimeout(STATE.cmpPollTimer); STATE.cmpPollTimer = null; }
     const loadSeq = ++STATE.cmpLoadSeq;
@@ -1058,12 +1080,12 @@
       }, "comparison_id");
       if (loadSeq !== STATE.cmpLoadSeq) return;
       STATE.activeCmpId = sub.comparison_id;
-      pollComparison(sub.comparison_id, loadSeq);
+      pollComparison(sub.comparison_id, loadSeq, deadline);
     } catch (err) {
-      if (!err.definitiveRejection) STATE.uncertainComparison = true;
+      if (!err.definitiveRejection) STATE.uncertainComparison.set(uploadId, err.submissionId);
       if (loadSeq !== STATE.cmpLoadSeq) return;
       $("cmpStatusNote").textContent = err.definitiveRejection
-        ? `对比启动失败：${err.message}` : `对比提交状态待核对：${err.message}`;
+        ? `对比启动失败：${err.message}` : `对比提交状态待核对 · ${err.submissionId} · ${err.message}`;
     } finally {
       STATE.submittingComparison = false;
     }
@@ -1419,7 +1441,7 @@
         const querySeq = STATE.querySeq;
         const { query } = await apiJson(`/api/composite/query/${encodeURIComponent(jid)}`);
         if (seq !== STATE.uploadSeq || STATE.activeJobId !== jid || querySeq !== STATE.querySeq) return;
-        if (query?.job_id === jid && query.upload_id === up.upload_id) renderQuery(query);
+        if (query?.job_id === jid && query.upload_id === up.upload_id && query.source_image_sha256 === res.source_image_sha256) renderQuery(query);
       } catch (err) {
         if (seq !== STATE.uploadSeq) return;
         $("uploadErrBox").textContent = `载入任务失败：${err.message}`;

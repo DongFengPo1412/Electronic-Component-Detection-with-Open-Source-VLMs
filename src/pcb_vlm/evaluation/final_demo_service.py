@@ -5558,23 +5558,34 @@ class LiveDemoService:
 
     def get_latest_composite_query(self, *, job_id: str) -> Optional[Dict[str, Any]]:
         query_dir = self._job_dir(job_id) / "composite_queries"
-        latest = None
+        newest_second = None
+        candidates = []
         for path in query_dir.glob("*.json"):
             if not re.fullmatch(r"cq_[A-Za-z0-9_-]{4,61}", path.stem):
                 continue
             document = json.loads(path.read_text(encoding="utf-8"))
             if document.get("job_id") != job_id or document.get("query_id") != path.stem:
                 continue
-            # Rescoring updates mtime but preserves the original query timestamp.
             created = document.get("created_at")
             if not isinstance(created, str):
                 continue
-            key = (created, document.get("created_at_ns") or path.stat().st_ctime_ns, path.stem)
-            if latest is None or key > latest:
-                latest = key
-        if latest is None:
+            if newest_second is None or created > newest_second:
+                newest_second, candidates = created, []
+            if created == newest_second:
+                candidates.append((path.stem, document.get("created_at_ns")))
+        if not candidates:
             return None
-        return self.get_composite_query(job_id=job_id, query_id=latest[2])
+        if len(candidates) == 1:
+            return self.get_composite_query(job_id=job_id, query_id=candidates[0][0])
+        # Legacy timestamps cannot establish the order of records created in the same second.
+        times = [timestamp for _, timestamp in candidates]
+        if not all(isinstance(timestamp, int) and timestamp > 0 for timestamp in times):
+            return None
+        latest = max(times)
+        if times.count(latest) != 1:
+            return None
+        query_id = candidates[times.index(latest)][0]
+        return self.get_composite_query(job_id=job_id, query_id=query_id)
 
     def get_composite_query(self, *, job_id: str, query_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)

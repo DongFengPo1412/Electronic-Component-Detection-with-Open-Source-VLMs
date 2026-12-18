@@ -568,7 +568,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
         if token is None:
             return
         with self._receipt_lock:
-            self._submission_receipts[token] = {"upload_id": upload_id, key: result[key]}
+            self._submission_receipts[token] = {"request_id": token, "upload_id": upload_id, key: result[key]}
             if len(self._submission_receipts) > 256:
                 self._submission_receipts.pop(next(iter(self._submission_receipts)))
 

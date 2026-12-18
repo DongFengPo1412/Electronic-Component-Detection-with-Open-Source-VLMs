@@ -3,7 +3,7 @@ const src=fs.readFileSync(require("node:path").join(__dirname,"../scripts/static
 const elements={};
 let reject;
 const state={uploadSeq:1,upload:{upload_id:"old"},submittingJob:false};
-const ctx={crypto:require("node:crypto").webcrypto,STATE:state,$:key=>elements[key]??={style:{}},clearStaleResults(){},apiJson:()=>new Promise((_,r)=>reject=r)};
+const ctx={performance,crypto:require("node:crypto").webcrypto,STATE:state,$:key=>elements[key]??={style:{}},clearStaleResults(){},apiJson:()=>new Promise((_,r)=>reject=r)};
 vm.createContext(ctx);
 vm.runInContext(src.slice(src.indexOf("  async function submitWithReceipt("),src.indexOf("  async function scoreActiveQuery(")),ctx);
 (async()=>{
