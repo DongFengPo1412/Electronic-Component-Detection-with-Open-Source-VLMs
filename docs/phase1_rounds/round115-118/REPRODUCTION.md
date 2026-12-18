@@ -11,12 +11,21 @@ GPU 训练与推理需要合法获得的图片、模型和对应软件环境。R
 
 ## CPU 重放
 
-历史 A 使用原 [R109 入口](../round107-110/README.md)，核对 36 组和 1,536 条请求。第一波可走原 [局部协议](../round111-114/REPRODUCTION.md)。本批的公共重放命令如下。
+历史 A 使用原 [R109 入口](../round107-110/README.md)，核对 36 组和 1,536 条主请求。该入口通过相邻 round111-114 目录中的 verify_replay.py 校验输入。第一波可走原 [局部协议](../round111-114/REPRODUCTION.md)。现有真实归档的公共重放命令如下。
 
 ```text
-python -B scripts/phase1_rounds/round115-118/replay.py --mode formal --lock PATH_TO_LOCK --data INPUT_DIRECTORY --output NEW_CSV
+python -B scripts/phase1_rounds/round115-118/replay.py --mode partial --lock PATH_TO_LOCK --data INPUT_DIRECTORY --output NEW_CSV
 ```
 
 数据目录含 predictions.jsonl、annotations.json、requests.csv、identity.json。identity 标定三款、三种配置、六板和固定位置。预测按模型、配置和板提供 call_ids、boxes、complete，框采用原图 xyxy。标注列表逐板含 ann_id、label、bbox。请求表只接受 received 或 not_run_or_incomplete。可信锁 SHA 随仓库提交固定，不能用另造索引覆盖。正式模式要求全部 54 组、432 个主请求。技术受阻时用 --mode partial 保留实际可计分组。两模式输出每组 Micro-F1、TP75、几何覆盖及标注 ID。
 
 合成校验使用相同 CLI 并设 --mode synthetic、--data 为脚本目录的 synthetic、--lock 为该目录的 lock.json。期望三个方案分别命中 0、0、1。原图、模型和原始生成均无需载入。
+
+
+从仓库根目录运行公开合成例。输出文件请使用首次写入的路径，Windows 下也可以将末项替换为独立缓存中的绝对文件名。
+
+~~~text
+python -B scripts/phase1_rounds/round115-118/replay.py --mode synthetic --data scripts/phase1_rounds/round115-118/synthetic --lock scripts/phase1_rounds/round115-118/synthetic/lock.json --output NEW_CSV
+~~~
+
+CPU 依赖 NumPy 和 SciPy，并加载相邻 scripts/phase1_rounds/round107-110/metrics.py。归档输入及合成输入的信任锚点在同目录 trusted_sha256.json 中。此前实际归档只满足 partial，formal 在该包上预期返回非零。权重、真实图像、标注和原始回执需按相关许可合法取得。R119 验证了已提交评分代码的 CPU 重放。异机 GPU 生成仍待单独验证。
