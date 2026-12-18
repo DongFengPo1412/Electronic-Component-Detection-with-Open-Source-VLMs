@@ -115,7 +115,7 @@
     $("queryScopeScore").hidden = true;
     STATE.liveCoco = null;
     $("rawOutputPre").textContent = "暂无原始输出";
-    if ($("predCountLabel")) $("predCountLabel").textContent = "整板预测框数（未核真值）";
+    if ($("predCountLabel")) $("predCountLabel").textContent = "预测数量，需复核";
     if ($("liveGtStatus")) {
       $("liveGtStatus").textContent = "未导入标注，仅展示模型预测框数（不代表板上实际器件数）。";
       $("liveGtStatus").style.color = "var(--muted)";
@@ -363,38 +363,44 @@
     if (!phe) {
       box.style.display = "none";
       box.innerHTML = "";
-      if (lbl && !STATE.activeQuery) lbl.textContent = "整板预测框数（未核真值）";
+      if (lbl && !STATE.activeQuery) lbl.textContent = "预测数量，需复核";
       st.textContent = "未导入标注，仅展示模型预测框数（不代表板上实际器件数）。";
       st.style.color = "var(--muted)";
       return;
     }
     const m = phe.metrics || {};
-    const isPartial = phe.eval_scope === "partial_windows" || phe.whole_board_f1_valid === false;
-    const winCnt = Array.isArray(phe.eval_windows) ? phe.eval_windows.length : 0;
+    const isPartial = phe.eval_scope === "partial_windows";
+    const instruction = phe.phase2_scope;
+    const isFull = phe.eval_scope === "full_image" && phe.whole_board_f1_valid !== false && !instruction;
+    const title = instruction
+      ? (isPartial ? "局部窗口内的独立指令评分" : "独立指令评分")
+      : (isPartial ? "局部已核窗口评分" : isFull ? "整图标注评分" : "评分范围未知");
+    const windows = Array.isArray(phe.eval_windows) ? phe.eval_windows : [];
     const tp = fmtFiniteInt(m.tp);
     const fp = fmtFiniteInt(m.fp);
     const fn = fmtFiniteInt(m.fn);
-    const pStr = fmtPct2(m.precision, m.precision_display);
-    const rStr = fmtPct2(m.recall, m.recall_display);
-    const f1Str = fmtPct2(m.f1, m.f1_display);
     const predTot = fmtFiniteInt(m.total_predictions);
     const gtTot = fmtFiniteInt(m.total_gt);
-    const diffStr = fmtSignedDiff(m.total_predictions, m.total_gt);
-    if (lbl && !STATE.activeQuery) lbl.textContent = "整板预测框数";
-    st.textContent = isPartial
-      ? `局部已核窗口评分完成（覆盖 ${winCnt} 窗口 / ${gtTot} GT · 不产生整板 F1 · 0 GPU）`
-      : "整图 COCO GT IoU50 评分已完成（0 GPU）。";
-    st.style.color = isPartial ? "var(--warn)" : "var(--ok)";
+    if (lbl && !STATE.activeQuery) lbl.textContent = "预测数量，需复核";
+    st.textContent = title + "（0 GPU）";
+    st.style.color = isFull ? "var(--ok)" : "var(--warn)";
     box.innerHTML = "";
-    if (isPartial) {
-      box.appendChild(el("span", { className: "badge b-warn", style: "margin-bottom:4px;" }, "局部已核窗口评分（非整板 F1）"));
-      const winIds = (phe.eval_windows || []).map(w => w.window_id).join(", ");
-      box.appendChild(el("div", { style: "font-size:11px;color:var(--muted);margin-bottom:4px;" }, `覆盖窗口（${winCnt} 个）：${winIds}`));
-    } else {
-      box.appendChild(el("span", { className: "badge b-ok", style: "margin-bottom:4px;" }, "整图标注评分"));
+    if (instruction) {
+      const labels = Array.isArray(instruction.labels) ? instruction.labels.join("、") : "未知";
+      const unauthorized = Array.isArray(instruction.unauthorized_prediction_ids)
+        ? instruction.unauthorized_prediction_ids.length : "未知";
+      box.appendChild(el("div", {}, `指令 ${instruction.id ?? "未知"} · 类别 ${labels} · 区域 ${instruction.region ?? "未知"} · 越权框 ${unauthorized}`));
     }
-    box.appendChild(el("div", {}, `IoU50 TP/FP/FN=${tp}/${fp}/${fn} · P=${pStr} R=${rStr} F1=${f1Str}`));
-    box.appendChild(el("div", { style: "font-size:11.5px;color:var(--muted);" }, `${isPartial ? "窗口内预测" : "整图预测"}=${predTot} vs 实际标注=${gtTot}（计数差 ${diffStr}）`));
+    if (isPartial) {
+      box.appendChild(el("div", {}, `覆盖窗口（${windows.length} 个）：${windows.map(w => w.window_id).join(", ")}`));
+    }
+    if (instruction || isPartial || isFull) {
+      const precision = fmtPct2(m.precision, m.precision_display);
+      const recall = fmtPct2(m.recall, m.recall_display);
+      const f1 = fmtPct2(m.f1, m.f1_display);
+      box.appendChild(el("div", {}, `IoU50 TP/FP/FN=${tp}/${fp}/${fn} · P=${precision} R=${recall} F1=${f1}`));
+      box.appendChild(el("div", {}, `评分范围内预测=${predTot}，标注=${gtTot}（差 ${fmtSignedDiff(m.total_predictions, m.total_gt)}）`));
+    }
     const idBadgeCls = phe.image_identity_verified ? "b-ok" : "b-warn";
     box.appendChild(el("span", { className: `badge ${idBadgeCls}`, style: "margin-top:4px;" }, formatIdentityBasis(phe)));
     box.style.display = "block";
@@ -438,7 +444,7 @@
     const counts = res.class_counts || {};
     renderClassCounts(counts);
     $("totalPredCount").textContent = String(preds.length);
-    if ($("predCountLabel")) $("predCountLabel").textContent = unwrapPostHocEval(res.post_hoc_eval) ? "整板预测框数" : "整板预测框数（未核真值）";
+    if ($("predCountLabel")) $("predCountLabel").textContent = unwrapPostHocEval(res.post_hoc_eval) ? "整板预测框数" : "预测数量，需复核";
     if (res.roi && res.roi.tile_count && $("dropZoneSub")) {
       const ow = (res.orig_wh || [])[0] || res.roi.width;
       const oh = (res.orig_wh || [])[1] || res.roi.height;
@@ -466,6 +472,15 @@
       raw_text: res.phase2_path ? (res.calls?.[0]?.raw_text ?? null) : undefined,
     }, null, 2);
 
+    if (res.phase2_path === "G") {
+      setMethod("vlm");
+      $("compositeQueryBox").style.display = "none";
+      const scope = res.phase2_scope || {};
+      const model = res.model_display_name || res.model_key || "未知";
+      $("methodExecBadge").textContent = `独立指令 · ${model} · ${res.mode ?? "未知"}`;
+      $("queryModeHint").textContent = `任务 ${res.job_id ?? "未知"} · 指令 ${scope.id ?? "未知"} · 区域 ${scope.region ?? "未知"}`;
+      if ($("dropZoneSub")) $("dropZoneSub").textContent = `原图 ${(res.orig_wh || []).join("×")} · ${res.mode_display_name || res.mode || "未知"}`;
+    }
     const outcome = res.outcome || {};
     const badge = $("statusStateBadge");
     if (outcome.outcome_code === "truncated" || res.any_truncated || (outcome.outcome_note && outcome.outcome_note.includes("上限"))) {
@@ -527,6 +542,7 @@
       updateJobStatusUI({ status: "queued", stage_label: "已提交任务，等待执行…", base_calls_planned: 1, base_calls_completed: 0 });
       pollJob(sub.job_id);
     } catch (err) {
+      if (STATE.uploadSeq !== uploadSeq || STATE.upload?.upload_id !== payload.upload_id) return;
       $("detectStatusBox").style.display = "block";
       $("statusStateBadge").className = "badge b-err";
       $("statusStateBadge").textContent = `提交失败：${err.message}`;

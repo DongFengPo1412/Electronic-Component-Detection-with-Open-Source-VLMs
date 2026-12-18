@@ -1,0 +1,20 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const src=fs.readFileSync(require("node:path").join(__dirname,"../scripts/static_r28/r28_app.js"),"utf8");
+const elements={};
+let reject;
+const state={uploadSeq:1,upload:{upload_id:"old"},submittingJob:false};
+const ctx={STATE:state,$:key=>elements[key]??={style:{}},clearStaleResults(){},apiJson:()=>new Promise((_,r)=>reject=r)};
+vm.createContext(ctx);
+vm.runInContext(src.slice(src.indexOf("  async function startJob("),src.indexOf("  async function scoreActiveQuery(")),ctx);
+(async()=>{
+  const pending=ctx.startJob("/api/jobs",{upload_id:"old"});
+  state.uploadSeq=2; state.upload={upload_id:"new"};
+  reject(new Error("old job error"));
+  await pending;
+  assert.equal(elements.statusStateBadge,undefined);
+  const current=ctx.startJob("/api/jobs",{upload_id:"new"});
+  reject(new Error("current job error"));
+  await current;
+  assert.match(elements.statusStateBadge.textContent,/current job error/);
+  console.log(JSON.stringify({old_error_ignored:true,current_error_shown:true}));
+})().catch(error=>{console.error(error);process.exitCode=1;});
