@@ -633,6 +633,9 @@ def _validate_scoring_coco(coco_gt: Dict[str, Any]) -> None:
     if not isinstance(annotations, list):
         raise ValueError("annotations 必须是列表，无目标请显式填写 []")
     for ann in annotations:
+        for flag in ("iscrowd", "ignore"):
+            if ann.get(flag, 0) != 0:
+                raise ValueError(f"仅支持逐实例标注，annotations[].{flag} 必须为 0 或省略")
         image_id = ann["image_id"]
         if type(image_id) is not int or image_id not in sizes:
             raise ValueError("annotations[].image_id 必须引用整数图像 ID")
@@ -771,7 +774,7 @@ def _match_preds_with_gt(
 
     preds_by_cat: Dict[Tuple[str, str], List[Tuple[int, Dict[str, Any]]]] = {}
     for pi, p in enumerate(preds):
-        if p.get("phase2_unauthorized"):
+        if p.get("phase2_unauthorized") or p.get("cross_region_violation"):
             continue
         cat = str(p["label"]).strip().lower()
         score = float(p.get("score", 1.0)) if p.get("score") is not None else 1.0
@@ -4125,7 +4128,7 @@ class LiveDemoService:
                     if inst_spec.get("experimental_spatial"):
                         sp_audit = audit_spatial_predictions(
                             preds,
-                            image_width=float(job_spec["roi_width"]),
+                            image_width=float(job_spec["orig_wh"][0]),
                             region_mode=str(inst_spec.get("region_mode") or "unconstrained"),
                         )
                         # Preserve ALL same-class boxes (including cross-region violations) and annotate them cleanly.
@@ -5131,7 +5134,12 @@ class LiveDemoService:
             )
         result = apply_assessment(json.loads(res_p.read_text(encoding="utf-8")))
         old_eval = result.get("post_hoc_eval")
-        if result.get("phase2_path") == "G" and old_eval and not old_eval.get("phase2_scope"):
+        spec = result.get("instruction_spec") or {}
+        spatial = spec.get("experimental_spatial") and spec.get("region_mode") in ("left_half", "right_half")
+        if old_eval and (
+            (result.get("phase2_path") == "G" and not old_eval.get("phase2_scope"))
+            or (spatial and not old_eval.get("spatial_scope"))
+        ):
             result["legacy_post_hoc_eval"] = result.pop("post_hoc_eval")
             result["gt_loaded"] = False
         return result
@@ -5417,6 +5425,9 @@ class LiveDemoService:
         )
 
         phase2_scope = None
+        spatial_scope = None
+        spec = res.get("instruction_spec") or {}
+        region = spec.get("region_mode", "unconstrained")
         if res.get("phase2_path") == "G":
             phase2_scope = self._phase2_query_scope(res)
             def within_query(item: Mapping[str, Any]) -> bool:
@@ -5431,6 +5442,28 @@ class LiveDemoService:
                 unauthorized_prediction_ids=unauthorized,
                 count_complete=bool(res["phase2_assessment"]["count_complete"] and not unauthorized),
             )
+        elif spec.get("experimental_spatial") and region != "unconstrained":
+            label = str(spec.get("target_class", "")).strip().lower()
+            if region not in ("left_half", "right_half") or label not in FICS_SIX_CLASSES:
+                raise DemoError("空间指令缺少有效的目标类别或左右半区。")
+            # Keep window IDs during matching. An opposite-half prediction
+            # always costs one FP, even if it overlaps an in-scope GT.
+            gts = [g for g in gts if g["label"] == label and box_in_composite_region(
+                g["bbox_xyxy"], orig_wh=(orig_w, orig_h), region_mode=region
+            )[0]]
+            audit = audit_spatial_predictions(
+                [p for p in eval_preds if p["label"].strip().lower() == label],
+                image_width=orig_w, region_mode=region,
+            )
+            eval_preds = [
+                {**p, "cross_region_violation": not p["in_requested_region"]}
+                for p in audit["all_predictions_annotated"]
+            ]
+            spatial_scope = {
+                "target_class": label, "region": region, "region_cn": audit["region_cn"],
+                "gt_in_region_count": len(gts), "in_region_pred_count": audit["in_region_count"],
+                "cross_region_violation_count": audit["cross_region_violation_count"],
+            }
 
         if res.get("mode") == "YOLO_T_LOC":
             kept_eval = _match_preds_with_gt_class_agnostic(gts, eval_preds, iou_thresh=0.50)
@@ -5451,7 +5484,8 @@ class LiveDemoService:
             kept_eval["metrics"]
             if res.get("mode") == "YOLO_T_LOC"
             else _match_preds_with_gt_class_agnostic(
-                gts, [pred for pred in eval_preds if not pred.get("phase2_unauthorized")], iou_thresh=0.50
+                gts, [pred for pred in eval_preds if not pred.get("phase2_unauthorized")
+                      and not pred.get("cross_region_violation")], iou_thresh=0.50
             )["metrics"]
         )
         single_class_eval: Optional[Dict[str, Any]] = None
@@ -5484,8 +5518,9 @@ class LiveDemoService:
         eval_bundle = {
             "gt_evaluated": True,
             "eval_scope": "partial_windows" if is_partial_windows else "full_image",
-            "whole_board_f1_valid": not is_partial_windows and phase2_scope is None,
+            "whole_board_f1_valid": not is_partial_windows and phase2_scope is None and spatial_scope is None,
             "phase2_scope": phase2_scope,
+            "spatial_scope": spatial_scope,
             "gt_sha256": hashlib.sha256(
                 json.dumps(coco_gt, sort_keys=True, ensure_ascii=False).encode("utf-8")
             ).hexdigest(),
@@ -5494,6 +5529,8 @@ class LiveDemoService:
             "scope_notice": (
                 f"独立指令评分（{phase2_scope['id']}，{len(gts)} GT，非整板 F1）"
                 if phase2_scope is not None
+                else f"空间指令严格评分（{spatial_scope['region_cn']}，{len(gts)} GT，跨区框计为 FP，非整板 F1）"
+                if spatial_scope is not None
                 else f"局部已核窗口评分（{len(eval_windows)} 个窗口 / {len(gts)} GT），不产生整板 F1"
                 if is_partial_windows
                 else f"整图标注评分（{len(gts)} GT）"
@@ -5963,10 +6000,17 @@ class LiveDemoService:
                         f"- 目标单类事后 GT 口径 (`{sce.get('target_class')}`, GT={sce.get('gt_count', 0)}, Pred={sce.get('pred_count', 0)}, abs_err={sce.get('count_abs_error', 0)})："
                         f"TP={sce.get('tp', 0)}, FP={sce.get('fp', 0)}, FN={sce.get('fn', 0)}, P={sp_disp}, R={sr_disp}, F1={sf1_disp}"
                     )
-                    lines.append(
-                        f"- 同板全 6 类参考口径 (GT={m.get('total_gt', m.get('gt_total', 0))}, IoU>=0.50)："
-                        f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={_metric_percent(m.get('precision'))}, R={r_disp}, F1={f1_disp}"
-                    )
+                    spatial = phe.get("spatial_scope")
+                    if spatial:
+                        lines.append(
+                            f"- 区域内预测 {spatial['in_region_pred_count']}，"
+                            f"跨区框 {spatial['cross_region_violation_count']}（计入上述 FP）"
+                        )
+                    elif not phe.get("phase2_scope"):
+                        lines.append(
+                            f"- 同板全 6 类参考口径 (GT={m.get('total_gt', m.get('gt_total', 0))}, IoU>=0.50)："
+                            f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={_metric_percent(m.get('precision'))}, R={r_disp}, F1={f1_disp}"
+                        )
                 else:
                     lines.append(
                         f"- 已对齐事后 COCO GT (image_id={phe['coco_image_id']}, file_name={phe.get('coco_file_name')}, IoU>=0.50)："

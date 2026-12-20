@@ -402,8 +402,10 @@
     const m = phe.metrics || {};
     const isPartial = phe.eval_scope === "partial_windows";
     const instruction = phe.phase2_scope;
-    const isFull = phe.eval_scope === "full_image" && phe.whole_board_f1_valid !== false && !instruction;
-    const title = instruction
+    const spatial = phe.spatial_scope;
+    const isFull = phe.eval_scope === "full_image" && phe.whole_board_f1_valid !== false && !instruction && !spatial;
+    const title = spatial ? (isPartial ? "局部窗口内的空间指令严格评分" : "空间指令严格评分")
+      : instruction
       ? (isPartial ? "局部窗口内的独立指令评分" : "独立指令评分")
       : (isPartial ? "局部已核窗口评分（非整板 F1）" : isFull ? "整图标注评分" : "评分范围未知");
     const windows = Array.isArray(phe.eval_windows) ? phe.eval_windows : [];
@@ -425,7 +427,10 @@
     if (isPartial) {
       box.appendChild(el("div", {}, `覆盖窗口（${windows.length} 个）：${windows.map(w => w.window_id).join(", ")}`));
     }
-    if (instruction || isPartial || isFull) {
+    if (spatial) {
+      box.appendChild(el("div", {}, `${spatial.region_cn} · ${spatial.target_class} · 区域内预测 ${spatial.in_region_pred_count} · 跨区框 ${spatial.cross_region_violation_count}（计入 FP）`));
+    }
+    if (instruction || spatial || isPartial || isFull) {
       const precision = fmtPct2(m.precision, m.precision_display);
       const recall = fmtPct2(m.recall, m.recall_display);
       const f1 = fmtPct2(m.f1, m.f1_display);

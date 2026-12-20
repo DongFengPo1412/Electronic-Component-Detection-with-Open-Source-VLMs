@@ -187,3 +187,83 @@ def test_separate_counts_are_not_a_negative_command():
     assert spec["ok"] and spec["count_requested"]
     assert set(spec["target_classes"]) == {"capacitor", "resistor"}
     assert not parse_composite_query("请别统计电阻")["ok"]
+
+
+@pytest.mark.parametrize("query", [
+    "找出所有元器件中的电阻", "从全部器件中只找电阻", "从所有元器件中只找电阻",
+    "Find resistors among all components",
+])
+def test_explicit_subset_beats_search_pool(tmp_path, query):
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    job["roi"] = {"offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(job), encoding="utf-8")
+    result = svc.execute_composite_query(job_id=jid, query_text=query)
+    assert result["query_spec"]["target_classes"] == ["resistor"]
+    assert result["predicted_count"] == 3
+
+
+def test_ambiguous_all_classes_request_does_not_silently_expand():
+    assert len(parse_composite_query("找出所有器件")["target_classes"]) == 6
+    assert not parse_composite_query("统计所有器件和电阻")["ok"]
+    assert set(parse_composite_query("找所有器件中的电容和电阻")["target_classes"]) == {"capacitor", "resistor"}
+
+
+@pytest.mark.parametrize("flag", ["iscrowd", "ignore"])
+def test_unsupported_instance_flags_do_not_replace_scores(tmp_path, flag):
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    gt = _make_base_coco()
+    svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)
+    before = path.read_bytes()
+    gt["annotations"][0][flag] = 1
+    with pytest.raises(DemoError, match=flag):
+        svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("partial", [False, True])
+@pytest.mark.parametrize("half,count", [("左", 1), ("左", 2), ("右", 2)])
+def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, count):
+    from pcb_vlm.evaluation.spatial_experiment import (
+        parse_spatial_pcb_instruction, score_spatial_arm_against_gt,
+    )
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    gt = _make_base_coco()
+    if not partial:
+        gt.pop("eval_windows")
+        gt.pop("eval_scope")
+    gt["annotations"][1]["category_id"] = 2
+    # Touching the split exactly belongs to the right half in original coordinates.
+    gt["annotations"][1]["bbox"] = [490, 100, 20, 20]
+    boxes = [job["predictions"][i] for i in (0, 2)]
+    spec = parse_spatial_pcb_instruction(f"只找{half}半边的电阻并计数")
+    preds = list(boxes[:count])
+    if partial:
+        preds.append(job["predictions"][3])  # Unannotated area
+    job.update(mode="W", instruction_spec=spec, predictions=preds, kept_predictions_count=len(preds),
+               technical_complete=True, model_display_name="Fixture", model_key="fixture",
+               mode_display_name="Fixture", pre_verifier_candidates=None,
+               roi=dict(offset_x=50, offset_y=0, width=900, height=1000, tile_count=1),
+               post_hoc_eval={"whole_board_f1_valid": True}, gt_loaded=True)
+    path.write_text(json.dumps(job), encoding="utf-8")
+    assert not svc.get_job_result(jid)["gt_loaded"]
+    result = svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)["post_hoc_eval"]
+    reference = score_spatial_arm_against_gt(
+        same_class_preds=boxes[:count], unauthorized_preds=[], gt_boxes_for_class=boxes,
+        image_width=1000, region_mode=spec["region_mode"],
+    )
+    assert not result["whole_board_f1_valid"]
+    assert len(result["gts"]) == 1
+    assert len(result["predictions_matched"]) == count
+    assert result["spatial_scope"]["cross_region_violation_count"] == count - 1
+    for score in (result["metrics"], result["single_class_eval"]):
+        assert (score["tp"], score["fp"], score["fn"]) == (1, count - 1, 0)
+        assert score["f1"] == reference["strict_f1"]
+    assert svc.get_job_result(jid)["post_hoc_eval"]["spatial_scope"] == result["spatial_scope"]
+    md = svc.export_job(job_id=jid, kind="summary_md")[0].decode()
+    assert "空间指令严格评分" in md and f"跨区框 {count-1}" in md
+    assert "同板全 6 类" not in md

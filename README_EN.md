@@ -37,4 +37,6 @@ For multi-image COCO files, select an image ID when needed. Confirm renamed imag
 
 Scoring requires integer image IDs, an explicit `annotations` array and valid boxes within each image. An empty array means no objects. Invalid submissions leave prior scores intact. Markdown reports identify the scoring scope and window coordinates, with `N/A` for undefined metrics. Class names are trimmed and lowercased before scoring. Omitting both scope fields selects full-image scoring. Misspellings such as `evalScope` and `evalWindows` are rejected.
 
+“Find resistors among all components” selects only resistors. Ambiguous class selections require clarification. Experimental left/right instructions use box centers in the original image, with the midpoint assigned to the right. Strict scoring matches only the requested class in the requested half and counts same-class boxes in the opposite half as false positives. Annotated windows, when supplied, further restrict scoring. Omit `iscrowd` and `ignore` or set both to zero for instance annotations.
+
 For exclusions in composite queries, use `除电阻外的所有器件` (all components except resistors). The parser rejects ambiguous negatives such as “do not detect resistors” and ranking requests such as “the leftmost resistor”. A left-half query selects all matching components in that half.

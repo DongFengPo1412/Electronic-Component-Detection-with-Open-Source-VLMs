@@ -1061,10 +1061,23 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
     matched_classes = [cls for cls, pats in _CLASS_PATTERNS if any(re.search(p, low) for p in pats)]
     if excluded:
         target_classes = [cls for cls in FICS_SIX_CLASSES if cls not in excluded]
-    elif wants_all or (region_mode != "unconstrained" and not matched_classes and any(w in low for w in ("器件", "元器件", "元件", "component", "统计", "全部", "所有"))):
-        target_classes = list(FICS_SIX_CLASSES)
     elif matched_classes:
+        # "All components" may describe the search pool rather than the output.
+        if wants_all and len(matched_classes) < len(FICS_SIX_CLASSES) and not re.search(
+            r"(?:所有|全部)(?:六类)?(?:元)?器件\s*(?:之?中|里|内)|六类中|"
+            r"\b(?:among|from|of)\s+all\s+(?:six\s+)?components?\b", low
+        ):
+            return {
+                "ok": False,
+                "error_code": "ambiguous_target_classes",
+                "error_message": "请明确是查询所有器件，还是仅查询指定类别。",
+                "raw_query": cleaned,
+            }
         target_classes = matched_classes
+    elif wants_all or (region_mode != "unconstrained" and any(
+        w in low for w in ("器件", "元器件", "元件", "component", "统计", "全部", "所有")
+    )):
+        target_classes = list(FICS_SIX_CLASSES)
     else:
         return {
             "ok": False,

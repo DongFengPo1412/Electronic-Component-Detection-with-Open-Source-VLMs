@@ -37,9 +37,14 @@ check({...base,eval_scope:"partial_windows",whole_board_f1_valid:false,eval_wind
 check({...base,whole_board_f1_valid:false}, /评分范围未知/);
 assert.doesNotMatch(elements.liveGtResultBox.children.map(x=>x.textContent).join(" "), /F1=/);
 check({...base, metrics:{tp:0,fp:0,fn:0,total_gt:0,total_predictions:0}}, /整图标注评分/);
+const spatial = {...base, whole_board_f1_valid:false, spatial_scope:{
+  region_cn:"左半边", target_class:"resistor", in_region_pred_count:1, cross_region_violation_count:2}};
+assert.match(check(spatial, /空间指令严格评分/), /左半边.*resistor.*跨区框 2.*FP/);
+assert.match(check({...spatial, eval_scope:"partial_windows", eval_windows:[{window_id:"w"}]},
+  /局部窗口内的空间指令严格评分/), /覆盖窗口.*w/);
 check(null,/未导入标注/, {activeResult:fromReceipt});
 assert.equal(elements.predCountLabel.textContent, "预测数量，需复核");
-console.log(JSON.stringify({passed:6, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
+console.log(JSON.stringify({passed:8, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
 
 // A mapping is scoped to a specific upload, COCO file and selected image.
 context.resetGtMapping();
