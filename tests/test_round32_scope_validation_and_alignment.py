@@ -46,6 +46,7 @@ def _setup_service_with_job(td: str) -> tuple[LiveDemoService, str]:
         "upload_id": "up_test",
         "board_id": "board",
         "safe_filename": "board.png",
+        "filename_normalized": False,
         "source_image_sha256": "b" * 64,
         "orig_wh": [1000, 1000],
         "mode": "COMPOSITE_YOLO",

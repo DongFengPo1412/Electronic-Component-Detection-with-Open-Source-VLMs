@@ -2680,7 +2680,7 @@ class LiveDemoService:
                 "upload_id": upload_id,
                 "board_id": meta["board_id"],
                 "safe_filename": meta["safe_filename"],
-                "filename_normalized": meta.get("filename_normalized", False),
+                "filename_normalized": meta.get("filename_normalized"),
                 "source_image_path": meta["source_image_path"],
                 "source_image_sha256": meta["source_image_sha256"],
                 "orig_wh": meta["orig_wh"],
@@ -2985,7 +2985,7 @@ class LiveDemoService:
                 "upload_id": upload_id,
                 "board_id": board_id,
                 "safe_filename": meta["safe_filename"],
-                "filename_normalized": meta.get("filename_normalized", False),
+                "filename_normalized": meta.get("filename_normalized"),
                 "source_image_path": meta["source_image_path"],
                 "source_image_sha256": meta["source_image_sha256"],
                 "orig_wh": meta["orig_wh"],
@@ -4887,7 +4887,7 @@ class LiveDemoService:
             "upload_id": job_spec["upload_id"],
             "board_id": job_spec["board_id"],
             "safe_filename": job_spec["safe_filename"],
-            "filename_normalized": job_spec.get("filename_normalized", False),
+            "filename_normalized": job_spec.get("filename_normalized"),
             "source_image_sha256": job_spec["source_image_sha256"],
             "model_key": job_spec["model_key"],
             "model_display_name": job_spec["model_display_name"],
@@ -5191,7 +5191,7 @@ class LiveDemoService:
             name = image.get("file_name")
             return (
                 isinstance(name, str) and bool(safe_fname)
-                and not res.get("filename_normalized")
+                and res.get("filename_normalized") is False
                 and pathlib.Path(safe_fname).stem.lower() not in {"board_upload", "upload"}
                 and name.replace("\\", "/").rsplit("/", 1)[-1] == safe_fname
             )
@@ -5207,7 +5207,14 @@ class LiveDemoService:
         if not images:
             raise DemoError("COCO GT 未包含任何 images 条目，无法开展事后对比。", status_code=400)
 
-        chosen_img: Optional[Dict[str, Any]] = None
+        # Image IDs select a row, but cannot establish the identity of its pixels.
+        # A declared matching hash elsewhere prevents a weaker name-only match.
+        sha_matches = [
+            im for im in images
+            if any(str(im.get(k) or "").strip().lower() == uploaded_sha
+                   for k in ("sha256", "image_sha256", "source_image_sha256", "file_sha256"))
+        ]
+        name_matches = [] if sha_matches else [im for im in images if filename_matches(im)]
         if target_image_id is not None:
             if type(target_image_id) is not int:
                 raise DemoError("image_id 必须是整数。", status_code=400)
@@ -5217,30 +5224,20 @@ class LiveDemoService:
             chosen_img = matches[0]
         elif len(images) == 1:
             chosen_img = images[0]
+        elif len(sha_matches) == 1:
+            chosen_img = sha_matches[0]
+        elif len(name_matches) == 1:
+            chosen_img = name_matches[0]
         else:
-            sha_matches = [
-                im for im in images
-                if any(
-                    str(im.get(k) or "").strip().lower() == uploaded_sha
-                    for k in ("sha256", "image_sha256", "source_image_sha256", "file_sha256")
-                )
+            avail = [
+                {"id": int(im["id"]), "file_name": im.get("file_name"), "width": im.get("width"), "height": im.get("height")}
+                for im in images
             ]
-            if len(sha_matches) == 1:
-                chosen_img = sha_matches[0]
-            else:
-                name_matches = [im for im in images if filename_matches(im)]
-                if not sha_matches and len(name_matches) == 1:
-                    chosen_img = name_matches[0]
-                else:
-                    avail = [
-                        {"id": int(im["id"]), "file_name": im.get("file_name"), "width": im.get("width"), "height": im.get("height")}
-                        for im in images
-                    ]
-                    raise DemoError(
-                        "多图 COCO GT 未能唯一匹配上传板卡，请在提交时明确选择目标 image_id。",
-                        status_code=400,
-                        details={"available_images": avail},
-                    )
+            raise DemoError(
+                "多图 COCO GT 未能唯一匹配上传板卡，请在提交时明确选择目标 image_id。",
+                status_code=400,
+                details={"available_images": avail},
+            )
 
         gt_w, gt_h = int(chosen_img["width"]), int(chosen_img["height"])
         if (gt_w, gt_h) != (orig_w, orig_h):
@@ -5275,7 +5272,7 @@ class LiveDemoService:
             identity_basis = "sha256_match"
             mapping_source = "auto_sha256"
             identity_note = "已核对 COCO 条目声明的图像 SHA-256 与上传原图完全一致。"
-        elif filename_matches(chosen_img):
+        elif len(name_matches) == 1 and name_matches[0] is chosen_img:
             image_identity_verified = False
             identity_basis = "filename_and_dimensions_only"
             mapping_source = "auto_filename_match"
@@ -5287,7 +5284,7 @@ class LiveDemoService:
             identity_note = "由用户显式确认将上传图像映射至选定 COCO GT（未经过图像字节验证）。"
         else:
             raise DemoError(
-                "上传图与目标 COCO GT 缺少身份对应依据（无 SHA-256 匹配，且文件名不同、经过改写或为通用占位名）。"
+                "上传图与目标 COCO GT 缺少身份对应依据（所选图像缺少匹配哈希，且无法凭原始文件名唯一对应）。"
                 "请核对原图，确认对应同一张图后再勾选人工映射。",
                 status_code=400,
                 details={

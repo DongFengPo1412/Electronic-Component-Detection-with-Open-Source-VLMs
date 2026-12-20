@@ -158,6 +158,35 @@ def test_unique_full_filename_wins_over_stem_or_board_id(tmp_path):
     assert result["post_hoc_eval"]["identity_basis"] == "filename_and_dimensions_only"
 
 
+@pytest.mark.parametrize("variant", ["legacy", "duplicate", "other_hash"])
+def test_explicit_id_is_not_proof_of_identity(tmp_path, variant):
+    service, job = _setup_service_with_job(str(tmp_path))
+    result = service.jobs_dir / job / "job_result.json"
+    coco = _make_base_coco()
+    image = coco["images"][0]
+    sha = image.pop("sha256")
+    if variant == "legacy":
+        raw = json.loads(result.read_text(encoding="utf-8"))
+        raw.pop("filename_normalized")
+        result.write_text(json.dumps(raw), encoding="utf-8")
+    else:
+        image.update(board_id="A", file_name="a/board.png")
+        other = dict(id=2, file_name="b/board.png", board_id="B", width=1000, height=1000)
+        if variant == "other_hash":
+            other.update(file_name="renamed.png", sha256=sha)
+            coco["annotations"].append(dict(coco["annotations"][0], id=91, image_id=2))
+        coco["images"].append(other)
+    original = result.read_bytes()
+    with pytest.raises(DemoError, match="缺少身份对应依据"):
+        service.evaluate_job_with_coco(job_id=job, coco_gt=coco, target_image_id=1)
+    assert result.read_bytes() == original
+    if variant == "other_hash":
+        assert service.evaluate_job_with_coco(job_id=job, coco_gt=coco)["post_hoc_eval"]["coco_image_id"] == 2
+    manual = service.evaluate_job_with_coco(job_id=job, coco_gt=coco, target_image_id=1,
+                                            confirm_manual_mapping=True)
+    assert manual["post_hoc_eval"]["identity_basis"] == "manual_user_confirmation"
+
+
 def test_manual_mapping_requires_explicit_boolean():
     from scripts.fics_final_demo import _mapping_options
     for payload in ({"confirm_manual_mapping": "false"}, {"target_image_id": 1.5},
