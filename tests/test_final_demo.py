@@ -309,15 +309,25 @@ def test_gt_free_upload_validation_modes_w_t_b_other_exports_and_posthoc_gt(tmp_
                 "bbox": [kept_box[0], kept_box[1], kept_box[2] - kept_box[0], kept_box[3] - kept_box[1]],
             }],
         }
-        cg_ok, _, rg_ok = _http_req(
+        # The filename was rewritten during upload. A matching storage name
+        # alone must not auto-confirm the annotation, even for one image.
+        rejected, _, _ = _http_req(
             f"{base}/api/jobs/{jb}/evaluate_gt",
             method="POST",
             body=json.dumps({"coco_gt": good_coco}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )
+        assert rejected == 400
+        cg_ok, _, rg_ok = _http_req(
+            f"{base}/api/jobs/{jb}/evaluate_gt",
+            method="POST",
+            body=json.dumps({"coco_gt": good_coco, "confirm_manual_mapping": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
         assert cg_ok == 200
         ev = json.loads(rg_ok.decode("utf-8"))
         assert ev["gt_loaded"] is True
+        assert ev["post_hoc_eval"]["identity_basis"] == "manual_user_confirmation"
         assert ev["post_hoc_eval"]["metrics"]["tp"] == 1
         assert ev["post_hoc_eval"]["pre_verifier_metrics"]["fp"] == 1
     finally:

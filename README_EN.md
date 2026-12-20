@@ -33,7 +33,7 @@ python -m pytest -q tests/test_round32_scope_validation_and_alignment.py tests/t
 
 For live inference, supply local images and model weights using the [runtime template](configs/fics_local_runtime.example.yaml). Set the workspace, runtime configuration and results index in a local copy of the [startup template](configs/fics_final_demo.example.json). See the [Chinese guide](README.md) for replay commands, GPU dependencies and archived experiments.
 
-For multi-image COCO files, select an image ID when needed. Confirm renamed images manually only after checking the match. A conflicting image hash is rejected. Standalone query scores survive reload and export. Changing the parent annotation, source image or selected ID retires mismatched scores and match details together.
+For multi-image COCO files, select an image ID when needed. Without a hash, automatic matching requires the same dimensions and full filename including the extension. The image remains unverified. A board ID alone, a rewritten name or a generic placeholder requires manual confirmation even with an image ID. Conflicting hashes are rejected. Standalone query scores survive reload and export. Changing the parent annotation, source image or selected ID retires mismatched scores and match details together.
 
 Scoring requires integer image IDs, an explicit `annotations` array and valid boxes within each image. An empty array means no objects. Invalid submissions leave prior scores intact. Markdown reports identify the scoring scope and window coordinates, with `N/A` for undefined metrics. Class names are trimmed and lowercased before scoring. Omitting both scope fields selects full-image scoring. Misspellings such as `evalScope` and `evalWindows` are rejected.
 

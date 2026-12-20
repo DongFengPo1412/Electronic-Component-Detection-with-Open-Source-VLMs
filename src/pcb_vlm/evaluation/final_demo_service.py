@@ -1833,6 +1833,8 @@ class LiveDemoService:
             "schema_version": "fics_upload_preflight_v1",
             "upload_id": upload_id,
             "safe_filename": safe_name,
+            # A lossy filesystem name is unsuitable as evidence of identity.
+            "filename_normalized": pathlib.Path(raw_filename.replace("\\", "/")).name != safe_name,
             "board_id": board_key,
             "source_image_path": str(src_path),
             "source_image_sha256": img_sha,
@@ -2678,6 +2680,7 @@ class LiveDemoService:
                 "upload_id": upload_id,
                 "board_id": meta["board_id"],
                 "safe_filename": meta["safe_filename"],
+                "filename_normalized": meta.get("filename_normalized", False),
                 "source_image_path": meta["source_image_path"],
                 "source_image_sha256": meta["source_image_sha256"],
                 "orig_wh": meta["orig_wh"],
@@ -2982,6 +2985,7 @@ class LiveDemoService:
                 "upload_id": upload_id,
                 "board_id": board_id,
                 "safe_filename": meta["safe_filename"],
+                "filename_normalized": meta.get("filename_normalized", False),
                 "source_image_path": meta["source_image_path"],
                 "source_image_sha256": meta["source_image_sha256"],
                 "orig_wh": meta["orig_wh"],
@@ -4883,6 +4887,7 @@ class LiveDemoService:
             "upload_id": job_spec["upload_id"],
             "board_id": job_spec["board_id"],
             "safe_filename": job_spec["safe_filename"],
+            "filename_normalized": job_spec.get("filename_normalized", False),
             "source_image_sha256": job_spec["source_image_sha256"],
             "model_key": job_spec["model_key"],
             "model_display_name": job_spec["model_display_name"],
@@ -5177,7 +5182,20 @@ class LiveDemoService:
         res = self.get_job_result(job_id)
         orig_w, orig_h = int(res["orig_wh"][0]), int(res["orig_wh"][1])
         safe_fname = str(res["safe_filename"])
-        board_stem = pathlib.Path(safe_fname).stem.lower()
+        if type(confirm_manual_mapping) is not bool:
+            raise DemoError("人工确认须使用布尔值。", status_code=400)
+
+        def filename_matches(image):
+            # Keep the extension. Board IDs and generated fallback names are
+            # useful for display, but distinct uploads can share either one.
+            name = image.get("file_name")
+            return (
+                isinstance(name, str) and bool(safe_fname)
+                and not res.get("filename_normalized")
+                and pathlib.Path(safe_fname).stem.lower() not in {"board_upload", "upload"}
+                and name.replace("\\", "/").rsplit("/", 1)[-1] == safe_fname
+            )
+
         uploaded_sha = str(res["source_image_sha256"]).strip().lower()
 
         try:
@@ -5210,19 +5228,9 @@ class LiveDemoService:
             if len(sha_matches) == 1:
                 chosen_img = sha_matches[0]
             else:
-                stem_matches = [
-                    im for im in images
-                    if (
-                        str(im.get("file_name") or "").strip()
-                        and (
-                            pathlib.Path(str(im.get("file_name") or "")).name.lower() == safe_fname.lower()
-                            or pathlib.Path(str(im.get("file_name") or "")).stem.lower() == board_stem
-                        )
-                    )
-                    or (str(im.get("board_id") or "").strip().lower() == board_stem and bool(board_stem))
-                ]
-                if len(stem_matches) == 1:
-                    chosen_img = stem_matches[0]
+                name_matches = [im for im in images if filename_matches(im)]
+                if not sha_matches and len(name_matches) == 1:
+                    chosen_img = name_matches[0]
                 else:
                     avail = [
                         {"id": int(im["id"]), "file_name": im.get("file_name"), "width": im.get("width"), "height": im.get("height")}
@@ -5262,21 +5270,12 @@ class LiveDemoService:
 
         has_sha_match = bool(declared_shas) and all(s == uploaded_sha for s in declared_shas)
         coco_fname = str(chosen_img.get("file_name") or "").strip()
-        coco_fname_base = pathlib.Path(coco_fname).name.lower() if coco_fname else ""
-        coco_stem = pathlib.Path(coco_fname).stem.lower() if coco_fname else ""
-        coco_bid = str(chosen_img.get("board_id") or "").strip().lower()
-        has_name_match = bool(
-            (coco_fname_base and coco_fname_base == safe_fname.lower())
-            or (coco_stem and board_stem and coco_stem == board_stem)
-            or (coco_bid and board_stem and coco_bid == board_stem)
-        )
-
         if has_sha_match:
             image_identity_verified = True
             identity_basis = "sha256_match"
             mapping_source = "auto_sha256"
             identity_note = "已核对 COCO 条目声明的图像 SHA-256 与上传原图完全一致。"
-        elif has_name_match:
+        elif filename_matches(chosen_img):
             image_identity_verified = False
             identity_basis = "filename_and_dimensions_only"
             mapping_source = "auto_filename_match"
@@ -5285,11 +5284,11 @@ class LiveDemoService:
             image_identity_verified = False
             identity_basis = "manual_user_confirmation"
             mapping_source = "user_confirmed_manual_mapping"
-            identity_note = "由用户显式确认将不同名/改名图像映射至选定 COCO GT（未经过图像字节验证）。"
+            identity_note = "由用户显式确认将上传图像映射至选定 COCO GT（未经过图像字节验证）。"
         else:
             raise DemoError(
-                "上传图与目标 COCO GT 缺少身份对应依据（文件名不一致且无 SHA-256 匹配；单图或同尺寸本身不构成同图证明）。"
-                "若为人为改名后的同一板卡，请勾选并显式确认人工映射。",
+                "上传图与目标 COCO GT 缺少身份对应依据（无 SHA-256 匹配，且文件名不同、经过改写或为通用占位名）。"
+                "请核对原图，确认对应同一张图后再勾选人工映射。",
                 status_code=400,
                 details={
                     "requires_manual_confirmation": True,

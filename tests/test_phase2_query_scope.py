@@ -110,6 +110,54 @@ def test_standalone_score_survives_read_and_export_until_parent_remaps(tmp_path)
     assert not export()["gt_loaded"]
 
 
+@pytest.mark.parametrize("uploaded,reference,board_id", [
+    ("board.png", "board.jpeg", "different"),
+    ("board.png", "unrelated.png", "board"),
+    ("board_upload.png", "board_upload.png", "board_upload"),
+    ("upload.png", "upload.png", "upload"),
+])
+def test_weak_names_require_confirmation_and_preserve_scores(tmp_path, uploaded, reference, board_id):
+    service, job = _setup_service_with_job(str(tmp_path))
+    result = service.jobs_dir / job / "job_result.json"
+    raw = json.loads(result.read_text(encoding="utf-8"))
+    raw.update(safe_filename=uploaded, roi=dict(image_path="unused", offset_x=0, offset_y=0))
+    result.write_text(json.dumps(raw), encoding="utf-8")
+    coco = _make_base_coco()
+    # Even renamed or generic filenames remain valid with matching hashes.
+    initial = service.evaluate_job_with_coco(job_id=job, coco_gt=coco)
+    assert initial["post_hoc_eval"]["image_identity_verified"]
+    q = service.execute_composite_query(job_id=job, query_text="找出左半边所有电阻")
+    args = dict(job_id=job, query_id=q["query_id"])
+    service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
+    query = result.parent / "composite_queries" / (q["query_id"] + ".json")
+    before = result.read_bytes(), query.read_bytes()
+    image = coco["images"][0]
+    image.pop("sha256")
+    image.update(file_name=reference, board_id=board_id)
+    for confirm in (False, "false"):
+        with pytest.raises(DemoError):
+            service.evaluate_job_with_coco(job_id=job, coco_gt=coco, target_image_id=1,
+                                           confirm_manual_mapping=confirm)
+    with pytest.raises(DemoError, match="缺少身份对应依据"):
+        service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
+    assert (result.read_bytes(), query.read_bytes()) == before
+    accepted = service.evaluate_job_with_coco(job_id=job, coco_gt=coco, confirm_manual_mapping=True)
+    assert accepted["post_hoc_eval"]["identity_basis"] == "manual_user_confirmation"
+    assert not accepted["post_hoc_eval"]["image_identity_verified"]
+
+
+def test_unique_full_filename_wins_over_stem_or_board_id(tmp_path):
+    service, job = _setup_service_with_job(str(tmp_path))
+    coco = _make_base_coco()
+    coco["images"][0].pop("sha256")
+    coco["images"][0].update(file_name="images/board.png", board_id="board-png")
+    coco["images"].append(dict(id=2, file_name="board.jpeg", board_id="board",
+                               width=1000, height=1000))
+    result = service.evaluate_job_with_coco(job_id=job, coco_gt=coco)
+    assert result["post_hoc_eval"]["coco_image_id"] == 1
+    assert result["post_hoc_eval"]["identity_basis"] == "filename_and_dimensions_only"
+
+
 def test_manual_mapping_requires_explicit_boolean():
     from scripts.fics_final_demo import _mapping_options
     for payload in ({"confirm_manual_mapping": "false"}, {"target_image_id": 1.5},
