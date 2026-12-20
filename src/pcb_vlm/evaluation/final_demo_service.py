@@ -795,7 +795,7 @@ def _match_preds_with_gt(
 
     gt_rows: List[Dict[str, Any]] = []
     for gi, g in enumerate(gts):
-        row = dict(g)
+        row = dict(g, label=str(g["label"]).strip().lower())
         if gi in gt_match:
             row["match_status"] = "TP_GT"
             row["matched_iou"] = gt_match[gi][1]
@@ -806,7 +806,7 @@ def _match_preds_with_gt(
 
     pred_rows: List[Dict[str, Any]] = []
     for pi, p in enumerate(preds):
-        row = dict(p)
+        row = dict(p, label=str(p["label"]).strip().lower())
         if pi in pred_match:
             row["match_status"] = "TP"
             row["matched_gt_id"] = pred_match[pi][0]
@@ -841,7 +841,7 @@ def _match_preds_with_gt(
             "tp": c_tp,
             "fp": c_fp,
             "fn": c_fn,
-            "precision": round(c_p, 6),
+            "precision": round(c_p, 6) if c_preds else None,
             "recall": c_r,
             "recall_display": r_disp,
             "f1": c_f1,
@@ -870,7 +870,7 @@ def _match_preds_with_gt(
             "fn": fn_tot,
             "total_gt": len(gt_rows),
             "total_predictions": len(pred_rows),
-            "precision": round(prec, 6),
+            "precision": round(prec, 6) if pred_rows else None,
             "recall": rec,
             "recall_display": rec_disp,
             "f1": f1,
@@ -918,7 +918,7 @@ def _match_preds_with_gt_class_agnostic(
 
     gt_rows: List[Dict[str, Any]] = []
     for gi, g in enumerate(gts):
-        row = dict(g)
+        row = dict(g, label=str(g["label"]).strip().lower())
         if gi in gt_match:
             row["match_status"] = "TP_GT"
             row["matched_iou"] = gt_match[gi][1]
@@ -957,7 +957,7 @@ def _match_preds_with_gt_class_agnostic(
             "tp": c_tp,
             "fp": 0,
             "fn": c_fn,
-            "precision": 0.0,
+            "precision": None,  # Proposals have no predicted class.
             "recall": c_r,
             "recall_display": r_disp,
             "f1": None,
@@ -979,7 +979,7 @@ def _match_preds_with_gt_class_agnostic(
             "fn": fn_tot,
             "total_gt": len(gt_rows),
             "total_predictions": len(pred_rows),
-            "precision": round(prec, 6),
+            "precision": round(prec, 6) if pred_rows else None,
             "recall": rec,
             "recall_display": f"{rec * 100:.2f}%" if rec is not None else "N/A (GT=0)",
             "f1": f1,
@@ -1158,7 +1158,7 @@ class ResearchReplayStore:
             }
             rep = json.loads(verified_arts["replay_report"].read_text(encoding="utf-8"))
             coco = json.loads(verified_arts["gt_coco"].read_text(encoding="utf-8"))
-            cat_map = {int(c["id"]): str(c["name"]).lower() for c in coco["categories"]}
+            cat_map = {int(c["id"]): str(c["name"]).strip().lower() for c in coco["categories"]}
 
             boards: Dict[str, Dict[str, Any]] = {}
             img_id_to_board: Dict[int, str] = {}
@@ -5293,7 +5293,7 @@ class LiveDemoService:
                 },
             )
 
-        cat_map = {int(c["id"]): str(c["name"]).lower() for c in coco_gt["categories"]}
+        cat_map = {int(c["id"]): str(c["name"]).strip().lower() for c in coco_gt["categories"]}
         target_id = int(chosen_img["id"])
         gts = []
         for ann in coco_gt["annotations"]:
@@ -5305,6 +5305,15 @@ class LiveDemoService:
                 "label": cat_map[int(ann["category_id"])],
                 "bbox_xyxy": [x, y, x + w, y + h],
             })
+
+        # Standard COCO may omit both extensions. Do not silently score a
+        # partial annotation as a full board when keys use a different casing.
+        for source in (coco_gt, chosen_img):
+            for key in source:
+                if key in ("eval_scope", "eval_windows") or not isinstance(key, str):
+                    continue
+                if re.sub(r"[\s_-]", "", key.lower()) in {"evalscope", "evalwindow", "evalwindows"}:
+                    raise DemoError(f"评测范围字段 {key!r} 请使用 eval_scope 或 eval_windows。", status_code=400)
 
         has_top_scope = "eval_scope" in coco_gt
         has_img_scope = "eval_scope" in chosen_img
@@ -5697,7 +5706,7 @@ class LiveDemoService:
 
         scoped_gts = [
             g for g in all_gts
-            if str(g["label"]).lower() in target_set
+            if str(g["label"]).strip().lower() in target_set
             and box_in_composite_region(g["bbox_xyxy"], orig_wh=orig_wh, region_mode=region_mode)[0]
         ]
         scoped_preds = []

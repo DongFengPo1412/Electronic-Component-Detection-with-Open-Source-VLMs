@@ -117,3 +117,66 @@ def test_manual_mapping_requires_explicit_boolean():
         with pytest.raises(DemoError):
             _mapping_options(payload)
     assert _mapping_options({"target_image_id": "0"})["target_image_id"] == 0
+
+
+def test_class_normalization_survives_scoring_and_query_export(tmp_path):
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    job["roi"] = {"image_path": "unused", "offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(job), encoding="utf-8")
+    gt = _make_base_coco()
+    gt["categories"][1]["name"] = " Resistor "
+    score = svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)["post_hoc_eval"]
+    assert score["gts"][0]["label"] == "resistor"
+    for metrics in score["metrics"]["per_class"].values():
+        assert metrics["tp"] + metrics["fn"] == metrics["gt_count"]
+        assert metrics["fn"] >= 0
+    query = svc.execute_composite_query(job_id=jid, query_text="只找电阻")
+    args = dict(job_id=jid, query_id=query["query_id"])
+    svc.evaluate_composite_query_posthoc_gt(**args, coco_gt=gt)
+    exported = json.loads(svc.export_composite_query_json(**args)[0])["post_hoc_query_eval"]
+    for row in (score["metrics"]["per_class"]["resistor"], exported):
+        assert (row["gt_count"], row["tp"], row["fp"], row["fn"]) == (1, 1, 1, 0)
+        assert row["f1"] == pytest.approx(2 / 3, abs=1e-6)
+
+
+@pytest.mark.parametrize("on_image", [True, False])
+def test_misspelled_scope_does_not_replace_partial_score(tmp_path, on_image):
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    gt = _make_base_coco()
+    svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)
+    saved = path.read_bytes()
+    dest = gt["images"][0] if on_image else gt
+    dest["evalScope"] = gt.pop("eval_scope")
+    dest["evalWindows"] = gt.pop("eval_windows")
+    with pytest.raises(DemoError) as error:
+        svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)
+    assert error.value.status_code == 400
+    assert saved == path.read_bytes()
+
+
+def test_empty_predictions_have_no_precision_across_reports(tmp_path):
+    svc, jid = _setup_service_with_job(str(tmp_path))
+    path = svc.jobs_dir / jid / "job_result.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    job.update(predictions=[], kept_predictions_count=0, instruction_spec={"target_class": "resistor"})
+    path.write_text(json.dumps(job), encoding="utf-8")
+    score = svc.evaluate_job_with_coco(job_id=jid, coco_gt=_make_base_coco())["post_hoc_eval"]
+    for key in ("metrics", "single_class_eval", "class_agnostic_eval"):
+        assert score[key]["precision"] is None
+        assert score[key]["recall"] == 0
+        assert score[key]["f1"] == 0
+
+
+@pytest.mark.parametrize("text", [
+    "找出不是电阻的所有元件", "不识别电阻", "do not detect resistors",
+    "只要最左边的一个电阻", "find the leftmost resistor", "不要检测左侧电阻",
+])
+def test_unsupported_intents_are_not_positive_filters(text):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    for parse in (parse_pcb_language_instruction, parse_spatial_pcb_instruction, parse_composite_query):
+        assert not parse(text)["ok"]

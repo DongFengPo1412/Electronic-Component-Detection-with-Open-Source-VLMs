@@ -35,4 +35,6 @@ For live inference, supply local images and model weights using the [runtime tem
 
 For multi-image COCO files, select an image ID when needed. Confirm renamed images manually only after checking the match. A conflicting image hash is rejected. Standalone query scores survive reload and export. Changing the parent annotation, source image or selected ID retires mismatched scores and match details together.
 
-Scoring requires integer image IDs, an explicit `annotations` array and valid boxes within each image. An empty array means no objects. Invalid submissions leave prior scores intact. Markdown reports identify the scoring scope and window coordinates, with `N/A` for undefined metrics. For exclusion queries, use the form `除电阻外的所有器件` (all components except resistors).
+Scoring requires integer image IDs, an explicit `annotations` array and valid boxes within each image. An empty array means no objects. Invalid submissions leave prior scores intact. Markdown reports identify the scoring scope and window coordinates, with `N/A` for undefined metrics. Class names are trimmed and lowercased before scoring. Omitting both scope fields selects full-image scoring. Misspellings such as `evalScope` and `evalWindows` are rejected.
+
+For exclusions in composite queries, use `除电阻外的所有器件` (all components except resistors). The parser rejects ambiguous negatives such as “do not detect resistors” and ranking requests such as “the leftmost resistor”. A left-half query selects all matching components in that half.
