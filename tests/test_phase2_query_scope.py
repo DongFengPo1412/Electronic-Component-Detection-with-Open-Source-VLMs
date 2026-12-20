@@ -180,3 +180,10 @@ def test_unsupported_intents_are_not_positive_filters(text):
 
     for parse in (parse_pcb_language_instruction, parse_spatial_pcb_instruction, parse_composite_query):
         assert not parse(text)["ok"]
+
+
+def test_separate_counts_are_not_a_negative_command():
+    spec = parse_composite_query("分别统计电容和电阻")
+    assert spec["ok"] and spec["count_requested"]
+    assert set(spec["target_classes"]) == {"capacitor", "resistor"}
+    assert not parse_composite_query("请别统计电阻")["ok"]

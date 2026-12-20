@@ -66,7 +66,7 @@ _ALL_CLASSES_PHRASES: Tuple[str, ...] = (
 )
 
 _NEGATION_PHRASES: Tuple[str, ...] = (
-    r"不\s*(?:是|识别|找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位)|别(?:找|识别|检测|统计)|去掉|忽略",
+    r"不\s*(?:是|识别|找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位)|(?<![分识类])别\s*(?:找|识别|检测|统计)|去掉|忽略",
     r"\b(?:not|no|excluding|ignore|omit|don['’]t|isn['’]t|aren['’]t)\b",
     r"除.+?外", r"除了", r"以外", r"之外", r"不含", r"不包[含括]", r"不要", r"排除", r"非", r"\bexcept\b", r"\bwithout\b", r"\bexclude\b",
 )
