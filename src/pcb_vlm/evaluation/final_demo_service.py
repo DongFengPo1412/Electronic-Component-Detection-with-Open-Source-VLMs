@@ -5711,8 +5711,18 @@ class LiveDemoService:
         if not qp.is_file():
             raise DemoError(f"复合查询记录不存在：{query_id!r}", status_code=404)
         query = json.loads(qp.read_text(encoding="utf-8"))
+        # Older queries filtered on normalized labels but counted and scored raw labels.
+        # Repair only the in-memory copy. Keep any affected score as history until rescored.
+        changed_labels = False
+        for pred in query.get("predictions", []):
+            label = str(pred["label"]).strip().lower()
+            if label != pred["label"]:
+                pred["label"] = label
+                changed_labels = True
+        if changed_labels:
+            query["class_counts"] = _count_classes(query["predictions"])
         if query.get("post_hoc_query_eval"):
-            if (self._query_scope_changed(query) or not self._query_score_current(
+            if (changed_labels or self._query_scope_changed(query) or not self._query_score_current(
                     query["post_hoc_query_eval"], self.get_job_result(job_id))):
                 query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
                 for key in ("predictions_matched", "scoped_gts"):
@@ -5773,7 +5783,7 @@ class LiveDemoService:
         windows = phe["eval_windows"]
         outside = 0
         for prediction in q_doc["predictions"]:
-            if prediction["label"] not in target_set or not box_in_composite_region(
+            if str(prediction["label"]).strip().lower() not in target_set or not box_in_composite_region(
                 prediction["bbox_xyxy"], orig_wh=orig_wh, region_mode=region_mode
             )[0]:
                 continue

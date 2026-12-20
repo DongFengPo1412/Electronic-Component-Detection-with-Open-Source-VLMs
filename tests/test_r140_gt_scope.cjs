@@ -151,3 +151,46 @@ async function checkPendingMapping() {
   console.log("GT input lock, retry and same-job reload passed");
 }
 checkPendingMapping().catch(error => { console.error(error); process.exitCode = 1; });
+
+async function checkQueryExports() {
+  const controls = {};
+  const $ = id => controls[id] ??= elem();
+  const state = {activeJobId: "A", activeResult: {predictions: [{}, {}]}, pendingQueries: new Set()};
+  const ctx = {
+    STATE: state, $, window: {location: {}}, renderClassCounts() {}, renderOverlay() {},
+    async apiJson(url, options) {
+      const text = JSON.parse(options.body).query_text;
+      if (text !== "只要电容") throw Error("不支持该范围");
+      return {job_id: "A", query_id: "cap", predicted_count: 1, query_spec: {raw_query: text}};
+    }
+  };
+  vm.createContext(ctx);
+  vm.runInContext(source.slice(source.indexOf("  async function scoreActiveQuery("),
+    source.indexOf("  // ===== Compare Tab")) +
+    source.slice(source.indexOf('    $("btnExportJson").onclick'), source.indexOf("    // Compare controls")), ctx);
+  const submit = text => ctx.runCompositeQuery($("inpCompositeQuery").value = text);
+  for (const invalid of ["找电阻和LED", "  "]) {
+    await submit("只要电容");
+    for (const id of ["btnExportJson", "btnExportPng"]) {
+      assert.equal($(id).disabled, false);
+      $(id).onclick();
+      assert.match(ctx.window.location.href, /\/A\/cap$/);
+    }
+    await submit(invalid);
+    assert.equal($("queryScopeScore").hidden, true);
+    assert.match($("predCountLabel").textContent, /上次/);
+    assert.match($("queryFeedbackBox").textContent, /只要电容/);
+    for (const id of ["btnExportJson", "btnExportPng"]) {
+      assert.equal($(id).disabled, true);
+      ctx.window.location.href = "";
+      $(id).onclick();
+      assert.equal(ctx.window.location.href, "");
+    }
+  }
+  state.liveCoco = {};
+  await submit("只要电容");
+  assert.match($("queryFeedbackBox").textContent, /评分失败/);
+  assert.equal($("btnExportJson").disabled, false);
+  console.log("Rejected queries cannot export a previous result");
+}
+checkQueryExports().catch(error => { console.error(error); process.exitCode = 1; });

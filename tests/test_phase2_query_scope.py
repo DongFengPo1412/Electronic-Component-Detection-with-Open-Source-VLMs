@@ -196,6 +196,43 @@ def test_manual_mapping_requires_explicit_boolean():
     assert _mapping_options({"target_image_id": "0"})["target_image_id"] == 0
 
 
+@pytest.mark.parametrize("label", [" Resistor ", "RESISTOR"])
+def test_query_counts_and_score_normalize_prediction_labels(tmp_path, label):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    raw = json.loads(path.read_text(encoding="utf8"))
+    raw["roi"] = {"offset_x": 0, "offset_y": 0}
+    raw["predictions"][0]["label"] = label
+    path.write_text(json.dumps(raw), encoding="utf8")
+    original = path.read_bytes()
+    query = service.execute_composite_query(job_id=job, query_text="找左半边的电阻")
+    assert query["predicted_count"] == query["class_counts"]["resistor"] == 2
+    args = dict(job_id=job, query_id=query["query_id"])
+    coco = _make_base_coco()
+    coco.pop("eval_scope")
+    coco.pop("eval_windows")
+    # Emulate an older query with a noncanonical label and an undercount.
+    file = path.parent / "composite_queries" / (query["query_id"] + ".json")
+    query["predictions"][0]["label"] = label
+    query["class_counts"]["resistor"] = 1
+    query["post_hoc_query_eval"] = {"pred_count": 1, "f1": 0.0}
+    query["gt_loaded"] = True
+    file.write_text(json.dumps(query), encoding="utf8")
+    before = file.read_bytes()
+    older = service.get_composite_query(**args)
+    assert not older["gt_loaded"] and "post_hoc_query_eval" not in older
+    assert older["legacy_post_hoc_query_eval"] == query["post_hoc_query_eval"]
+    assert file.read_bytes() == before
+    scored = service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
+    score = scored["post_hoc_query_eval"]
+    assert (score["pred_count"], score["tp"], score["fp"], score["fn"]) == (2, 1, 1, 0)
+    assert score["f1"] == pytest.approx(2 / 3, abs=1e-6)
+    exported = json.loads(service.export_composite_query_json(**args)[0])
+    assert exported["class_counts"]["resistor"] == 2
+    assert exported["post_hoc_query_eval"] == score
+    assert path.read_bytes() == original
+
+
 def test_class_normalization_survives_scoring_and_query_export(tmp_path):
     svc, jid = _setup_service_with_job(str(tmp_path))
     path = svc.jobs_dir / jid / "job_result.json"
@@ -347,6 +384,10 @@ def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, co
 
 
 @pytest.mark.parametrize("text", [
+    "只要电容，电阻除外", "count resistors outside the left half",
+    "找电阻和电池", "find resistors and batteries", "只找上方的电阻",
+    "只统计图像左1/3内的电阻", "右侧三分之一的电容", "count resistors in the top third",
+    "count resistors in the bottom-quarter", "count resistors on the right hand side",
     "只要电容，跳过电阻", "找电容，滤掉电阻", "count non-resistors",
     "resistors in the top-side", "resistors in the left-region", "找电阻和发光二极管",
     "只要电容，不计电阻", "不计电阻", "找电阻和LED", "找电阻和 LED", "电阻和connector",

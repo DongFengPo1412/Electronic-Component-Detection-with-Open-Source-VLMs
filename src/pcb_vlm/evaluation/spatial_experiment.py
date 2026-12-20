@@ -20,7 +20,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _COUNT_PATTERNS,
     _NEGATION_PHRASES,
     _WHOLE_REGION,
-    _RANKED_REGION_PATTERNS,
+    _UNSUPPORTED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _SIX_CLASS_SET,
     _scope_text,
@@ -50,7 +50,7 @@ _RIGHT_HALF_PATTERNS: Tuple[str, ...] = (
     r"右半边", r"右半侧", r"右半部", r"右半区", r"右半", r"右侧", r"右边", r"\bright\s+half\b", r"\bright\s+side\b",
 )
 _UNSUPPORTED_SPATIAL_PATTERNS: Tuple[str, ...] = (
-    *_RANKED_REGION_PATTERNS,
+    *_UNSUPPORTED_REGION_PATTERNS,
     r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
     r"左上", r"右上", r"左下", r"右下", r"上半", r"下半", r"上边", r"下边", r"上侧", r"下侧",
     r"上方", r"下方", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",

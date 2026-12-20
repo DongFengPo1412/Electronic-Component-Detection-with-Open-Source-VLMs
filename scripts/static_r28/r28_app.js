@@ -124,6 +124,7 @@
   function clearStaleResults() {
     if (STATE.pollTimer) { clearTimeout(STATE.pollTimer); STATE.pollTimer = null; }
     STATE.liveGtSeq += 1;
+    STATE.querySeq = (STATE.querySeq || 0) + 1;
     STATE.activeJobId = null;
     STATE.activeJobStatus = null;
     STATE.activeResult = null;
@@ -696,7 +697,13 @@
     $("queryScopeScore").hidden = false;
   }
 
+  function setQueryExportEnabled(enabled) {
+    $("btnExportJson").disabled = !enabled;
+    $("btnExportPng").disabled = !enabled;
+  }
+
   function renderQuery(q) {
+    setQueryExportEnabled(true);
     const box = $("queryFeedbackBox");
     $("queryScopeScore").hidden = true;
     STATE.activeQuery = q;
@@ -728,32 +735,46 @@
       box.style.display = "block";
       return;
     }
-    if (!String(qText || "").trim()) {
-      box.className = "notice n-err";
-      box.textContent = "请输入查询指令（例如：只找电阻，但只统计左半边）。";
-      box.style.display = "block";
-      return;
-    }
     const jid = STATE.activeJobId;
     if (STATE.pendingQueries.has(jid)) return;
-    STATE.pendingQueries.add(jid);
     const querySeq = (STATE.querySeq || 0) + 1;
     STATE.querySeq = querySeq;
+    const isCurrent = () => STATE.activeJobId === jid && STATE.querySeq === querySeq;
+    setQueryExportEnabled(false);
     $("queryScopeScore").hidden = true;
+    const previous = STATE.activeQuery?.query_spec?.raw_query;
+    if (STATE.activeQuery) $("predCountLabel").textContent = "上次查询筛选框数（预测数量，需复核）";
+    const showFailure = message => {
+      box.className = "notice n-err";
+      box.textContent = message + (previous ? ` 仍显示上次查询「${previous}」。` : " 仍显示原结果。")
+        + " 请重新查询后再导出。";
+      box.style.display = "block";
+    };
+    if (!String(qText || "").trim()) {
+      showFailure("请输入查询指令（例如：只找电阻，但只统计左半边）。");
+      return;
+    }
+    STATE.pendingQueries.add(jid);
     try {
       const q = await apiJson("/api/composite/query", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ job_id: STATE.activeJobId, query_text: qText }),
       });
-      if (STATE.activeJobId !== jid || STATE.querySeq !== querySeq) return;
+      if (!isCurrent()) return;
       renderQuery(q);
-      if (STATE.liveCoco) await scoreActiveQuery(q, STATE.liveCoco);
+      if (STATE.liveCoco) {
+        const coco = STATE.liveCoco;
+        try {
+          await scoreActiveQuery(q, coco);
+        } catch (err) {
+          if (!isCurrent() || STATE.activeQuery !== q || STATE.liveCoco !== coco) return;
+          box.className = "notice n-warn";
+          box.textContent += ` 查询已完成，评分失败：${err.message}`;
+        }
+      }
     } catch (err) {
-      if (STATE.activeJobId !== jid || STATE.querySeq !== querySeq) return;
-      box.className = "notice n-err";
-      box.textContent = `当前主线不支持该查询或参数有误：${err.message}`;
-      box.style.display = "block";
+      if (isCurrent()) showFailure(`查询失败：${err.message}`);
     } finally {
       STATE.pendingQueries.delete(jid);
     }
@@ -1396,13 +1417,13 @@
     });
 
     $("btnExportJson").onclick = () => {
-      if (!STATE.activeJobId) return;
+      if (!STATE.activeJobId || $("btnExportJson").disabled) return;
       window.location.href = (STATE.activeQuery && STATE.activeQuery.query_id)
         ? `/api/composite/query_export/${encodeURIComponent(STATE.activeJobId)}/${encodeURIComponent(STATE.activeQuery.query_id)}`
         : `/api/jobs/${encodeURIComponent(STATE.activeJobId)}/export/json`;
     };
     $("btnExportPng").onclick = () => {
-      if (!STATE.activeJobId) return;
+      if (!STATE.activeJobId || $("btnExportPng").disabled) return;
       window.location.href = (STATE.activeQuery && STATE.activeQuery.query_id)
         ? `/api/composite/query_overlay/${encodeURIComponent(STATE.activeJobId)}/${encodeURIComponent(STATE.activeQuery.query_id)}`
         : `/api/jobs/${encodeURIComponent(STATE.activeJobId)}/export/overlay_png`;

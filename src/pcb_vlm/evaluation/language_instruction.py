@@ -32,13 +32,18 @@ _CLASS_PATTERNS: List[Tuple[str, Tuple[str, ...]]] = [
     ("ic", (r"集成电路", r"微控制器", r"单片机", r"主控芯片", r"芯片", r"(?<![a-z0-9])ics?(?![a-z0-9])")),
 ]
 
-_RANKED_REGION_PATTERNS = (
+# Reject unsupported qualifiers before any parser can fall back to a full board.
+_UNSUPPORTED_REGION_PATTERNS = (
+    r"[上下左右]方|\b(?:left|right)[-\s]+hand[-\s]+side\b",
+    r"\d+\s*[/／]\s*\d+|[一二三四五六七八九十\d]+分之|[⅓⅔¼¾]",
+    r"\b(?:thirds?|quarters?|quadrants?)\b",
+    r"\b(?:left|right|top|bottom|upper|lower)\s*\d+\s*[%％]",
     r"最[左右上下]|最靠[近左右上下]|最[远近]",
     r"\b(?:left|right|top|bottom|upper|lower)[ -]?most\b|\b(?:nearest|closest|farthest)\b",
 )
 
 _SPATIAL_PATTERNS: Tuple[str, ...] = (
-    *_RANKED_REGION_PATTERNS,
+    *_UNSUPPORTED_REGION_PATTERNS,
     r"左上", r"右上", r"左下", r"右下", r"左半", r"右半", r"上半", r"下半",
     r"上边", r"下边", r"上侧", r"下侧", r"左边", r"右边", r"左侧", r"右侧", r"上方", r"下方", r"中间", r"中央",
     r"区域", r"局部", r"附近", r"旁边", r"里面", r"边缘",
@@ -48,6 +53,7 @@ _SPATIAL_PATTERNS: Tuple[str, ...] = (
 )
 
 _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
+    ("电池", r"电池|\bbatter(?:y|ies)\b"),
     ("LED(非FICS六类)", r"\bleds?\b|发光二极管|指示灯"),
     ("时钟器件/clock(非FICS六类)", r"\bclocks?\b|时钟芯片"),
     ("连接器/接插件", r"连接器|接插件|插接件|\bconnectors?\b"),
@@ -72,6 +78,7 @@ _WHOLE_REGION = re.compile(
 )
 
 _NEGATION_PHRASES: Tuple[str, ...] = (
+    r"除\s*外|\boutside\b",
     r"跳过|略过|滤掉|过滤掉|剔除|去除|不\s*计(?:入)?|\bskip(?:ping)?\b|\bnon(?:\s*[-‐‑–]\s*|\s+)",
     r"不\s*(?:是|识别|找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位)|(?<![分识类])别\s*(?:找|识别|检测|统计)|去掉|忽略",
     r"\b(?:not|no|excluding|ignore|omit|don['’]t|isn['’]t|aren['’]t)\b",

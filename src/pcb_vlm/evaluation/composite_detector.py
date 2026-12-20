@@ -42,7 +42,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _COUNT_PATTERNS,
     _NEGATION_PHRASES,
     _WHOLE_REGION,
-    _RANKED_REGION_PATTERNS,
+    _UNSUPPORTED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _scope_text,
     _strip_spaces,
@@ -133,7 +133,7 @@ _BOTTOM_REGION_PATTERNS: Tuple[str, ...] = (
     r"下半边", r"下半侧", r"下半部", r"下半区", r"下半", r"下侧", r"下边", r"\bbottom\s+half\b", r"\blower\s+half\b",
 )
 _UNSUPPORTED_COMPOSITE_REGION_PATTERNS: Tuple[str, ...] = (
-    *_RANKED_REGION_PATTERNS,
+    *_UNSUPPORTED_REGION_PATTERNS,
     r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
     r"左上", r"右上", r"左下", r"右下", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",
     r"\btop[-\s]?(?:left|right)\b", r"\bbottom[-\s]?(?:left|right)\b", r"\bcorner\b", r"\bcenter\b", r"\bmiddle\b",
@@ -1163,7 +1163,7 @@ def execute_composite_query(
         if not inside:
             class_matched_outside_region += 1
             continue
-        cp = dict(item)
+        cp = dict(item, label=lbl)
         cp["center_xy"] = [center["cx"], center["cy"]]
         cp["detector_source"] = str(cp.get("detector_source") or ("vlm" if base_job_mode == "W" else "yolo11n"))
         cp["vlm_intervened"] = bool(cp.get("vlm_intervened", False))
