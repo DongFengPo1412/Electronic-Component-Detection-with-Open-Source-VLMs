@@ -101,6 +101,16 @@ class TestRound32ScopeValidationAndAlignment(unittest.TestCase):
             empty = svc.evaluate_job_with_coco(job_id=jid, coco_gt=dict(good, annotations=[]))
             self.assertEqual(empty["post_hoc_eval"]["metrics"]["fp"], 4)
 
+    def test_subpixel_gt_and_window_remain_nonempty(self):
+        with tempfile.TemporaryDirectory() as td:
+            svc, jid = _setup_service_with_job(td)
+            gt = _make_base_coco()
+            gt["annotations"][0]["bbox"] = [100, 100, 0.001, 0.002]
+            gt["eval_windows"][0]["bbox_xyxy"] = [100, 100, 100.003, 100.004]
+            evaluation = svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)["post_hoc_eval"]
+            self.assertEqual(evaluation["gts"][0]["bbox_xyxy"], [100, 100, 100.001, 100.002])
+            self.assertEqual(evaluation["eval_windows"], gt["eval_windows"])
+
     def test_summary_scope_and_no_predictions(self):
         with tempfile.TemporaryDirectory() as td:
             svc, jid = _setup_service_with_job(td)

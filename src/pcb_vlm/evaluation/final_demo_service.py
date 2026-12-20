@@ -5303,7 +5303,7 @@ class LiveDemoService:
             gts.append({
                 "id": int(ann["id"]),
                 "label": cat_map[int(ann["category_id"])],
-                "bbox_xyxy": [round(x, 2), round(y, 2), round(x + w, 2), round(y + h, 2)],
+                "bbox_xyxy": [x, y, x + w, y + h],
             })
 
         has_top_scope = "eval_scope" in coco_gt
@@ -5360,7 +5360,7 @@ class LiveDemoService:
                     )
                 eval_windows.append({
                     "window_id": wid_str,
-                    "bbox_xyxy": [round(wx1, 2), round(wy1, 2), round(wx2, 2), round(wy2, 2)],
+                    "bbox_xyxy": coords,
                 })
 
             for i_w in range(len(eval_windows)):
