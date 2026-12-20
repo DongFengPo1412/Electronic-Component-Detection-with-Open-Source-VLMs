@@ -19,6 +19,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _CLASS_PATTERNS,
     _COUNT_PATTERNS,
     _NEGATION_PHRASES,
+    _WHOLE_REGION,
     _RANKED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _SIX_CLASS_SET,
@@ -172,11 +173,11 @@ def parse_spatial_pcb_instruction(
 
     has_left = any(re.search(p, low) for p in _LEFT_HALF_PATTERNS)
     has_right = any(re.search(p, low) for p in _RIGHT_HALF_PATTERNS)
-    if has_left and has_right:
+    if (has_left and has_right) or ((has_left or has_right) and _WHOLE_REGION.search(low)):
         return {
             "ok": False,
             "error_code": "ambiguous_spatial_region",
-            "error_message": "指令同时包含左半与右半描述，请仅指定其中一个半区。",
+            "error_message": "指令包含多个区域，请仅指定一个范围。",
             "raw_instruction": cleaned,
         }
     region_mode = "left_half" if has_left else ("right_half" if has_right else "unconstrained")

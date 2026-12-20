@@ -41,6 +41,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _CLASS_PATTERNS,
     _COUNT_PATTERNS,
     _NEGATION_PHRASES,
+    _WHOLE_REGION,
     _RANKED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _strip_spaces,
@@ -1048,6 +1049,8 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
             ("bottom_half", has_bottom),
         ) if flag
     ]
+    if active_regions and _WHOLE_REGION.search(low):
+        active_regions.append("full_image")
     if len(active_regions) >= 2:
         return {
             "ok": False,

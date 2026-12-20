@@ -344,3 +344,71 @@ def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, co
     md = svc.export_job(job_id=jid, kind="summary_md")[0].decode()
     assert "空间指令严格评分" in md and f"跨区框 {count-1}" in md
     assert "同板全 6 类" not in md
+
+
+@pytest.mark.parametrize("text", [
+    "只要电容，跳过电阻", "找电容，滤掉电阻", "count non-resistors",
+    "skip resistors", "count non-resistors in the left half",
+    "左边找电阻，全板找电容", "右半边找电阻，整图找电阻",
+    "resistors in the left half and capacitors on the whole board",
+])
+def test_reject_unclear_scope_before_saving(tmp_path, text):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    for parser in (parse_composite_query, parse_pcb_language_instruction, parse_spatial_pcb_instruction):
+        assert not parser(text)["ok"]
+    service, job = _setup_service_with_job(str(tmp_path))
+    with pytest.raises(DemoError):
+        service.execute_composite_query(job_id=job, query_text=text)
+    assert not list((service.jobs_dir / job / "composite_queries").glob("*.json"))
+
+
+def test_legacy_ambiguous_mapping_is_archived_on_read(tmp_path):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    coco = _make_base_coco()
+    coco["images"][0].pop("sha256")
+    raw = service.evaluate_job_with_coco(job_id=job, coco_gt=coco)
+    assert service.get_job_result(job)["post_hoc_eval"]["unique_original_filename"]
+    raw.update(roi=dict(offset_x=0, offset_y=0, width=1000, height=1000, tile_count=1),
+               technical_complete=True, model_display_name="Fixture", model_key="fixture",
+               mode_display_name="Fixture", kept_predictions_count=len(raw["predictions"]))
+    raw.pop("filename_normalized")
+    raw["post_hoc_eval"].pop("unique_original_filename")
+    path.write_text(json.dumps(raw), encoding="utf8")
+    before = path.read_bytes()
+    data = json.loads(service.export_job(job_id=job, kind="json")[0])
+    assert not data["gt_loaded"] and "post_hoc_eval" not in data
+    assert data["legacy_post_hoc_eval"] == raw["post_hoc_eval"]
+    summary = service.export_job(job_id=job, kind="summary")[0].decode()
+    assert "历史评分待复核" in summary and "F1=" not in summary
+    assert before == path.read_bytes()
+    service.evaluate_job_with_coco(job_id=job, coco_gt=coco, confirm_manual_mapping=True)
+    assert service.get_job_result(job)["gt_loaded"]
+
+
+def test_unverified_standalone_and_ambiguous_legacy_query(tmp_path):
+    service, job = _setup_service_with_job(str(tmp_path))
+    directory = service.jobs_dir / job
+    path = directory / "job_result.json"
+    raw = json.loads(path.read_text(encoding="utf8"))
+    raw["roi"] = {"image_path": "unused", "offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(raw), encoding="utf8")
+    query = service.execute_composite_query(job_id=job, query_text="只要电容")
+    args = dict(job_id=job, query_id=query["query_id"])
+    coco = _make_base_coco()
+    coco["images"][0].pop("sha256")
+    scored = service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
+    assert service.get_composite_query(**args)["gt_loaded"]
+    file = directory / "composite_queries" / (query["query_id"] + ".json")
+    scored["post_hoc_query_eval"].pop("unique_original_filename")
+    file.write_text(json.dumps(scored), encoding="utf8")
+    assert not service.get_composite_query(**args)["gt_loaded"]
+    scored["post_hoc_query_eval"]["unique_original_filename"] = True
+    scored["query_spec"]["raw_query"] = "只要电容，跳过电阻"
+    file.write_text(json.dumps(scored), encoding="utf8")
+    stale = json.loads(service.export_composite_query_json(**args)[0])
+    assert not stale["gt_loaded"] and "legacy_post_hoc_query_eval" in stale
+    with pytest.raises(DemoError, match="重新查询"):
+        service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)

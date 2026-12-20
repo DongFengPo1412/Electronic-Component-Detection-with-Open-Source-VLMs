@@ -44,6 +44,7 @@ from pcb_vlm.evaluation.composite_detector import (
     box_in_composite_region,
     evaluate_composite_board,
     execute_composite_query,
+    parse_composite_query,
     render_composite_query_overlay_png,
     run_yolo11n_class_aware_board,
     select_hard_candidates_for_vlm,
@@ -5128,6 +5129,15 @@ class LiveDemoService:
             "has_result": has_result,
         }
 
+    @staticmethod
+    def _mapping_needs_review(score):
+        # Older name matches did not require a unique, unmodified basename.
+        if score.get("image_identity_verified") is True:
+            return False
+        if (score.get("manual_confirmation") or {}).get("confirmed") is True:
+            return False
+        return score.get("unique_original_filename") is not True
+
     def get_job_result(self, job_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)
         res_p = jdir / "job_result.json"
@@ -5144,6 +5154,7 @@ class LiveDemoService:
         if old_eval and (
             (result.get("phase2_path") == "G" and not old_eval.get("phase2_scope"))
             or (spatial and not old_eval.get("spatial_scope"))
+            or self._mapping_needs_review(old_eval)
         ):
             result["legacy_post_hoc_eval"] = result.pop("post_hoc_eval")
             result["gt_loaded"] = False
@@ -5536,6 +5547,7 @@ class LiveDemoService:
             "image_identity_verified": image_identity_verified,
             "identity_basis": identity_basis,
             "mapping_source": mapping_source,
+            "unique_original_filename": mapping_source == "auto_filename_match",
             "identity_note": identity_note,
             "source_image_sha256": uploaded_sha,
             "coco_declared_sha256": declared_shas[0] if declared_shas else None,
@@ -5674,10 +5686,22 @@ class LiveDemoService:
             return False
         parent = job.get("post_hoc_eval")
         if not parent:
+            if LiveDemoService._mapping_needs_review(score):
+                return False
             return (score.get("standalone") is True and not job.get("legacy_post_hoc_eval")
                     and not job.get("gt_loaded"))
         return all(score[key] == parent.get(key)
                    for key in ("source_image_sha256", "gt_sha256", "coco_image_id"))
+
+    @staticmethod
+    def _query_scope_changed(query):
+        spec = query.get("query_spec") or {}
+        raw = spec.get("raw_query")
+        if not raw:
+            return False
+        parsed = parse_composite_query(raw)
+        return (not parsed.get("ok") or parsed["region_mode"] != spec.get("region_mode")
+                or set(parsed["target_classes"]) != set(spec.get("target_classes") or []))
 
     def get_composite_query(self, *, job_id: str, query_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)
@@ -5688,7 +5712,8 @@ class LiveDemoService:
             raise DemoError(f"复合查询记录不存在：{query_id!r}", status_code=404)
         query = json.loads(qp.read_text(encoding="utf-8"))
         if query.get("post_hoc_query_eval"):
-            if not self._query_score_current(query["post_hoc_query_eval"], self.get_job_result(job_id)):
+            if (self._query_scope_changed(query) or not self._query_score_current(
+                    query["post_hoc_query_eval"], self.get_job_result(job_id))):
                 query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
                 for key in ("predictions_matched", "scoped_gts"):
                     if key in query:
@@ -5723,6 +5748,8 @@ class LiveDemoService:
     ) -> Dict[str, Any]:
         """Post-hoc COCO GT evaluation scoped identically to a composite query's target classes & spatial half."""
         q_doc = self.get_composite_query(job_id=job_id, query_id=query_id)
+        if self._query_scope_changed(q_doc):
+            raise DemoError("旧查询的类别或区域不明确，请改写并重新查询后评分。", status_code=400)
         full_eval_res = self.evaluate_job_with_coco(
             job_id=job_id,
             coco_gt=coco_gt,
@@ -5774,6 +5801,8 @@ class LiveDemoService:
             ).hexdigest(),
             "coco_image_id": phe["coco_image_id"],
             "image_identity_verified": phe["image_identity_verified"],
+            "unique_original_filename": phe["unique_original_filename"],
+            "manual_confirmation": phe["manual_confirmation"],
             "target_classes": sorted(target_set),
             "region_mode": region_mode,
             "gt_count": gt_cnt,
@@ -6029,6 +6058,8 @@ class LiveDemoService:
                         f"  - `{cls}`: GT={c.get('gt_count', 0)}, Pred={c.get('pred_count', 0)}, "
                         f"TP={c.get('tp', 0)}, FP={c.get('fp', 0)}, FN={c.get('fn', 0)}, R={cr}"
                     )
+            elif res.get("legacy_post_hoc_eval"):
+                lines.append("- **历史评分待复核**：请重新核对图像对应关系与评分范围，再提交标注。")
             else:
                 lines.append(
                     "- **未评价（模型预测 / 未做精度评价）**：本次运行未载入 Ground Truth；全程严格遵循 GT-free 流程，"
