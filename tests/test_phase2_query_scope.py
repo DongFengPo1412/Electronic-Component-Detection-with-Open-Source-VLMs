@@ -73,3 +73,47 @@ def test_invalid_ground_truth_is_rejected(tmp_path):
     coco["annotations"][0]["bbox"][2] = float("inf")
     with pytest.raises(DemoError):
         service.evaluate_job_with_coco(job_id=job_id, coco_gt=coco)
+
+def test_standalone_score_survives_read_and_export_until_parent_remaps(tmp_path):
+    service, job = _setup_service_with_job(str(tmp_path))
+    result = service.jobs_dir / job / "job_result.json"
+    raw = json.loads(result.read_text(encoding="utf-8"))
+    raw["roi"] = {"image_path": "unused", "offset_x": 0, "offset_y": 0}
+    result.write_text(json.dumps(raw), encoding="utf-8")
+    original = result.read_bytes()
+    query = service.execute_composite_query(job_id=job, query_text="找出左半边所有电阻")
+    args = dict(job_id=job, query_id=query["query_id"])
+    coco = _make_base_coco()
+    coco["images"][0].pop("sha256")
+    coco["images"].append(dict(id=2, file_name="other.png", width=1000, height=1000))
+    coco["annotations"].append(dict(coco["annotations"][1], image_id=2, id=99))
+    service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco, target_image_id=1)
+    assert result.read_bytes() == original
+    assert service.get_composite_query(**args)["gt_loaded"]
+    export = lambda: json.loads(service.export_composite_query_json(**args)[0])
+    assert export()["post_hoc_query_eval"]["tp"] == 1
+    service.evaluate_job_with_coco(job_id=job, coco_gt=coco, target_image_id=1)
+    assert service.get_latest_composite_query(job_id=job)["gt_loaded"]
+    remap = dict(coco_gt=coco, target_image_id=2, confirm_manual_mapping=True)
+    service.evaluate_job_with_coco(job_id=job, **remap)
+    stale = export()
+    assert not stale["gt_loaded"]
+    for key in ("post_hoc_query_eval", "predictions_matched", "scoped_gts"):
+        assert key not in stale and "legacy_" + key in stale
+    with pytest.raises(DemoError):
+        service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco, target_image_id=1)
+    service.evaluate_composite_query_posthoc_gt(**args, **remap)
+    fresh = export()["post_hoc_query_eval"]
+    assert (fresh["coco_image_id"], fresh["tp"], fresh["fp"]) == (2, 0, 1)
+    coco["annotations"].pop()
+    service.evaluate_job_with_coco(job_id=job, **remap)
+    assert not export()["gt_loaded"]
+
+
+def test_manual_mapping_requires_explicit_boolean():
+    from scripts.fics_final_demo import _mapping_options
+    for payload in ({"confirm_manual_mapping": "false"}, {"target_image_id": 1.5},
+                    {"target_image_id": True}):
+        with pytest.raises(DemoError):
+            _mapping_options(payload)
+    assert _mapping_options({"target_image_id": "0"})["target_image_id"] == 0

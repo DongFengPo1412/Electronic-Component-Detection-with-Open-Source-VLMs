@@ -8,7 +8,7 @@ Generated in **Phase 1 Round 68 (`phase1_round68`)** using dual independent matc
   - `nat6 = 52.53%`: from `r51_u8_p2_tta4` (`57/43/60`)
   - `fpic12 = 50.49%` / `ex6 = 47.71%`: from `r51_u8_p1_tta4_p55` (`26/11/46` on ex6)
   - `phone2 = 36.78%`: from `r51_u8_p2_fb60_tta4` (whose actual `fics/nat6/fpic12/ex6` scores are `49.23% / 51.35% / 49.29% / 45.80%`)
-- **Revision**: In R68 [results.csv](file:///C:/Users/Liu/.codex/artifacts/pcb-phase1-round68-20261213/results.csv), every row binds strictly to a single `config_id`.
+- **Revision**: In R68 [results.csv](results.csv), every row binds strictly to a single `config_id`.
 
 ## 2. Physical Board Count & Cross-Window Duplicate GT Correction
 - **Issue in R66 Summary**: Labeled `nat6` ("FPIC 自然板面 6 板"), `fpic_extra6` ("FPIC 盲测 6 板"), and `fpic12_combined` ("FPIC 全量 12 板").

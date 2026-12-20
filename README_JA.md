@@ -32,3 +32,5 @@ python -m pytest -q tests/test_round32_scope_validation_and_alignment.py tests/t
 ```
 
 推論時は画像とモデルの重みをローカルに用意し、[実行設定の例](configs/fics_local_runtime.example.yaml)を参照してパスを指定します。[起動設定の例](configs/fics_final_demo.example.json)をコピーし、作業ディレクトリ、実行設定、結果の索引を指定します。再生コマンド、GPU の依存関係と過去の実験については[中国語版](README.md)を参照してください。
+
+複数の画像を含む COCO ファイルでは、必要に応じて画像 ID を指定します。ファイル名が異なる場合は対応を確認してから手動で承認してください。画像のハッシュが一致しない場合は採点を拒否します。クエリ単独の評価結果は再読込や書き出し後も保持されます。親タスクの正解データ、元画像、画像 ID が変わると、対応しないスコアと照合明細は一緒に過去の記録に移ります。

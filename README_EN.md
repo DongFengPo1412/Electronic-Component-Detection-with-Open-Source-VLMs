@@ -32,3 +32,5 @@ python -m pytest -q tests/test_round32_scope_validation_and_alignment.py tests/t
 ```
 
 For live inference, supply local images and model weights using the [runtime template](configs/fics_local_runtime.example.yaml). Set the workspace, runtime configuration and results index in a local copy of the [startup template](configs/fics_final_demo.example.json). See the [Chinese guide](README.md) for replay commands, GPU dependencies and archived experiments.
+
+For multi-image COCO files, select an image ID when needed. Confirm renamed images manually only after checking the match. A conflicting image hash is rejected. Standalone query scores survive reload and export. Changing the parent annotation, source image or selected ID retires mismatched scores and match details together.

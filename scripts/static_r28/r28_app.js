@@ -137,6 +137,8 @@
     $("queryFeedbackBox").style.display = "none";
     $("queryScopeScore").hidden = true;
     STATE.liveCoco = null;
+    STATE.liveMapping = null;
+    resetGtMapping();
     $("rawOutputPre").textContent = "暂无原始输出";
     if ($("predCountLabel")) $("predCountLabel").textContent = "预测数量，需复核";
     if ($("liveGtStatus")) {
@@ -434,6 +436,20 @@
     if ($("liveGtDrawer")) $("liveGtDrawer").open = true;
   }
 
+  function resetGtMapping() {
+    if ($("liveGtImageId")) $("liveGtImageId").value = "";
+    if ($("liveGtConfirm")) $("liveGtConfirm").checked = false;
+  }
+
+  function gtMappingOptions() {
+    const raw = $("liveGtImageId").value.trim();
+    if (raw && (!/^-?[0-9]+$/.test(raw) || !Number.isSafeInteger(Number(raw)))) {
+      throw new Error("COCO 图像 ID 必须是整数");
+    }
+    return {target_image_id: raw ? Number(raw) : null,
+            confirm_manual_mapping: $("liveGtConfirm").checked === true};
+  }
+
   async function evaluateLiveJobWithCocoGt() {
     const file = $("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0];
     const jid = STATE.activeJobId;
@@ -442,15 +458,19 @@
     $("liveGtStatus").textContent = "正在对齐 COCO GT 计算 IoU50 指标（0 GPU）…";
     $("liveGtStatus").style.color = "var(--muted)";
     try {
+      const mapping = gtMappingOptions();
       const coco = JSON.parse(await file.text());
+      if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       const ev = await apiJson(`/api/jobs/${encodeURIComponent(jid)}/evaluate_gt`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ coco_gt: coco }),
+        body: JSON.stringify({ coco_gt: coco, ...mapping }),
       });
       if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       STATE.activeResult = ev;
       STATE.liveCoco = coco;
+      STATE.liveMapping = {...mapping, target_image_id: ev.post_hoc_eval.coco_image_id};
+      $("liveGtConfirm").checked = false;
       $("queryScopeScore").hidden = true;
       renderLiveGtResult(ev.post_hoc_eval);
       renderInstructionAssessment(ev);
@@ -479,6 +499,8 @@
 
   function applyCompletedResult(res) {
     STATE.liveCoco = null;
+    STATE.liveMapping = null;
+    resetGtMapping();
     $("queryScopeScore").hidden = true;
     STATE.activeResult = res;
     STATE.activeQuery = null;
@@ -628,7 +650,7 @@
     const scored = await apiJson("/api/composite/query_evaluate_gt", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ job_id: query.job_id, query_id: query.query_id, coco_gt: coco }),
+      body: JSON.stringify({ job_id: query.job_id, query_id: query.query_id, coco_gt: coco, ...STATE.liveMapping }),
     });
     if (STATE.activeQuery !== query || STATE.liveCoco !== coco) return;
     STATE.activeQuery = scored;
@@ -1377,7 +1399,13 @@
     };
     $("btnEvalCmpGt").onclick = evaluateCmpWithCocoGt;
     if ($("fileLiveGtCoco")) {
+      $("liveGtImageId").oninput = () => {
+        $("liveGtConfirm").checked = false;
+        STATE.liveGtSeq += 1;
+      };
       $("fileLiveGtCoco").onchange = () => {
+        STATE.liveGtSeq += 1;
+        resetGtMapping();
         const hasFile = Boolean($("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0]);
         if ($("btnEvalLiveGt")) $("btnEvalLiveGt").disabled = !hasFile || !STATE.activeJobId || !STATE.activeResult;
       };

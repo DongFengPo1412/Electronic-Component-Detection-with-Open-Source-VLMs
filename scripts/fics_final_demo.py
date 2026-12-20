@@ -161,6 +161,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <summary>事后 COCO GT 评分（支持整图或局部已核窗口 · 0 GPU）</summary>
             <div class="stack" style="margin-top:6px;">
               <input id="fileLiveGtCoco" type="file" accept=".json" />
+              <label>COCO 图像 ID（留空自动匹配）
+                <input id="liveGtImageId" type="text" inputmode="numeric" autocomplete="off" />
+              </label>
+              <label><input id="liveGtConfirm" type="checkbox" autocomplete="off" />
+                我已核对当前原图与标注图相同，确认手动映射（仅用于无哈希的改名图）</label>
               <button id="btnEvalLiveGt" class="btn-primary btn-sm" type="button" disabled>导入标注并计算 IoU50 指标</button>
               <div id="liveGtStatus" style="font-size:11.5px;color:var(--muted);">未导入标注，仅展示模型预测框数（不代表板上实际器件数）。</div>
               <div id="liveGtResultBox" style="display:none;font-size:12px;"></div>
@@ -554,6 +559,19 @@ async function pollComparison(sess, tid) {
 """
 
 
+def _mapping_options(body):
+    tid = body.get("target_image_id")
+    if isinstance(tid, str) and re.fullmatch(r"-?[0-9]{1,16}", tid):
+        tid = int(tid)
+    if tid is not None and type(tid) is not int:
+        raise DemoError("image_id 必须是整数。", status_code=400)
+    confirmed = body.get("confirm_manual_mapping", False)
+    if type(confirmed) is not bool:
+        raise DemoError("人工映射必须明确确认。", status_code=400)
+    return dict(target_image_id=tid, confirm_manual_mapping=confirmed,
+                manual_mapping_reason=body.get("manual_mapping_reason"))
+
+
 class FinalDemoHandler(BaseHTTPRequestHandler):
     _submission_receipts: Dict[str, Dict[str, Any]] = {}
     _receipt_lock = threading.Lock()
@@ -803,14 +821,11 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 coco_gt = body.get("coco_gt")
                 if not isinstance(coco_gt, dict):
                     raise DemoError("请求必须包含合法的 coco_gt JSON 对象。", status_code=400)
-                tid = body.get("target_image_id")
                 out = self.service.evaluate_composite_query_posthoc_gt(
                     job_id=str(body.get("job_id") or ""),
                     query_id=str(body.get("query_id") or ""),
                     coco_gt=coco_gt,
-                    target_image_id=int(tid) if tid is not None else None,
-                    confirm_manual_mapping=bool(body.get("confirm_manual_mapping")),
-                    manual_mapping_reason=body.get("manual_mapping_reason"),
+                    **_mapping_options(body),
                 )
                 self._send_json(HTTPStatus.OK, out)
             elif path == "/api/comparisons":
@@ -852,13 +867,10 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                     coco_gt = body.get("coco_gt")
                     if not isinstance(coco_gt, dict):
                         raise DemoError("请求必须包含合法的 coco_gt JSON 对象。", status_code=400)
-                    tid = body.get("target_image_id")
                     out = self.service.evaluate_job_with_coco(
                         job_id=urllib.parse.unquote(parts[0]),
                         coco_gt=coco_gt,
-                        target_image_id=int(tid) if tid is not None else None,
-                        confirm_manual_mapping=bool(body.get("confirm_manual_mapping")),
-                        manual_mapping_reason=body.get("manual_mapping_reason"),
+                        **_mapping_options(body),
                     )
                     self._send_json(HTTPStatus.OK, out)
                 else:

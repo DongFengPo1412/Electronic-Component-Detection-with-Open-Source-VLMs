@@ -5587,6 +5587,21 @@ class LiveDemoService:
         query_id = candidates[times.index(latest)][0]
         return self.get_composite_query(job_id=job_id, query_id=query_id)
 
+    @staticmethod
+    def _query_score_current(score, job):
+        # A COCO document can contain several images of identical dimensions.
+        if not score.get("source_image_sha256") or score["source_image_sha256"] != str(
+                job.get("source_image_sha256") or "").strip().lower():
+            return False
+        if not score.get("gt_sha256") or score.get("coco_image_id") is None:
+            return False
+        parent = job.get("post_hoc_eval")
+        if not parent:
+            return (score.get("standalone") is True and not job.get("legacy_post_hoc_eval")
+                    and not job.get("gt_loaded"))
+        return all(score[key] == parent.get(key)
+                   for key in ("source_image_sha256", "gt_sha256", "coco_image_id"))
+
     def get_composite_query(self, *, job_id: str, query_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)
         if not re.fullmatch(r"[A-Za-z0-9_-]{4,64}", str(query_id or "")):
@@ -5596,9 +5611,11 @@ class LiveDemoService:
             raise DemoError(f"复合查询记录不存在：{query_id!r}", status_code=404)
         query = json.loads(qp.read_text(encoding="utf-8"))
         if query.get("post_hoc_query_eval"):
-            current = self.get_job_result(job_id).get("post_hoc_eval") or {}
-            if query["post_hoc_query_eval"].get("gt_sha256") != current.get("gt_sha256") or not current.get("gt_sha256"):
+            if not self._query_score_current(query["post_hoc_query_eval"], self.get_job_result(job_id)):
                 query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
+                for key in ("predictions_matched", "scoped_gts"):
+                    if key in query:
+                        query["legacy_" + key] = query.pop(key)
                 query["gt_loaded"] = False
         return query
 
@@ -5698,6 +5715,11 @@ class LiveDemoService:
             "per_class": m["per_class"],
             "evaluated_at": _now_iso(),
         }
+        parent = self.get_job_result(job_id)
+        q_eval["standalone"] = not bool(parent.get("post_hoc_eval"))
+        if (q_doc.get("source_image_sha256", phe["source_image_sha256"]).lower() != phe["source_image_sha256"]
+                or not self._query_score_current(q_eval, parent)):
+            raise DemoError("查询与主任务的图像或标注不同，请先更新主任务评分。", status_code=409)
         q_doc["gt_loaded"] = True
         q_doc["post_hoc_query_eval"] = q_eval
         q_doc["predictions_matched"] = matched["predictions"]

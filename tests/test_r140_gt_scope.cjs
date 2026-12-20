@@ -40,3 +40,15 @@ check({...base, metrics:{tp:0,fp:0,fn:0,total_gt:0,total_predictions:0}}, /整�
 check(null,/未导入标注/, {activeResult:fromReceipt});
 assert.equal(elements.predCountLabel.textContent, "预测数量，需复核");
 console.log(JSON.stringify({passed:6, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
+
+// A mapping is scoped to a specific upload, COCO file and selected image.
+context.resetGtMapping();
+assert.equal(context.gtMappingOptions().target_image_id, null);
+elements.liveGtImageId.value = "2";
+elements.liveGtConfirm.checked = true;
+assert.equal(context.gtMappingOptions().target_image_id, 2);
+assert.equal(context.gtMappingOptions().confirm_manual_mapping, true);
+elements.liveGtImageId.value = "1.5";
+assert.throws(() => context.gtMappingOptions());
+context.resetGtMapping();
+assert.equal(context.gtMappingOptions().confirm_manual_mapping, false);
