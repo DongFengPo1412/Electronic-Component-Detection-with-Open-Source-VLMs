@@ -60,7 +60,7 @@ _ALL_CLASSES_PHRASES: Tuple[str, ...] = (
 )
 
 _NEGATION_PHRASES: Tuple[str, ...] = (
-    r"除了", r"不要", r"排除", r"非", r"\bexcept\b", r"\bwithout\b", r"\bexclude\b",
+    r"除.+?外", r"除了", r"以外", r"之外", r"不含", r"不包[含括]", r"不要", r"排除", r"非", r"\bexcept\b", r"\bwithout\b", r"\bexclude\b",
 )
 
 _COUNT_PATTERNS: Tuple[str, ...] = (

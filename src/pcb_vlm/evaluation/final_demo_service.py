@@ -620,6 +620,44 @@ class BusyGpuJobError(DemoError):
         super().__init__(message, status_code=409, details={"active_job_id": active_job_id})
 
 
+def _validate_scoring_coco(coco_gt: Dict[str, Any]) -> None:
+    """Keep the upload contract stricter than the historical replay format."""
+    validate_coco_schema_and_categories(coco_gt)
+    sizes = {}
+    for image in coco_gt["images"]:
+        image_id = image.get("id")
+        if type(image_id) is not int:
+            raise ValueError("images[].id 必须是整数")
+        sizes[image_id] = (image["width"], image["height"])
+    annotations = coco_gt.get("annotations")
+    if not isinstance(annotations, list):
+        raise ValueError("annotations 必须是列表，无目标请显式填写 []")
+    for ann in annotations:
+        image_id = ann["image_id"]
+        if type(image_id) is not int or image_id not in sizes:
+            raise ValueError("annotations[].image_id 必须引用整数图像 ID")
+        box = ann.get("bbox")
+        if (not isinstance(box, list) or len(box) != 4 or
+                not all(type(v) in (int, float) and math.isfinite(v) for v in box)):
+            raise ValueError(f"标注 {ann['id']} 的 bbox 需要四个有限数值")
+        x, y, w, h = box
+        width, height = sizes[image_id]
+        if not (0 <= x < x + w <= width and 0 <= y < y + h <= height):
+            raise ValueError(f"标注 {ann['id']} 的 bbox 尺寸错误或超出图像范围")
+
+
+def _metric_percent(value: Optional[float]) -> str:
+    return "N/A" if value is None else f"{value * 100:.2f}%"
+
+
+def _score_scope(phe: Mapping[str, Any]) -> str:
+    notice = phe.get("scope_notice")
+    if phe.get("eval_scope") == "partial_windows":
+        windows = ", ".join(f"{w['window_id']} {w['bbox_xyxy']}" for w in phe["eval_windows"])
+        return f"{notice or '局部窗口评分'} · 窗口 xyxy {windows}"
+    return notice or phe.get("eval_scope") or "范围未记录"
+
+
 def _now_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
@@ -5135,7 +5173,7 @@ class LiveDemoService:
         uploaded_sha = str(res["source_image_sha256"]).strip().lower()
 
         try:
-            validate_coco_schema_and_categories(coco_gt)
+            _validate_scoring_coco(coco_gt)
         except Exception as exc:
             raise DemoError(f"COCO GT 格式或 6 类类别定义校验失败：{exc}", status_code=400) from exc
 
@@ -5145,7 +5183,9 @@ class LiveDemoService:
 
         chosen_img: Optional[Dict[str, Any]] = None
         if target_image_id is not None:
-            matches = [im for im in images if int(im["id"]) == int(target_image_id)]
+            if type(target_image_id) is not int:
+                raise DemoError("image_id 必须是整数。", status_code=400)
+            matches = [im for im in images if im["id"] == target_image_id]
             if not matches:
                 raise DemoError(f"COCO GT 中不存在指定 image_id={target_image_id}。", status_code=400)
             chosen_img = matches[0]
@@ -5256,15 +5296,10 @@ class LiveDemoService:
         cat_map = {int(c["id"]): str(c["name"]).lower() for c in coco_gt["categories"]}
         target_id = int(chosen_img["id"])
         gts = []
-        seen_annotations = set()
-        for ann in coco_gt.get("annotations") or []:
-            if int(ann["image_id"]) != target_id:
+        for ann in coco_gt["annotations"]:
+            if ann["image_id"] != target_id:
                 continue
-            x, y, w, h = [float(v) for v in ann["bbox"]]
-            ann_id = int(ann["id"])
-            if ann_id in seen_annotations or not all(math.isfinite(v) for v in (x, y, w, h)) or w <= 0 or h <= 0:
-                raise DemoError("GT 含重复标注 ID 或非法边框。", status_code=400)
-            seen_annotations.add(ann_id)
+            x, y, w, h = ann["bbox"]
             gts.append({
                 "id": int(ann["id"]),
                 "label": cat_map[int(ann["category_id"])],
@@ -5840,7 +5875,7 @@ class LiveDemoService:
                 technical_complete=res.get("technical_complete"),
             )
             lines = [
-                f"# FICS-PCB 整板检测结果摘要 ({job_id})",
+                f"# FICS-PCB 检测结果摘要 ({job_id})",
                 "",
                 f"- 上传文件名：`{res['safe_filename']}`",
                 f"- 原图 SHA-256：`{res['source_image_sha256']}`",
@@ -5904,6 +5939,7 @@ class LiveDemoService:
             lines.extend(["", "## 事后 GT 评价状态"])
             if res.get("post_hoc_eval"):
                 phe = res["post_hoc_eval"]
+                lines.append(f"- **评分范围** · {_score_scope(phe)}")
                 m = phe["metrics"]
                 id_verified = bool(phe.get("image_identity_verified"))
                 r_disp = m.get("recall_display") or ("N/A (GT=0)" if m.get("recall") is None else f"{m['recall']*100:.2f}%")
@@ -5913,25 +5949,25 @@ class LiveDemoService:
                     sr_disp = sce.get("recall_display") or ("N/A (GT=0)" if sce.get("recall") is None else f"{sce['recall']*100:.2f}%")
                     sf1_disp = sce.get("f1_display") or ("N/A (GT=0)" if sce.get("f1") is None else f"{sce['f1']*100:.2f}%")
                     sp_val = sce.get("precision")
-                    sp_disp = "0.00%" if sp_val is None else f"{sp_val*100:.2f}%"
+                    sp_disp = _metric_percent(sp_val)
                     lines.append(
                         f"- 目标单类事后 GT 口径 (`{sce.get('target_class')}`, GT={sce.get('gt_count', 0)}, Pred={sce.get('pred_count', 0)}, abs_err={sce.get('count_abs_error', 0)})："
                         f"TP={sce.get('tp', 0)}, FP={sce.get('fp', 0)}, FN={sce.get('fn', 0)}, P={sp_disp}, R={sr_disp}, F1={sf1_disp}"
                     )
                     lines.append(
                         f"- 同板全 6 类参考口径 (GT={m.get('total_gt', m.get('gt_total', 0))}, IoU>=0.50)："
-                        f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={m['precision']*100:.2f}%, R={r_disp}, F1={f1_disp}"
+                        f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={_metric_percent(m.get('precision'))}, R={r_disp}, F1={f1_disp}"
                     )
                 else:
                     lines.append(
                         f"- 已对齐事后 COCO GT (image_id={phe['coco_image_id']}, file_name={phe.get('coco_file_name')}, IoU>=0.50)："
-                        f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={m['precision']*100:.2f}%, R={r_disp}, F1={f1_disp}"
+                        f"TP={m['tp']}, FP={m['fp']}, FN={m['fn']}, P={_metric_percent(m.get('precision'))}, R={r_disp}, F1={f1_disp}"
                     )
                 if isinstance(phe.get("class_agnostic_eval"), dict):
                     ca = phe["class_agnostic_eval"]
                     ca_r = ca.get("recall_display") or ("N/A (GT=0)" if ca.get("recall") is None else f"{ca['recall']*100:.2f}%")
                     lines.append(
-                        f"- 类无关定位基准 (Class-Agnostic IoU>=0.50)：TP={ca.get('tp', 0)}, FP={ca.get('fp', 0)}, FN={ca.get('fn', 0)}, P={ca.get('precision', 0)*100:.2f}%, R={ca_r}"
+                        f"- 类无关定位基准 (Class-Agnostic IoU>=0.50)：TP={ca.get('tp', 0)}, FP={ca.get('fp', 0)}, FN={ca.get('fn', 0)}, P={_metric_percent(ca.get('precision'))}, R={ca_r}"
                     )
                 lines.append(
                     f"- 图像身份对应：`image_identity_verified={id_verified}` | `mapping_source={phe.get('mapping_source')}` | {phe.get('identity_note')}"
@@ -6702,7 +6738,7 @@ class LiveDemoService:
                     "",
                     "## 5. 事后 COCO GT 评测汇总（IoU=0.50）",
                     "",
-                    "| 模型名称 | TP/FP/FN | Precision | Recall | F1 | 预测/GT (差值) | GT 身份依据 |",
+                    "| 模型名称 | TP/FP/FN | Precision | Recall | F1 | 预测/GT (差值) | GT 身份依据与评分范围 |",
                     "| :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
                 ])
                 for s in scored_slots:
@@ -6712,13 +6748,13 @@ class LiveDemoService:
                     g_cnt = int(m.get("total_gt", 0))
                     diff = p_cnt - g_cnt
                     diff_s = f"+{diff}" if diff >= 0 else str(diff)
-                    p_pct = f"{float(m.get('precision', 0.0)) * 100:.2f}%"
-                    r_pct = f"{float(m.get('recall', 0.0)) * 100:.2f}%"
-                    f1_pct = f"{float(m.get('f1', 0.0)) * 100:.2f}%"
+                    p_pct = _metric_percent(m.get("precision"))
+                    r_pct = _metric_percent(m.get("recall"))
+                    f1_pct = _metric_percent(m.get("f1"))
                     lines.append(
                         f"| `{s['model_display_name']}` | {m.get('tp', 0)}/{m.get('fp', 0)}/{m.get('fn', 0)} | "
                         f"{p_pct} | {r_pct} | {f1_pct} | {p_cnt}/{g_cnt} ({diff_s}) | "
-                        f"{phe.get('identity_basis') or '-'} ({phe.get('coco_file_name') or '-'}) |"
+                        f"{phe.get('identity_basis') or '-'} ({phe.get('coco_file_name') or '-'}) · {_score_scope(phe)} |"
                     )
 
             blob = ("\n".join(lines) + "\n").encode("utf-8")

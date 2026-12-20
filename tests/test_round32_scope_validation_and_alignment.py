@@ -68,6 +68,70 @@ def _setup_service_with_job(td: str) -> tuple[LiveDemoService, str]:
 
 
 class TestRound32ScopeValidationAndAlignment(unittest.TestCase):
+    def test_invalid_coco_preserves_existing_score(self):
+        with tempfile.TemporaryDirectory() as td:
+            svc, jid = _setup_service_with_job(td)
+            good = _make_base_coco()
+            good.pop("eval_windows")
+            good.pop("eval_scope")
+            svc.evaluate_job_with_coco(job_id=jid, coco_gt=good)
+            result = svc.jobs_dir / jid / "job_result.json"
+            saved = result.read_bytes()
+            invalid = []
+            for value in [None, {}, False]:
+                invalid.append(dict(good, annotations=value))
+            missing = good.copy()
+            del missing["annotations"]
+            invalid.append(missing)
+            for box in [None, [0, 1, 2], [0, 1, True, 2], [999, 1, 2, 3], [-1, 0, 2, 2],
+                        [0, 1, 2, float("nan")], [2000, 2000, 50, 20]]:
+                bad = copy.deepcopy(good)
+                bad["annotations"][0]["bbox"] = box
+                invalid.append(bad)
+            for alias in ["01", 1.5, "board", True]:
+                bad = copy.deepcopy(good)
+                bad["images"].append(dict(id=alias, file_name="other.png", width=1000, height=1000))
+                bad["annotations"].append(dict(bad["annotations"][0], id=3, image_id=alias))
+                invalid.append(bad)
+            for bad in invalid:
+                with self.subTest(gt=bad), self.assertRaises(DemoError) as caught:
+                    svc.evaluate_job_with_coco(job_id=jid, coco_gt=bad)
+                self.assertEqual(caught.exception.status_code, 400)
+                self.assertEqual(result.read_bytes(), saved)
+            empty = svc.evaluate_job_with_coco(job_id=jid, coco_gt=dict(good, annotations=[]))
+            self.assertEqual(empty["post_hoc_eval"]["metrics"]["fp"], 4)
+
+    def test_summary_scope_and_no_predictions(self):
+        with tempfile.TemporaryDirectory() as td:
+            svc, jid = _setup_service_with_job(td)
+            result = svc.jobs_dir / jid / "job_result.json"
+            job = json.loads(result.read_text(encoding="utf-8"))
+            job.update(roi=dict(offset_x=0, offset_y=0, width=1000, height=1000, tile_count=1),
+                       technical_complete=True, model_display_name="Fixture", model_key="fixture",
+                       mode_display_name="Fixture")
+            for partial in (True, False):
+                for preds in (job["predictions"], []):
+                    gt = _make_base_coco()
+                    if not partial:
+                        gt.pop("eval_scope")
+                        gt.pop("eval_windows")
+                    result.write_text(json.dumps(dict(job, predictions=preds,
+                                                      kept_predictions_count=len(preds))), encoding="utf-8")
+                    svc.evaluate_job_with_coco(job_id=jid, coco_gt=gt)
+                    md = svc.export_job(job_id=jid, kind="summary_md")[0].decode()
+                    self.assertIn("局部" if partial else "整图", md)
+                    if partial:
+                        self.assertIn("w2", md)
+                    self.assertIn(("F1=80.00%" if partial else "F1=66.67%") if preds else "P=N/A", md)
+
+    def test_unsupported_exclusions_do_not_invert_queries(self):
+        from pcb_vlm.evaluation.composite_detector import parse_composite_query
+        for text in ("电阻以外的元器件", "右半边电阻，不含电容", "找出右半边除电容外的所有元器件"):
+            self.assertFalse(parse_composite_query(text)["ok"])
+        spec = parse_composite_query("除电阻外的所有器件")
+        self.assertTrue(spec["ok"])
+        self.assertNotIn("resistor", spec["target_classes"])
+
     def test_valid_partial_windows_and_pre_verifier_filter_and_rejection_preserves_prior(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             svc, jid = _setup_service_with_job(td)
