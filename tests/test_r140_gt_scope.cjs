@@ -72,7 +72,8 @@ assert.equal(context.gtMappingOptions().confirm_manual_mapping, false);
 // Hold the simulated POST open and replay reset/reload of the same job ID.
 async function checkPendingMapping() {
   const { $ } = context;
-  const state = context.STATE = {activeJobId: "same", activeResult: {}, liveGtSeq: 0, evaluatingLiveGt: false};
+  const state = context.STATE = {activeJobId: "same", activeResult: {}, liveGtSeq: 0, evaluatingLiveGt: false, pendingQueries: new Set()};
+  context.document = {querySelectorAll: () => []};
   const requests = [];
   context.apiJson = (url, options) => new Promise((resolve, reject) => {
     requests.push({url, body: JSON.parse(options.body), resolve, reject});
@@ -155,9 +156,11 @@ checkPendingMapping().catch(error => { console.error(error); process.exitCode = 
 async function checkQueryExports() {
   const controls = {};
   const $ = id => controls[id] ??= elem();
-  const state = {activeJobId: "A", activeResult: {predictions: [{}, {}]}, pendingQueries: new Set()};
+  const state = {activeJobId: "A", activeResult: {mode: "COMPOSITE_YOLO", predictions: [{}, {}]}, pendingQueries: new Set()};
+  const quick = {getAttribute: () => "只要电容"};
   const ctx = {
     STATE: state, $, window: {location: {}}, renderClassCounts() {}, renderOverlay() {},
+    document: {querySelectorAll: () => [quick]},
     async apiJson(url, options) {
       const text = JSON.parse(options.body).query_text;
       if (text !== "只要电容") throw Error("不支持该范围");
@@ -167,6 +170,8 @@ async function checkQueryExports() {
   vm.createContext(ctx);
   vm.runInContext(source.slice(source.indexOf("  async function scoreActiveQuery("),
     source.indexOf("  // ===== Compare Tab")) +
+    source.slice(source.indexOf("  function syncLiveGtControls("), source.indexOf("  function resetGtMapping(")) +
+    source.slice(source.indexOf('    $("btnRunCompositeQuery").onclick'), source.indexOf('    document.querySelectorAll(".btn-inst-quick")')) +
     source.slice(source.indexOf('    $("btnExportJson").onclick'), source.indexOf("    // Compare controls")), ctx);
   const submit = text => ctx.runCompositeQuery($("inpCompositeQuery").value = text);
   for (const invalid of ["找电阻和LED", "  "]) {
@@ -192,5 +197,44 @@ async function checkQueryExports() {
   assert.match($("queryFeedbackBox").textContent, /评分失败/);
   assert.equal($("btnExportJson").disabled, false);
   console.log("Rejected queries cannot export a previous result");
+
+  let finish;
+  const requests = [];
+  ctx.apiJson = async (url, options) => {
+    const data = JSON.parse(options.body);
+    requests.push(data);
+    if (url.endsWith("evaluate_gt")) return new Promise(resolve => { finish = resolve; });
+    return {job_id: "A", query_id: "res", predicted_count: 1, query_spec: {raw_query: data.query_text}};
+  };
+  const pending = submit("找左半边的电阻");
+  await new Promise(resolve => setImmediate(resolve));
+  for (const c of [quick, $("inpCompositeQuery"), $("btnRunCompositeQuery"), $("btnExportJson"), $("btnExportPng")]) {
+    assert.equal(c.disabled, true);
+  }
+  await quick.onclick(); // Also guard a click queued before the button was disabled.
+  assert.equal(requests.length, 2);
+  assert.equal($("inpCompositeQuery").value, "找左半边的电阻");
+  assert.equal($("queryFeedbackBox").style.display, "block");
+  finish({...state.activeQuery, post_hoc_query_eval: {pred_count: 1, gt_count: 1, f1_display: "1"}});
+  await pending;
+  assert.equal(quick.disabled, false);
+  assert.equal($("inpCompositeQuery").disabled, false);
+  assert.equal($("queryScopeScore").hidden, false);
+  $("btnExportJson").onclick();
+  assert.match(ctx.window.location.href, /\/A\/res$/);
+  $("inpCompositeQuery").value = "只找电容";
+  $("inpCompositeQuery").oninput();
+  assert.equal($("queryScopeScore").hidden, true);
+  assert.equal($("btnExportJson").disabled, true);
+
+  state.activeQuery = null;
+  $("totalPredCount").textContent = "2";
+  ctx.renderQuery({scope_warning: "重新查询", query_spec: {raw_query: "电容左边的电阻"}, predicted_count: 1});
+  assert.equal(state.activeQuery, null);
+  assert.equal($("totalPredCount").textContent, "2");
+  assert.match($("queryFeedbackBox").textContent, /重新查询/);
+  assert.equal($("btnExportJson").disabled, true);
+  assert.equal($("btnExportPng").disabled, true);
+  console.log("Query controls stay consistent during scoring and stale history replay");
 }
 checkQueryExports().catch(error => { console.error(error); process.exitCode = 1; });

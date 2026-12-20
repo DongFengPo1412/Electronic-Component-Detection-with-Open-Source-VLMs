@@ -32,8 +32,16 @@ _CLASS_PATTERNS: List[Tuple[str, Tuple[str, ...]]] = [
     ("ic", (r"集成电路", r"微控制器", r"单片机", r"主控芯片", r"芯片", r"(?<![a-z0-9])ics?(?![a-z0-9])")),
 ]
 
-# Reject unsupported qualifiers before any parser can fall back to a full board.
+# An object used as a landmark is not a second search target. Share the
+# class aliases across all three parsers, including mixed-language requests.
+_LANDMARK = "(?:" + "|".join(p for _, patterns in _CLASS_PATTERNS for p in patterns) + ")"
 _UNSUPPORTED_REGION_PATTERNS = (
+    _LANDMARK + r"\s*(?:的|之)?\s*(?:正|偏)?[左右上下](?:侧|边|半|面|部|方|的)",
+    r"\b(?:half|side)\s+of\s+(?:(?:the|an?)\s+)?" + _LANDMARK,
+    r"中部|正中|居中|中间|中央|中心|角落|边缘|附近|周围|周边|四周|旁|相邻|邻近|靠近|之间|[左右上下](?:部|端|面)",
+    r"\b(?:centre|center|central|middle|nearby|near|beside|adjacent|between|around|above|below|lhs|rhs)\b",
+    r"\bnext\s+to\b|\bwithin\s+\d+",
+    r"\b(?:left|right|top|bottom|upper|lower)\b(?!\s+(?:half|side)\b)",
     r"[上下左右]方|\b(?:left|right)[-\s]+hand[-\s]+side\b",
     r"\d+\s*[/／]\s*\d+|[一二三四五六七八九十\d]+分之|[⅓⅔¼¾]",
     r"\b(?:thirds?|quarters?|quadrants?)\b",
@@ -45,11 +53,10 @@ _UNSUPPORTED_REGION_PATTERNS = (
 _SPATIAL_PATTERNS: Tuple[str, ...] = (
     *_UNSUPPORTED_REGION_PATTERNS,
     r"左上", r"右上", r"左下", r"右下", r"左半", r"右半", r"上半", r"下半",
-    r"上边", r"下边", r"上侧", r"下侧", r"左边", r"右边", r"左侧", r"右侧", r"上方", r"下方", r"中间", r"中央",
-    r"区域", r"局部", r"附近", r"旁边", r"里面", r"边缘",
+    r"上边", r"下边", r"上侧", r"下侧", r"左边", r"右边", r"左侧", r"右侧", r"区域", r"局部", r"里面",
     r"\btop[-\s]?left\b", r"\btop[-\s]?right\b", r"\bbottom[-\s]?left\b", r"\bbottom[-\s]?right\b",
     r"\bleft\s+(?:half|side|region)\b", r"\bright\s+(?:half|side|region)\b",
-    r"\b(?:top|bottom)\s+(?:half|side|region)\b", r"\bupper\b", r"\blower\b", r"\bcorner\b", r"\bregion\b", r"\bnear(?:by)?\b",
+    r"\b(?:top|bottom)\s+(?:half|side|region)\b", r"\bupper\b", r"\blower\b", r"\bcorner\b", r"\bregion\b",
 )
 
 _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
@@ -176,7 +183,7 @@ def parse_pcb_language_instruction(
             return {
                 "ok": False,
                 "error_code": "spatial_restriction_unsupported",
-                "error_message": f"当前版本暂不支持带空间区域限制的指令（命中限定词：{pat}），留待下一步扩展；本轮仅支持全板单类定位与计数，如「只找电阻并计数」。",
+                "error_message": "该入口仅支持全板单类定位与计数，请去掉空间限制，例如「只找电阻并计数」。",
                 "raw_instruction": cleaned,
             }
 

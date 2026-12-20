@@ -384,6 +384,12 @@ def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, co
 
 
 @pytest.mark.parametrize("text", [
+    "找出电容左边的电阻", "只找电容左侧的电阻", "找出IC右边的电阻", "找芯片的上侧电容",
+    "找出电阻周围的电容", "电阻与电容之间的芯片", "请标出电阻旁的电容", "找中部的电容",
+    "count resistors to the right of the IC", "count resistors on the left side of a capacitor",
+    "find resistors on the right", "find resistors on the LHS of the board",
+    "capacitors around the IC", "detect resistors in the centre", "count resistors next to the IC",
+    "请找芯片正左侧的电阻", "找靠近电感的电容",
     "只要电容，电阻除外", "count resistors outside the left half",
     "找电阻和电池", "find resistors and batteries", "只找上方的电阻",
     "只统计图像左1/3内的电阻", "右侧三分之一的电容", "count resistors in the top third",
@@ -484,7 +490,66 @@ def test_unverified_standalone_and_ambiguous_legacy_query(tmp_path):
     scored["post_hoc_query_eval"]["unique_original_filename"] = True
     scored["query_spec"]["raw_query"] = "只要电容，跳过电阻"
     file.write_text(json.dumps(scored), encoding="utf8")
-    stale = json.loads(service.export_composite_query_json(**args)[0])
+    stale = service.get_composite_query(**args)
     assert not stale["gt_loaded"] and "legacy_post_hoc_query_eval" in stale
+    assert stale["legacy_post_hoc_query_eval"] == scored["post_hoc_query_eval"]
     with pytest.raises(DemoError, match="重新查询"):
         service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
+
+
+@pytest.mark.parametrize("text", ["count resistors outside the left half", "电容左侧的电阻", "找右半边电阻", ""])
+def test_stale_history_cannot_export_even_without_a_score(tmp_path, text):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    result = json.loads(path.read_text(encoding="utf8"))
+    result["roi"] = {"image_path": "unused", "offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(result), encoding="utf8")
+    query = service.execute_composite_query(job_id=job, query_text="找左半边电阻")
+    args = dict(job_id=job, query_id=query["query_id"])
+    file = path.parent / "composite_queries" / (query["query_id"] + ".json")
+    query["query_spec"]["raw_query"] = text
+    file.write_text(json.dumps(query), encoding="utf8")
+    before = file.read_bytes(), path.read_bytes()
+    history = service.get_latest_composite_query(job_id=job)
+    assert history["scope_warning"] and history["query_spec"]["raw_query"] == text
+    for export in (service.export_composite_query_json, service.export_composite_query_overlay):
+        with pytest.raises(DemoError, match="重新查询"):
+            export(**args)
+    with pytest.raises(DemoError, match="重新查询"):
+        service.evaluate_composite_query_posthoc_gt(**args, coco_gt=_make_base_coco())
+    assert before == (file.read_bytes(), path.read_bytes())
+
+
+@pytest.mark.parametrize("text, region", [
+    ("请在图像左侧找出电容和电阻", "left_half"),
+    ("找电阻和电容，只统计右侧", "right_half"),
+    ("find resistors in the right half of the PCB", "right_half"),
+    ("count resistors on the left side of the board", "left_half"),
+    ("find capacitors in the upper half", "top_half"),
+])
+def test_board_regions_still_filter_normally(text, region):
+    assert parse_composite_query(text)["region_mode"] == region
+
+
+@pytest.mark.parametrize("model", ["qwen3", "qwen2", "deepseek"])
+def test_single_image_filter_export_uses_base_model_not_yolo(tmp_path, model):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    raw = json.loads(path.read_text(encoding="utf8"))
+    raw.update(mode="W", phase2_path="V", model_key=model, roi={"offset_x": 0, "offset_y": 0},
+               calls=[dict(raw_text="[]", eos_hit=True, truncated_512=False, dropped_invalid=0,
+                           parse_status="ok", parsed_items=[], explicit_empty=True)],
+               predictions=[], class_counts={})
+    path.write_text(json.dumps(raw), encoding="utf8")
+    original = path.read_bytes()
+    q = service.execute_composite_query(job_id=job, query_text="左半边的电阻")
+    blob = service.export_composite_query_json(job_id=job, query_id=q["query_id"])[0]
+    doc = json.loads(blob)
+    assert doc["model_participation"] == {"base_model": model, "base_model_calls": 1, "filter_model_calls": 0}
+    assert doc["qwen3_participated"] is (model == "qwen3")
+    assert not doc["gpu_called_for_query"] and "VLM" in doc["filter_source"]
+    assert doc["weight_identity"]["class_conf_thresholds"] is None
+    assert doc["weight_identity"]["detector_preset"] is None
+    assert doc["weight_identity"]["weights_sha256"] is None
+    assert b"R15" not in blob and b"yolo11n" not in blob
+    assert path.read_bytes() == original

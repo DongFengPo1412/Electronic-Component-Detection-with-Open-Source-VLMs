@@ -5697,8 +5697,8 @@ class LiveDemoService:
     def _query_scope_changed(query):
         spec = query.get("query_spec") or {}
         raw = spec.get("raw_query")
-        if not raw:
-            return False
+        if not isinstance(raw, str) or not raw.strip():
+            return True
         parsed = parse_composite_query(raw)
         return (not parsed.get("ok") or parsed["region_mode"] != spec.get("region_mode")
                 or set(parsed["target_classes"]) != set(spec.get("target_classes") or []))
@@ -5721,8 +5721,11 @@ class LiveDemoService:
                 changed_labels = True
         if changed_labels:
             query["class_counts"] = _count_classes(query["predictions"])
+        # Revalidate even unscored historical queries. Do not overwrite the saved record.
+        if self._query_scope_changed(query):
+            query["scope_warning"] = "旧查询的类别或区域不明确，请改写并重新查询后再评分或导出。"
         if query.get("post_hoc_query_eval"):
-            if (changed_labels or self._query_scope_changed(query) or not self._query_score_current(
+            if (changed_labels or query.get("scope_warning") or not self._query_score_current(
                     query["post_hoc_query_eval"], self.get_job_result(job_id))):
                 query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
                 for key in ("predictions_matched", "scoped_gts"):
@@ -5731,8 +5734,14 @@ class LiveDemoService:
                 query["gt_loaded"] = False
         return query
 
+    def _current_composite_query(self, *, job_id: str, query_id: str) -> Dict[str, Any]:
+        query = self.get_composite_query(job_id=job_id, query_id=query_id)
+        if query.get("scope_warning"):
+            raise DemoError(query["scope_warning"], status_code=400)
+        return query
+
     def export_composite_query_overlay(self, *, job_id: str, query_id: str) -> Tuple[bytes, str, str]:
-        q_doc = self.get_composite_query(job_id=job_id, query_id=query_id)
+        q_doc = self._current_composite_query(job_id=job_id, query_id=query_id)
         roi_p = pathlib.Path(q_doc["roi"]["image_path"])
         if not roi_p.is_file():
             raise DemoError("ROI 图像不存在，无法渲染复合查询叠加图。", status_code=404)
@@ -5757,9 +5766,7 @@ class LiveDemoService:
         manual_mapping_reason: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Post-hoc COCO GT evaluation scoped identically to a composite query's target classes & spatial half."""
-        q_doc = self.get_composite_query(job_id=job_id, query_id=query_id)
-        if self._query_scope_changed(q_doc):
-            raise DemoError("旧查询的类别或区域不明确，请改写并重新查询后评分。", status_code=400)
+        q_doc = self._current_composite_query(job_id=job_id, query_id=query_id)
         full_eval_res = self.evaluate_job_with_coco(
             job_id=job_id,
             coco_gt=coco_gt,
@@ -5845,26 +5852,45 @@ class LiveDemoService:
 
     def export_composite_query_json(self, *, job_id: str, query_id: str) -> Tuple[bytes, str, str]:
         """Export composite query JSON with original coordinates, weight identity, filter source, and limitations."""
-        q_doc = self.get_composite_query(job_id=job_id, query_id=query_id)
+        q_doc = self._current_composite_query(job_id=job_id, query_id=query_id)
         res = self.get_job_result(job_id)
         comp_meta = res.get("composite_metadata") or {}
-        export_doc = {
-            **q_doc,
-            "weight_identity": {
+        if res.get("phase2_path") == "V" or q_doc.get("base_job_mode") == "W":
+            # F-V reuses the original model call. No detector operating point applies.
+            model = res.get("model_key")
+            calls = len(res.get("calls") or [])
+            q_doc.update(
+                detector_preset=None, yolo_weights_sha256=None, base_job_vlm_calls_count=calls,
+                query_execution_mechanism="筛选已有单图 VLM 预测",
+                model_participation={"base_model": model, "base_model_calls": calls, "filter_model_calls": 0},
+            )
+            identity = {"detector_preset": None, "weights_sha256": None,
+                        "expected_class_schema": "fics_6", "class_conf_thresholds": None}
+            qwen3_participated = model == "qwen3" and calls > 0
+            limitations = ["基于单图 VLM 预测筛选，未调用新模型，预测数量不代表真实器件数。"]
+            r19_summary = None
+        else:
+            identity = {
                 "detector_preset": comp_meta.get("detector_preset") or q_doc.get("detector_preset"),
                 "weights_sha256": comp_meta.get("yolo_weights_sha256") or q_doc.get("yolo_weights_sha256"),
                 "expected_class_schema": comp_meta.get("expected_class_schema") or "fics_6",
                 "class_conf_thresholds": comp_meta.get("class_conf_thresholds") or {c: 0.25 for c in FICS_SIX_CLASSES},
-            },
-            "filter_source": q_doc.get("query_execution_mechanism") or "筛选已生成的检测结果",
-            "qwen3_participated": bool(str(q_doc.get("base_job_mode") or "") == "COMPOSITE_YOLO_QWEN3"),
-            "box_source_breakdown": q_doc.get("box_source_breakdown") or {},
-            "low_conf_supplement_count": int(q_doc.get("low_conf_supplement_count") or 0),
-            "r19_postproc_summary": comp_meta.get("r19_postproc"),
-            "known_limitations": (res.get("export_provenance") or {}).get("known_limitations") or [
+            }
+            qwen3_participated = q_doc.get("base_job_mode") == "COMPOSITE_YOLO_QWEN3"
+            limitations = (res.get("export_provenance") or {}).get("known_limitations") or [
                 "GT-free 查询基于已有检测结果筛选，不代表真实器件数。",
                 "当前 FICS R15 模型在二极管/晶体管上召回率偏弱，IC 仍存在一定高分误报。",
-            ],
+            ]
+            r19_summary = comp_meta.get("r19_postproc")
+        export_doc = {
+            **q_doc,
+            "weight_identity": identity,
+            "filter_source": q_doc.get("query_execution_mechanism") or "筛选已生成的检测结果",
+            "qwen3_participated": qwen3_participated,
+            "box_source_breakdown": q_doc.get("box_source_breakdown") or {},
+            "low_conf_supplement_count": int(q_doc.get("low_conf_supplement_count") or 0),
+            "r19_postproc_summary": r19_summary,
+            "known_limitations": limitations,
         }
         return (
             json.dumps(export_doc, indent=2, ensure_ascii=False).encode("utf-8"),

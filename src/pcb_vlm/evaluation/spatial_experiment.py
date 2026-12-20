@@ -53,9 +53,8 @@ _UNSUPPORTED_SPATIAL_PATTERNS: Tuple[str, ...] = (
     *_UNSUPPORTED_REGION_PATTERNS,
     r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
     r"左上", r"右上", r"左下", r"右下", r"上半", r"下半", r"上边", r"下边", r"上侧", r"下侧",
-    r"上方", r"下方", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",
     r"\btop[-\s]?(?:left|right|half)\b", r"\bbottom[-\s]?(?:left|right|half)\b",
-    r"\bupper\b", r"\blower\b", r"\bcorner\b", r"\bcenter\b", r"\bmiddle\b", r"\bnear(?:by)?\b",
+    r"\bupper\b", r"\blower\b", r"\bcorner\b",
 )
 
 
@@ -169,7 +168,7 @@ def parse_spatial_pcb_instruction(
             return {
                 "ok": False,
                 "error_code": "spatial_qualifier_out_of_bounded_protocol",
-                "error_message": f"实验协议仅支持“图像左半边 / 图像右半边”（命中受限区域词：{pat}）。",
+                "error_message": "请指定图像左半边或右半边，不能按部件间相对位置筛选。",
                 "raw_instruction": cleaned,
             }
 

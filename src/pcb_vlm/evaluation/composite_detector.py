@@ -135,8 +135,8 @@ _BOTTOM_REGION_PATTERNS: Tuple[str, ...] = (
 _UNSUPPORTED_COMPOSITE_REGION_PATTERNS: Tuple[str, ...] = (
     *_UNSUPPORTED_REGION_PATTERNS,
     r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
-    r"左上", r"右上", r"左下", r"右下", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",
-    r"\btop[-\s]?(?:left|right)\b", r"\bbottom[-\s]?(?:left|right)\b", r"\bcorner\b", r"\bcenter\b", r"\bmiddle\b",
+    r"左上", r"右上", r"左下", r"右下",
+    r"\btop[-\s]?(?:left|right)\b", r"\bbottom[-\s]?(?:left|right)\b", r"\bcorner\b",
 )
 
 
@@ -1028,7 +1028,7 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
             return {
                 "ok": False,
                 "error_code": "unsupported_spatial_region",
-                "error_message": f"当前复合空间查询支持“左半边 / 右半边 / 上半边 / 下半边”（未开启区域词：{pat}）。",
+                "error_message": "请指定原图的左半边、右半边、上半边或下半边，不能按部件间相对位置筛选。",
                 "raw_query": cleaned,
             }
 

@@ -134,7 +134,6 @@
     delete $("liveSvg").dataset.queryId;
     $("btnExportJson").disabled = true;
     $("btnExportPng").disabled = true;
-    $("btnRunCompositeQuery").disabled = true;
     $("detectStatusBox").style.display = "none";
     $("queryFeedbackBox").style.display = "none";
     $("queryScopeScore").hidden = true;
@@ -165,14 +164,16 @@
       badge.className = "badge b-ok";
       badge.textContent = "筛选已有预测（CPU · 0 GPU）";
       $("btnRunPrimary").textContent = "启动日常检测（R15 YOLO）";
-      $("queryModeHint").textContent = "在当前 R15 预测结果上做类别/区域筛选与计数（CPU · 0 GPU）";
+      $("queryModeHint").textContent = "在当前预测结果上做类别/区域筛选与计数（CPU · 0 GPU）";
       $("vlmInstructionBox").style.display = "none";
       $("compositeQueryBox").style.display = "block";
     } else {
       badge.className = "badge b-info";
       badge.textContent = "按指令重新推理（独立 GPU 调用）";
       $("btnRunPrimary").textContent = "启动纯 VLM 检测（Qwen3 R5/R8）";
-      $("queryModeHint").textContent = "纯 VLM 新指令独立推理（支持单类指令；将触发新 GPU 任务）";
+      $("queryModeHint").textContent = STATE.activeResult?.phase2_path === "V"
+        ? "筛选查询复用已有单图 VLM 预测（0 GPU）。按指令重新推理会启动新的 GPU 任务。"
+        : "纯 VLM 新指令独立推理（支持单类指令，触发新 GPU 任务）";
       $("vlmInstructionBox").style.display = "block";
       $("compositeQueryBox").style.display = STATE.activeResult?.phase2_path === "V" ? "block" : "none";
     }
@@ -456,7 +457,12 @@
   }
 
   function syncLiveGtControls() {
-    const pending = STATE.evaluatingLiveGt;
+    const pending = STATE.evaluatingLiveGt || STATE.pendingQueries.has(STATE.activeJobId);
+    const res = STATE.activeResult;
+    const supported = res && (res.mode === "COMPOSITE_YOLO" || res.mode === "COMPOSITE_YOLO_QWEN3" || res.phase2_path === "V");
+    $("inpCompositeQuery").disabled = pending;
+    $("btnRunCompositeQuery").disabled = pending || !supported;
+    document.querySelectorAll(".btn-comp-q-quick").forEach(b => { b.disabled = pending || !supported; });
     for (const id of ["fileLiveGtCoco", "liveGtImageId", "liveGtConfirm"]) {
       if ($(id)) $(id).disabled = pending;
     }
@@ -482,7 +488,7 @@
   async function evaluateLiveJobWithCocoGt() {
     const file = $("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0];
     const jid = STATE.activeJobId;
-    if (!file || !jid || !STATE.activeResult || STATE.evaluatingLiveGt) return;
+    if (!file || !jid || !STATE.activeResult || STATE.evaluatingLiveGt || STATE.pendingQueries.has(jid)) return;
     const evalSeq = ++STATE.liveGtSeq;
     // The server persists the score. Keep the submitted mapping fixed until it replies.
     STATE.evaluatingLiveGt = true;
@@ -506,7 +512,7 @@
       $("queryScopeScore").hidden = true;
       renderLiveGtResult(ev.post_hoc_eval);
       renderInstructionAssessment(ev);
-      if (STATE.activeQuery) await scoreActiveQuery(STATE.activeQuery, coco);
+      if (STATE.activeQuery && !$("btnExportJson").disabled) await scoreActiveQuery(STATE.activeQuery, coco);
     } catch (err) {
       if (STATE.activeJobId !== jid || STATE.liveGtSeq !== evalSeq) return;
       const hasValidPrev = Boolean(STATE.activeResult && unwrapPostHocEval(STATE.activeResult.post_hoc_eval));
@@ -555,7 +561,6 @@
     $("btnExportJson").disabled = false;
     $("btnExportPng").disabled = false;
     setMethod(res.phase2_path || !String(res.mode || "").startsWith("COMPOSITE") ? "vlm" : "composite");
-    $("btnRunCompositeQuery").disabled = !(res.mode === "COMPOSITE_YOLO" || res.mode === "COMPOSITE_YOLO_QWEN3" || res.phase2_path === "V");
     syncLiveGtControls();
     renderLiveGtResult(res.post_hoc_eval);
     $("rawOutputPre").textContent = JSON.stringify({
@@ -703,11 +708,19 @@
   }
 
   function renderQuery(q) {
-    setQueryExportEnabled(true);
     const box = $("queryFeedbackBox");
     $("queryScopeScore").hidden = true;
-    STATE.activeQuery = q;
     if (typeof q.query_spec?.raw_query === "string") $("inpCompositeQuery").value = q.query_spec.raw_query;
+    if (q.scope_warning) {
+      // The parent job is still displayed. Do not restore stale counts or overlays.
+      setQueryExportEnabled(false);
+      box.className = "notice n-warn";
+      box.textContent = q.scope_warning + " 当前显示原任务结果。";
+      box.style.display = "block";
+      return;
+    }
+    setQueryExportEnabled(!STATE.pendingQueries.has(STATE.activeJobId));
+    STATE.activeQuery = q;
     const cnt = Number(q.predicted_count || 0);
     const wholeCnt = Array.isArray(STATE.activeResult.predictions) ? STATE.activeResult.predictions.length : cnt;
     if ($("predCountLabel")) $("predCountLabel").textContent = "当前查询筛选框数（预测数量，需复核）";
@@ -727,16 +740,17 @@
   }
 
   async function runCompositeQuery(qText) {
+    const jid = STATE.activeJobId;
+    if (STATE.evaluatingLiveGt || STATE.pendingQueries.has(jid)) return;
     const box = $("queryFeedbackBox");
     box.style.display = "none";
     if (!STATE.activeJobId || !STATE.activeResult) {
       box.className = "notice n-warn";
-      box.textContent = "请先完成一次 R15 日常检测，再执行筛选或空间查询。";
+      box.textContent = "请先完成检测或载入可筛选的任务，再执行查询。";
       box.style.display = "block";
       return;
     }
-    const jid = STATE.activeJobId;
-    if (STATE.pendingQueries.has(jid)) return;
+    $("inpCompositeQuery").value = qText;
     const querySeq = (STATE.querySeq || 0) + 1;
     STATE.querySeq = querySeq;
     const isCurrent = () => STATE.activeJobId === jid && STATE.querySeq === querySeq;
@@ -755,6 +769,8 @@
       return;
     }
     STATE.pendingQueries.add(jid);
+    syncLiveGtControls();
+    let succeeded = false;
     try {
       const q = await apiJson("/api/composite/query", {
         method: "POST",
@@ -763,6 +779,8 @@
       });
       if (!isCurrent()) return;
       renderQuery(q);
+      succeeded = !q.scope_warning;
+      if (!succeeded) return;
       if (STATE.liveCoco) {
         const coco = STATE.liveCoco;
         try {
@@ -777,6 +795,8 @@
       if (isCurrent()) showFailure(`查询失败：${err.message}`);
     } finally {
       STATE.pendingQueries.delete(jid);
+      if (STATE.activeJobId === jid) syncLiveGtControls();
+      if (isCurrent() && succeeded) setQueryExportEnabled(true);
     }
   }
 
@@ -1381,8 +1401,19 @@
     };
 
     $("btnRunCompositeQuery").onclick = () => runCompositeQuery($("inpCompositeQuery").value);
+    $("inpCompositeQuery").oninput = () => {
+      STATE.querySeq = (STATE.querySeq || 0) + 1;
+      if (!STATE.activeQuery) return;
+      $("queryScopeScore").hidden = true;
+      $("predCountLabel").textContent = "上次查询筛选框数（预测数量，需复核）";
+      const box = $("queryFeedbackBox");
+      box.className = "notice n-warn";
+      box.textContent = "条件已更改。请重新查询后再导出。";
+      box.style.display = "block";
+      setQueryExportEnabled(false);
+    };
     document.querySelectorAll(".btn-comp-q-quick").forEach(b => {
-      b.onclick = () => { $("inpCompositeQuery").value = b.getAttribute("data-q") || ""; runCompositeQuery($("inpCompositeQuery").value); };
+      b.onclick = () => runCompositeQuery(b.getAttribute("data-q") || "");
     });
     document.querySelectorAll(".btn-inst-quick").forEach(b => {
       b.onclick = () => { $("inpLangInstruction").value = b.getAttribute("data-inst") || ""; };
