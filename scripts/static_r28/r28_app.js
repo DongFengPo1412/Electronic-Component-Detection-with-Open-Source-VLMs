@@ -19,6 +19,7 @@
     uploadSeq: 0,
     previewSeq: 0,
     liveGtSeq: 0,
+    evaluatingLiveGt: false,
     submittingJob: false,
     submittingComparison: false,
     uncertainJob: new Map(),
@@ -149,7 +150,8 @@
       $("liveGtResultBox").style.display = "none";
       $("liveGtResultBox").innerHTML = "";
     }
-    if ($("btnEvalLiveGt")) $("btnEvalLiveGt").disabled = true;
+    STATE.evaluatingLiveGt = false;
+    syncLiveGtControls();
     renderClassCounts({});
   }
 
@@ -436,6 +438,16 @@
     if ($("liveGtDrawer")) $("liveGtDrawer").open = true;
   }
 
+  function syncLiveGtControls() {
+    const pending = STATE.evaluatingLiveGt;
+    for (const id of ["fileLiveGtCoco", "liveGtImageId", "liveGtConfirm"]) {
+      if ($(id)) $(id).disabled = pending;
+    }
+    if ($("btnEvalLiveGt")) {
+      $("btnEvalLiveGt").disabled = pending || !$("fileLiveGtCoco")?.files?.[0] || !STATE.activeJobId || !STATE.activeResult;
+    }
+  }
+
   function resetGtMapping() {
     if ($("liveGtImageId")) $("liveGtImageId").value = "";
     if ($("liveGtConfirm")) $("liveGtConfirm").checked = false;
@@ -453,8 +465,11 @@
   async function evaluateLiveJobWithCocoGt() {
     const file = $("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0];
     const jid = STATE.activeJobId;
-    if (!file || !jid) return;
+    if (!file || !jid || !STATE.activeResult || STATE.evaluatingLiveGt) return;
     const evalSeq = ++STATE.liveGtSeq;
+    // The server persists the score. Keep the submitted mapping fixed until it replies.
+    STATE.evaluatingLiveGt = true;
+    syncLiveGtControls();
     $("liveGtStatus").textContent = "正在对齐 COCO GT 计算 IoU50 指标（0 GPU）…";
     $("liveGtStatus").style.color = "var(--muted)";
     try {
@@ -480,6 +495,11 @@
       const hasValidPrev = Boolean(STATE.activeResult && unwrapPostHocEval(STATE.activeResult.post_hoc_eval));
       $("liveGtStatus").textContent = `标注评分失败：${err.message}` + (hasValidPrev ? "（已保留上一次有效评分）" : "");
       $("liveGtStatus").style.color = "var(--err)";
+    } finally {
+      if (STATE.activeJobId === jid && STATE.liveGtSeq === evalSeq) {
+        STATE.evaluatingLiveGt = false;
+        syncLiveGtControls();
+      }
     }
   }
 
@@ -519,10 +539,7 @@
     $("btnExportPng").disabled = false;
     setMethod(res.phase2_path || !String(res.mode || "").startsWith("COMPOSITE") ? "vlm" : "composite");
     $("btnRunCompositeQuery").disabled = !(res.mode === "COMPOSITE_YOLO" || res.mode === "COMPOSITE_YOLO_QWEN3" || res.phase2_path === "V");
-    if ($("btnEvalLiveGt")) {
-      const hasLiveFile = Boolean($("fileLiveGtCoco") && $("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0]);
-      $("btnEvalLiveGt").disabled = !hasLiveFile;
-    }
+    syncLiveGtControls();
     renderLiveGtResult(res.post_hoc_eval);
     $("rawOutputPre").textContent = JSON.stringify({
       job_id: res.job_id,
@@ -1400,14 +1417,13 @@
     $("btnEvalCmpGt").onclick = evaluateCmpWithCocoGt;
     if ($("fileLiveGtCoco")) {
       $("liveGtImageId").oninput = () => {
+        if (STATE.evaluatingLiveGt) return;
         $("liveGtConfirm").checked = false;
-        STATE.liveGtSeq += 1;
       };
       $("fileLiveGtCoco").onchange = () => {
-        STATE.liveGtSeq += 1;
+        if (STATE.evaluatingLiveGt) return;
         resetGtMapping();
-        const hasFile = Boolean($("fileLiveGtCoco").files && $("fileLiveGtCoco").files[0]);
-        if ($("btnEvalLiveGt")) $("btnEvalLiveGt").disabled = !hasFile || !STATE.activeJobId || !STATE.activeResult;
+        syncLiveGtControls();
       };
     }
     if ($("btnEvalLiveGt")) $("btnEvalLiveGt").onclick = evaluateLiveJobWithCocoGt;

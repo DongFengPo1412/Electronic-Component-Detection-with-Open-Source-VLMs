@@ -52,3 +52,86 @@ elements.liveGtImageId.value = "1.5";
 assert.throws(() => context.gtMappingOptions());
 context.resetGtMapping();
 assert.equal(context.gtMappingOptions().confirm_manual_mapping, false);
+
+// Hold the simulated POST open and replay reset/reload of the same job ID.
+async function checkPendingMapping() {
+  const { $ } = context;
+  const state = context.STATE = {activeJobId: "same", activeResult: {}, liveGtSeq: 0, evaluatingLiveGt: false};
+  const requests = [];
+  context.apiJson = (url, options) => new Promise((resolve, reject) => {
+    requests.push({url, body: JSON.parse(options.body), resolve, reject});
+  });
+  context.renderClassCounts = () => {};
+  $("liveSvg").dataset = {};
+  vm.runInContext(source.slice(source.indexOf("  function clearStaleResults("),
+      source.indexOf("  function setMethod(")) +
+    source.slice(source.indexOf("  async function evaluateLiveJobWithCocoGt("),
+      source.indexOf("  function applyCompletedResult(")) +
+    source.slice(source.indexOf('    if ($("fileLiveGtCoco")) {'),
+      source.indexOf('    $("selCmpResultView").onchange')), context);
+
+  function controls(pending, canEvaluate = true) {
+    for (const id of ["liveGtImageId", "liveGtConfirm", "fileLiveGtCoco"]) {
+      assert.equal($(id).disabled, pending, id);
+    }
+    assert.equal($("btnEvalLiveGt").disabled, pending || !canEvaluate);
+  }
+  async function start(id) {
+    $("fileLiveGtCoco").files = [{text: async () => "{}"}];
+    $("fileLiveGtCoco").onchange();
+    controls(false);
+    $("liveGtImageId").value = String(id);
+    $("liveGtImageId").oninput();
+    $("liveGtConfirm").checked = true;
+    const done = $("btnEvalLiveGt").onclick();
+    controls(true);
+    await new Promise(resolve => setImmediate(resolve));
+    const request = requests.at(-1);
+    assert.equal(request.url, "/api/jobs/same/evaluate_gt");
+    assert.equal(request.body.target_image_id, id);
+    assert.equal(request.body.confirm_manual_mapping, true);
+    controls(true);
+    return {...request, done};
+  }
+
+  const first = await start(2);
+  $("liveGtImageId").oninput();
+  $("fileLiveGtCoco").onchange();
+  const duplicate = $("btnEvalLiveGt").onclick();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(requests.length, 1);
+  await duplicate;
+  assert.equal($("liveGtConfirm").checked, true);
+  first.resolve({post_hoc_eval: {...base, coco_image_id: 2}});
+  await first.done;
+  controls(false);
+  assert.equal(state.liveMapping.target_image_id, 2);
+  assert.equal($("liveGtConfirm").checked, false);
+
+  const failed = await start(3);
+  failed.reject(new Error("failed POST"));
+  await failed.done;
+  controls(false);
+  assert.match($("liveGtStatus").textContent, /failed POST/);
+  assert.equal(state.liveMapping.target_image_id, 2);
+
+  const stale = await start(4);
+  context.clearStaleResults();
+  controls(false, false);
+  state.activeJobId = "same";
+  state.activeResult = {};
+  const current = await start(5);
+  stale.resolve({post_hoc_eval: {...base, coco_image_id: 4}});
+  await stale.done;
+  controls(true);
+  assert.equal(state.liveMapping, null);
+  current.resolve({post_hoc_eval: {...base, coco_image_id: 5}});
+  await current.done;
+  controls(false);
+  assert.equal(state.liveMapping.target_image_id, 5);
+  $("fileLiveGtCoco").files = [];
+  $("fileLiveGtCoco").onchange();
+  controls(false, false);
+  console.log("GT input lock, retry and same-job reload passed");
+}
+checkPendingMapping().catch(error => { console.error(error); process.exitCode = 1; });
