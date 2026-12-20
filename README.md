@@ -1,5 +1,7 @@
 # Electronic Component Detection with Open-Source VLMs
 
+[简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md)
+
 面向 PCB 电子元器件定位与分类的开源视觉语言模型评测和本地应用。第一阶段使用六块 FICS-PCB 电路板的 DSLR 图像比较三种模型，第二阶段提供检测、模型对比与历史回放工作台。应用仍为研究原型，整板端到端时延证据不足。
 
 **第一阶段技术复核完成。** 原生对照（A 表）覆盖六块已用于开发的电路板、583 个标注和 1,536 条主请求，B2 为局部调优对照。原生切片检测的 Micro-F1 分别为 Qwen3 16.95%、Qwen2 5.78%、DeepSeek 0%。Qwen3 的 81.49% 来自 K11 增强流程，R191–R194 的追加方案未入选。见[原生对照与评测范围](docs/RESEARCH_CLOSEOUT.md)和[科研收尾记录](docs/phase1_rounds/round119-120/README.md)。
@@ -84,7 +86,7 @@
 在原有 8 板研究与无真值演示基础上，工作台已整合为三页签离线本地版本（`检测` / `三模型对比` / `历史结果`）：
 - **日常检测默认（R15）**：采用 FICS-PCB 6 类域适配 `YOLO11n`（`fics_yolo11n_r15`，`640px / 20%` 切片、`conf=0.25`、跨片类内 `NMS=0.50`），支持单类、多类（如「找电阻和电容」）及半边区域查询（CPU 过滤已有预测，0 新增 GPU）与 JSON / 叠框 PNG 导出。
 - **纯 VLM（锁定 R5/R8）**：保留 `Qwen3-VL-2B-Instruct`（`r5_qwen3_greedy_maxpx589824_tile768` 与单类指令 `r8_base`），并在「三模型对比」页同图串行对比 `Qwen3` / `Qwen2` / `DeepSeek`（如实标出截断、格式不合规与运行失败状态）。
-- **严格事后 COCO GT 评分**：支持整图与显式 `eval_scope="partial_windows"` 局部已核窗口评分；对缺失/空/越界/重叠/拼写错误等非法范围定义一律返回 `HTTP 400` 且保留已有合法评分，明确区分预测框数与实际器件标注数，局部窗口评分不生成整板 F1。
+- **严格事后 COCO GT 评分**：支持整图与显式 `eval_scope="partial_windows"` 局部已核窗口评分；对缺失/空/越界/重叠/拼写错误等非法范围定义一律返回 `HTTP 400` 且保留已有合法评分，明确区分预测框数与实际器件标注数，局部窗口评分不生成整板 F1。查询导出中的 `unscored_query_predictions` 为原预测数减实际计分数，包含类别、区域及已核窗口筛选排除的预测。`outside_eval_windows` 只统计通过类别和区域筛选后落在已核窗口外的预测。
 - **历史回归记录**：`pytest -rs`（含 `FICS_RESULTS_INDEX` 与 `FICS_HELDOUT_ARTIFACT_DIR` 夹具）**279 passed, 0 failed, 0 skipped**。
 
 ---
@@ -110,6 +112,13 @@
 ## 4. 常用命令与复现流程
 
 ### 4.1 运行 CPU 合同与回归测试
+
+查询范围、窗口匹配与应用协议可单独检查。
+
+```bash
+python -m pytest -q tests/test_round32_scope_validation_and_alignment.py tests/test_phase2_application_contract.py tests/test_phase2_query_scope.py
+```
+
 ```bash
 # 运行核心单元测试
 python -m unittest discover -s tests -v

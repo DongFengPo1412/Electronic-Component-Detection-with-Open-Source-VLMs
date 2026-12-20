@@ -3,12 +3,17 @@ from unittest.mock import patch
 
 import pytest
 
+if __package__:
+    from .test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
+else:
+    from test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
+
 from pcb_vlm.evaluation.composite_detector import parse_composite_query
 from pcb_vlm.evaluation.final_demo_service import DemoError
-from test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
 
 
-def test_query_score_uses_only_annotated_windows(tmp_path):
+@pytest.mark.parametrize("include_outside, other_class", [(False, False), (True, False), (True, True)])
+def test_query_score_uses_only_annotated_windows(tmp_path, include_outside, other_class):
     service, job_id = _setup_service_with_job(str(tmp_path))
     result_path = service.jobs_dir / job_id / "job_result.json"
     original = result_path.read_bytes()
@@ -20,6 +25,10 @@ def test_query_score_uses_only_annotated_windows(tmp_path):
             {"label": "resistor", "bbox_xyxy": [100, 800, 140, 820]},
         ],
     }
+    if not include_outside:
+        q["predictions"].pop()
+    if other_class:
+        q["predictions"].append({"label": "capacitor", "bbox_xyxy": [140, 100, 160, 120]})
     query_dir = result_path.parent / "composite_queries"
     query_dir.mkdir()
     with patch.object(service, "get_composite_query", return_value=q):
@@ -28,9 +37,10 @@ def test_query_score_uses_only_annotated_windows(tmp_path):
         )
     assert scored["post_hoc_query_eval"]["pred_count"] == 1
     assert scored["post_hoc_query_eval"]["gt_count"] == 1
-    assert scored["post_hoc_query_eval"]["outside_eval_windows"] == 1
+    assert scored["post_hoc_query_eval"]["outside_eval_windows"] == int(include_outside)
+    assert scored["post_hoc_query_eval"]["unscored_query_predictions"] == int(include_outside) + int(other_class)
     assert result_path.read_bytes() == original
-    assert len(scored["predictions"]) == 2
+    assert len(scored["predictions"]) == 1 + int(include_outside) + int(other_class)
 
 
 def test_partial_windows_disallow_cross_window_matching(tmp_path):

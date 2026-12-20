@@ -1,0 +1,34 @@
+# Electronic Component Detection with Open-Source VLMs
+
+[简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md)
+
+This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
+
+## Evaluation scope
+
+The primary comparison covers 583 annotations and 1,536 requests on six FICS-PCB DSLR boards used during development. The original tiled pipeline and the enhanced pipeline are reported separately.
+
+| Pipeline | Micro-F1 |
+| --- | ---: |
+| Qwen3, native tiles | 16.95% |
+| Qwen2, native tiles | 5.78% |
+| DeepSeek, native tiles | 0% |
+| Qwen3, K11 with candidate verification | 81.49% |
+
+The K11 result covers these six boards. The R191–R194 alternative did not meet the selection criteria. The earlier eight-board study has its own protocol. See the [research summary](docs/RESEARCH_CLOSEOUT.md) and [experiment history](README.md).
+
+## Local workbench
+
+Phase 2 is a research prototype. Scoring on six reviewed windows from two boards gave 39 true positives, 26 false positives and 29 misses (F1 58.65%). A separate crop experiment returned exact counts on 21 of 60 queries. These results apply to the evaluated regions.
+
+[The evaluation service](src/pcb_vlm/evaluation/final_demo_service.py) filters by target class and region, then assigns boxes to annotated windows. The export field `unscored_query_predictions` counts all original predictions excluded from scoring. `outside_eval_windows` counts only boxes that passed the class and region filters but fell outside the windows. Matching uses IoU ≥ 0.50 within the same window.
+
+## Reproduction
+
+Run the scope and application tests from the repository root.
+
+```bash
+python -m pytest -q tests/test_round32_scope_validation_and_alignment.py tests/test_phase2_application_contract.py tests/test_phase2_query_scope.py
+```
+
+For live inference, supply local images and model weights using the [runtime template](configs/fics_local_runtime.example.yaml). Set the workspace, runtime configuration and results index in a local copy of the [startup template](configs/fics_final_demo.example.json). See the [Chinese guide](README.md) for replay commands, GPU dependencies and archived experiments.

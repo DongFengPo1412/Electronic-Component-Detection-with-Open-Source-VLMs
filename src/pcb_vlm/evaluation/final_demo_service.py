@@ -5673,7 +5673,7 @@ class LiveDemoService:
             "eval_windows": windows,
             "whole_board_f1_valid": False,
             "outside_eval_windows": outside,
-            "unscored_query_predictions": len(q_doc["predictions"]),
+            "unscored_query_predictions": len(q_doc["predictions"]) - pred_cnt,
             "source_image_sha256": phe["source_image_sha256"],
             "gt_sha256": hashlib.sha256(
                 json.dumps(coco_gt, sort_keys=True, ensure_ascii=False).encode("utf-8")

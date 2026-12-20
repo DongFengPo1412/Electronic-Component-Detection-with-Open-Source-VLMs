@@ -1,7 +1,10 @@
 """Application regressions for frozen Phase 2 runs."""
 import json
 
-from test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
+if __package__:
+    from .test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
+else:
+    from test_round32_scope_validation_and_alignment import _make_base_coco, _setup_service_with_job
 
 
 def seed(service, job_id, text, lane, boxes=(), **fields):
