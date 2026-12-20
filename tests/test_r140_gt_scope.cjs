@@ -44,7 +44,18 @@ assert.match(check({...spatial, eval_scope:"partial_windows", eval_windows:[{win
   /局部窗口内的空间指令严格评分/), /覆盖窗口.*w/);
 check(null,/未导入标注/, {activeResult:fromReceipt});
 assert.equal(elements.predCountLabel.textContent, "预测数量，需复核");
-console.log(JSON.stringify({passed:8, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
+const single = {...base, single_class_eval:{target_class:"resistor", pred_count:1, gt_count:1,
+  tp:1, fp:0, fn:0, precision:1, recall:1, f1:1},
+  metrics:{tp:1, fp:0, fn:1, total_predictions:1, total_gt:2, precision:1, recall:0.5, f1:2/3}};
+const rendered = check(single, /目标单类/);
+assert.match(rendered, /resistor.*1\/0\/0.*F1=1[\s\S]*六类参考.*1\/0\/1.*F1=0\.666/);
+assert.match(check({...single, eval_scope:"partial_windows", whole_board_f1_valid:false},
+  /局部.*目标单类/), /局部.*六类参考/);
+assert.doesNotMatch(check({...spatial,single_class_eval:single.single_class_eval},
+  /空间指令严格评分/), /六类参考/);
+assert.doesNotMatch(check({...single,phase2_scope:scope}, /独立指令评分/), /六类参考/);
+assert.doesNotMatch(check({...single,whole_board_f1_valid:false}, /评分范围未知/), /F1=/);
+console.log(JSON.stringify({passed:13, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
 
 // A mapping is scoped to a specific upload, COCO file and selected image.
 context.resetGtMapping();

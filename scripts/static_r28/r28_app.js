@@ -404,7 +404,9 @@
     const instruction = phe.phase2_scope;
     const spatial = phe.spatial_scope;
     const isFull = phe.eval_scope === "full_image" && phe.whole_board_f1_valid !== false && !instruction && !spatial;
-    const title = spatial ? (isPartial ? "局部窗口内的空间指令严格评分" : "空间指令严格评分")
+    const single = !instruction && !spatial && (isFull || isPartial) && phe.single_class_eval;
+    const title = single ? (isPartial ? "局部已核窗口目标单类评分" : "目标单类评分")
+      : spatial ? (isPartial ? "局部窗口内的空间指令严格评分" : "空间指令严格评分")
       : instruction
       ? (isPartial ? "局部窗口内的独立指令评分" : "独立指令评分")
       : (isPartial ? "局部已核窗口评分（非整板 F1）" : isFull ? "整图标注评分" : "评分范围未知");
@@ -430,11 +432,20 @@
     if (spatial) {
       box.appendChild(el("div", {}, `${spatial.region_cn} · ${spatial.target_class} · 区域内预测 ${spatial.in_region_pred_count} · 跨区框 ${spatial.cross_region_violation_count}（计入 FP）`));
     }
+    if (single) {
+      const counts = [single.tp, single.fp, single.fn].map(v => fmtFiniteInt(v)).join("/");
+      const p = fmtPct2(single.precision, single.precision_display);
+      const r = fmtPct2(single.recall, single.recall_display);
+      const f = fmtPct2(single.f1, single.f1_display);
+      box.appendChild(el("div", {}, `目标单类 ${single.target_class} · IoU50 TP/FP/FN=${counts} · P=${p} R=${r} F1=${f}`));
+      box.appendChild(el("div", {}, `目标预测=${fmtFiniteInt(single.pred_count)}，标注=${fmtFiniteInt(single.gt_count)}`));
+    }
     if (instruction || spatial || isPartial || isFull) {
       const precision = fmtPct2(m.precision, m.precision_display);
       const recall = fmtPct2(m.recall, m.recall_display);
       const f1 = fmtPct2(m.f1, m.f1_display);
-      box.appendChild(el("div", {}, `IoU50 TP/FP/FN=${tp}/${fp}/${fn} · P=${precision} R=${recall} F1=${f1}`));
+      const reference = single ? (isPartial ? "局部已核窗口六类参考 · " : "同板六类参考 · ") : "";
+      box.appendChild(el("div", {}, `${reference}IoU50 TP/FP/FN=${tp}/${fp}/${fn} · P=${precision} R=${recall} F1=${f1}`));
       box.appendChild(el("div", {}, `评分范围内预测=${predTot}，标注=${gtTot}（差 ${fmtSignedDiff(m.total_predictions, m.total_gt)}）`));
     }
     const idBadgeCls = phe.image_identity_verified ? "b-ok" : "b-warn";

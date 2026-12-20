@@ -348,6 +348,10 @@ def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, co
 
 @pytest.mark.parametrize("text", [
     "只要电容，跳过电阻", "找电容，滤掉电阻", "count non-resistors",
+    "resistors in the top-side", "resistors in the left-region", "找电阻和发光二极管",
+    "只要电容，不计电阻", "不计电阻", "找电阻和LED", "找电阻和 LED", "电阻和connector",
+    "找出右半边的电阻和整块PCB上的电容", "右半边和整块 PCB 上的电阻",
+    "right-half resistors and whole-PCB capacitors", "右半边电阻和全PCB电阻",
     "skip resistors", "count non-resistors in the left half",
     "左边找电阻，全板找电容", "右半边找电阻，整图找电阻",
     "resistors in the left half and capacitors on the whole board",
@@ -362,6 +366,37 @@ def test_reject_unclear_scope_before_saving(tmp_path, text):
     with pytest.raises(DemoError):
         service.execute_composite_query(job_id=job, query_text=text)
     assert not list((service.jobs_dir / job / "composite_queries").glob("*.json"))
+
+
+@pytest.mark.parametrize("half", ["right half", "right-half", "right‑half", "right - half"])
+def test_same_region_with_or_without_hyphen(half):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    text = "count resistors in the " + half
+    for parser in (parse_composite_query, parse_spatial_pcb_instruction):
+        assert parser(text)["region_mode"] == "right_half"
+    assert not parse_pcb_language_instruction(text)["ok"]
+    assert parse_composite_query(text)["raw_query"] == text
+
+
+@pytest.mark.parametrize("region", ["top half", "bottom-half", "upper half", "lower-half"])
+def test_vertical_regions_cannot_silently_become_full_board(region):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    text = f"count resistors in the {region}"
+    for parser in (parse_pcb_language_instruction, parse_spatial_pcb_instruction):
+        assert not parser(text)["ok"]
+    expected = "top_half" if region.startswith(("top", "upper")) else "bottom_half"
+    assert parse_composite_query(text)["region_mode"] == expected
+
+
+def test_mixed_language_targets_preserve_boundaries():
+    assert set(parse_composite_query("找电阻和capacitors")["target_classes"]) == {"resistor", "capacitor"}
+    assert parse_composite_query("找整块PCB上的IC")["target_classes"] == ["ic"]
+    assert "ic" not in parse_composite_query("除IC外的所有器件")["target_classes"]
+    assert parse_composite_query("找MOS管")["target_classes"] == ["transistor"]
 
 
 def test_legacy_ambiguous_mapping_is_archived_on_read(tmp_path):

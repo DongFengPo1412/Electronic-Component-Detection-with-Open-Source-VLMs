@@ -23,6 +23,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _RANKED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _SIX_CLASS_SET,
+    _scope_text,
     _strip_spaces,
     build_single_class_detection_prompt,
 )
@@ -50,6 +51,7 @@ _RIGHT_HALF_PATTERNS: Tuple[str, ...] = (
 )
 _UNSUPPORTED_SPATIAL_PATTERNS: Tuple[str, ...] = (
     *_RANKED_REGION_PATTERNS,
+    r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
     r"左上", r"右上", r"左下", r"右下", r"上半", r"下半", r"上边", r"下边", r"上侧", r"下侧",
     r"上方", r"下方", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",
     r"\btop[-\s]?(?:left|right|half)\b", r"\bbottom[-\s]?(?:left|right|half)\b",
@@ -135,7 +137,7 @@ def parse_spatial_pcb_instruction(
             "error_message": "指令不能为空。示例：「只找电阻，限图像左半边并计数」。",
             "raw_instruction": cleaned,
         }
-    low = cleaned.lower()
+    low = _scope_text(cleaned)
 
     for pat in _ALL_CLASSES_PHRASES:
         if re.search(pat, low):

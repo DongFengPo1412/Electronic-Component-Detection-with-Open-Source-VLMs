@@ -44,6 +44,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _WHOLE_REGION,
     _RANKED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
+    _scope_text,
     _strip_spaces,
 )
 from pcb_vlm.geometry.tiling import map_tile_box_to_global
@@ -133,6 +134,7 @@ _BOTTOM_REGION_PATTERNS: Tuple[str, ...] = (
 )
 _UNSUPPORTED_COMPOSITE_REGION_PATTERNS: Tuple[str, ...] = (
     *_RANKED_REGION_PATTERNS,
+    r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
     r"左上", r"右上", r"左下", r"右下", r"中间", r"中央", r"中心", r"角落", r"边缘", r"附近", r"旁边",
     r"\btop[-\s]?(?:left|right)\b", r"\bbottom[-\s]?(?:left|right)\b", r"\bcorner\b", r"\bcenter\b", r"\bmiddle\b",
 )
@@ -985,12 +987,6 @@ def run_yolo11n_class_aware_board(
     }
 
 
-_COMPOSITE_EXTRA_OUT_OF_SCOPE: Tuple[Tuple[str, str], ...] = (
-    ("LED(非FICS六类)", r"\bleds?\b|发光二极管|指示灯"),
-    ("时钟器件/clock(非FICS六类)", r"\bclocks?\b|时钟芯片"),
-)
-
-
 def parse_composite_query(query_text: str) -> Dict[str, Any]:
     """Parse natural-language class (single/multi/all-6) and original-image spatial region query."""
     cleaned = _strip_spaces(query_text)
@@ -1001,9 +997,9 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
             "error_message": "查询指令不能为空。示例：「只找电阻，但只统计左半边」「只找电容并计数」「找电阻和电容」。",
             "raw_query": cleaned,
         }
-    low = cleaned.lower()
+    low = _scope_text(cleaned)
 
-    for scope_name, pat in _COMPOSITE_EXTRA_OUT_OF_SCOPE + _OUT_OF_SCOPE_PATTERNS:
+    for scope_name, pat in _OUT_OF_SCOPE_PATTERNS:
         if re.search(pat, low):
             return {
                 "ok": False,
@@ -1016,7 +1012,7 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
         exclusion = re.fullmatch(r"所有(?:元)?器件但不要(.+?)(?:并(?:分别)?计数)?", low)
     excluded = {
         cls for cls, patterns in _CLASS_PATTERNS
-        if exclusion and any(re.fullmatch(pat, exclusion.group(1)) for pat in patterns)
+        if exclusion and any(re.fullmatch(pat, exclusion.group(1).strip()) for pat in patterns)
     }
     if (exclusion and len(excluded) != 1) or (
         not exclusion and any(re.search(pat, low) for pat in _NEGATION_PHRASES)

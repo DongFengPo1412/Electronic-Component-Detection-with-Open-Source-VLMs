@@ -26,9 +26,9 @@ _CLASS_PATTERNS: List[Tuple[str, Tuple[str, ...]]] = [
     ("capacitor", (r"贴片电容", r"电解电容", r"钽电容", r"电容器", r"电容", r"\bcapacitors?\b")),
     ("resistor", (r"贴片电阻", r"色环电阻", r"排阻", r"电阻器", r"电阻", r"\bresistors?\b")),
     ("inductor", (r"功率电感", r"贴片电感", r"电感器", r"电感", r"磁珠", r"\binductors?\b")),
-    ("transistor", (r"场效应管", r"三极管", r"mosfet", r"mos管", r"晶体管", r"\btransistors?\b")),
+    ("transistor", (r"场效应管", r"三极管", r"mosfet", r"mos\s*管", r"晶体管", r"\btransistors?\b")),
     # Must check 二极管 before ic/diode collisions
-    ("diode", (r"发光二极管", r"稳压二极管", r"肖特基二极管", r"稳压管", r"二极管", r"\bdiodes?\b")),
+    ("diode", (r"稳压二极管", r"肖特基二极管", r"稳压管", r"二极管", r"\bdiodes?\b")),
     ("ic", (r"集成电路", r"微控制器", r"单片机", r"主控芯片", r"芯片", r"(?<![a-z0-9])ics?(?![a-z0-9])")),
 ]
 
@@ -40,14 +40,16 @@ _RANKED_REGION_PATTERNS = (
 _SPATIAL_PATTERNS: Tuple[str, ...] = (
     *_RANKED_REGION_PATTERNS,
     r"左上", r"右上", r"左下", r"右下", r"左半", r"右半", r"上半", r"下半",
-    r"左边", r"右边", r"左侧", r"右侧", r"上方", r"下方", r"中间", r"中央",
+    r"上边", r"下边", r"上侧", r"下侧", r"左边", r"右边", r"左侧", r"右侧", r"上方", r"下方", r"中间", r"中央",
     r"区域", r"局部", r"附近", r"旁边", r"里面", r"边缘",
     r"\btop[-\s]?left\b", r"\btop[-\s]?right\b", r"\bbottom[-\s]?left\b", r"\bbottom[-\s]?right\b",
     r"\bleft\s+(?:half|side|region)\b", r"\bright\s+(?:half|side|region)\b",
-    r"\bupper\b", r"\blower\b", r"\bcorner\b", r"\bregion\b", r"\bnear(?:by)?\b",
+    r"\b(?:top|bottom)\s+(?:half|side|region)\b", r"\bupper\b", r"\blower\b", r"\bcorner\b", r"\bregion\b", r"\bnear(?:by)?\b",
 )
 
 _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
+    ("LED(非FICS六类)", r"\bleds?\b|发光二极管|指示灯"),
+    ("时钟器件/clock(非FICS六类)", r"\bclocks?\b|时钟芯片"),
     ("连接器/接插件", r"连接器|接插件|插接件|\bconnectors?\b"),
     ("排针/插座", r"排针|插槽|插座|\bheaders?\b|\bsockets?\b"),
     ("开关/按键", r"拨码开关|开关|按键|按钮|\bswitch(?:es)?\b|\bbuttons?\b"),
@@ -66,11 +68,11 @@ _ALL_CLASSES_PHRASES: Tuple[str, ...] = (
 )
 
 _WHOLE_REGION = re.compile(
-    r"全[图板]|整(?:张|块|幅)?(?:图像|图|板|电路板)|\b(?:full|entire|whole)[- ]+(?:image|board|pcb)\b"
+    r"(?:全|整(?:张|块|幅)?)\s*(?:图像|图|板|电路板|pcb\b)|\b(?:full|entire|whole)[- ]+(?:image|board|pcb)\b"
 )
 
 _NEGATION_PHRASES: Tuple[str, ...] = (
-    r"跳过|略过|滤掉|过滤掉|剔除|去除|不计入|\bskip(?:ping)?\b|\bnon(?:\s*[-‐‑–]\s*|\s+)",
+    r"跳过|略过|滤掉|过滤掉|剔除|去除|不\s*计(?:入)?|\bskip(?:ping)?\b|\bnon(?:\s*[-‐‑–]\s*|\s+)",
     r"不\s*(?:是|识别|找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位)|(?<![分识类])别\s*(?:找|识别|检测|统计)|去掉|忽略",
     r"\b(?:not|no|excluding|ignore|omit|don['’]t|isn['’]t|aren['’]t)\b",
     r"除.+?外", r"除了", r"以外", r"之外", r"不含", r"不包[含括]", r"不要", r"排除", r"非", r"\bexcept\b", r"\bwithout\b", r"\bexclude\b",
@@ -88,6 +90,16 @@ _ACTION_PATTERNS: Tuple[str, ...] = (
 
 def _strip_spaces(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def _scope_text(cleaned: str) -> str:
+    """Normalize tokens for matching only. Keep the original query in saved results."""
+    # Python treats adjacent Han and Latin letters as one word (e.g. 和LED).
+    text = re.sub(r"(?<=[\u4e00-\u9fff])(?=[a-z])|(?<=[a-z])(?=[\u4e00-\u9fff])", " ", cleaned.lower())
+    return re.sub(
+        r"\b(left|right|top|bottom|upper|lower)\s*[-‐‑–—]\s*(half|side|region)\b",
+        r"\1 \2", text,
+    )
 
 
 def build_single_class_detection_prompt(
@@ -150,7 +162,7 @@ def parse_pcb_language_instruction(
             "raw_instruction": cleaned,
         }
 
-    low = cleaned.lower()
+    low = _scope_text(cleaned)
 
     for pat in _SPATIAL_PATTERNS:
         if re.search(pat, low):
