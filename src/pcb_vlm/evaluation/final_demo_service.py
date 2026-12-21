@@ -48,6 +48,7 @@ from pcb_vlm.evaluation.composite_detector import (
     render_composite_query_overlay_png,
     run_yolo11n_class_aware_board,
     select_hard_candidates_for_vlm,
+    update_query_verification,
 )
 from pcb_vlm.evaluation.gt_free_pipeline import (
     compute_board_roi_and_tiles,
@@ -3602,6 +3603,7 @@ class LiveDemoService:
         )
         result_payload["composite_metadata"] = {
             "execution_mode": "COMPOSITE_YOLO_QWEN3",
+            "qwen3_participated": bool(verifier_rows),
             "detector_preset": job_spec.get("detector_preset") or "wacv_yolo11n",
             "detector_display_name": job_spec.get("detector_display_name"),
             "expected_class_schema": job_spec.get("expected_class_schema") or "wacv_11",
@@ -5138,6 +5140,13 @@ class LiveDemoService:
             return False
         return score.get("unique_original_filename") is not True
 
+    @staticmethod
+    def _verification_calls(metadata: Mapping[str, Any]) -> Optional[int]:
+        # Older query exports defaulted missing counts to zero. Only the job is authoritative.
+        verification = metadata.get("vlm_bounded_verification") or {}
+        calls = verification.get("verifier_unique_calls")
+        return calls if type(calls) is int and calls >= 0 else None
+
     def get_job_result(self, job_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)
         res_p = jdir / "job_result.json"
@@ -5148,6 +5157,11 @@ class LiveDemoService:
                 status_code=409 if st["status"] in ("queued", "running_base_inference", "preparing_verifier", "running_verifier") else 404,
             )
         result = apply_assessment(json.loads(res_p.read_text(encoding="utf-8")))
+        if result.get("mode") == "COMPOSITE_YOLO_QWEN3":
+            cm = result.get("composite_metadata") or {}
+            calls = self._verification_calls(cm)
+            cm["qwen3_participated"] = None if calls is None else calls > 0
+            result["composite_metadata"] = cm
         old_eval = result.get("post_hoc_eval")
         spec = result.get("instruction_spec") or {}
         spatial = spec.get("experimental_spatial") and spec.get("region_mode") in ("left_half", "right_half")
@@ -5592,8 +5606,7 @@ class LiveDemoService:
                 status_code=400,
             )
         comp_meta = res.get("composite_metadata") or {}
-        vlm_info = comp_meta.get("vlm_bounded_verification") or {}
-        vlm_calls_cnt = int(vlm_info.get("verifier_unique_calls") or 0)
+        vlm_calls_cnt = self._verification_calls(comp_meta)
         det_preset = str(comp_meta.get("detector_preset") or res.get("detector_preset") or "wacv_yolo11n")
         w_sha = comp_meta.get("yolo_weights_sha256") or res.get("yolo_weights_sha256")
         qid = f"cq_{time.strftime('%H%M%S')}_{uuid.uuid4().hex[:6]}"
@@ -5724,9 +5737,13 @@ class LiveDemoService:
         # Revalidate even unscored historical queries. Do not overwrite the saved record.
         if self._query_scope_changed(query):
             query["scope_warning"] = "旧查询的类别或区域不明确，请改写并重新查询后再评分或导出。"
+        job = self.get_job_result(job_id)
+        if job.get("mode") in ("COMPOSITE_YOLO", "COMPOSITE_YOLO_QWEN3"):
+            query["base_job_mode"] = job["mode"]
+            update_query_verification(query, self._verification_calls(job.get("composite_metadata") or {}))
         if query.get("post_hoc_query_eval"):
             if (changed_labels or query.get("scope_warning") or not self._query_score_current(
-                    query["post_hoc_query_eval"], self.get_job_result(job_id))):
+                    query["post_hoc_query_eval"], job)):
                 query["legacy_post_hoc_query_eval"] = query.pop("post_hoc_query_eval")
                 for key in ("predictions_matched", "scoped_gts"):
                     if key in query:
@@ -5876,7 +5893,7 @@ class LiveDemoService:
                 "expected_class_schema": comp_meta.get("expected_class_schema") or "fics_6",
                 "class_conf_thresholds": comp_meta.get("class_conf_thresholds") or {c: 0.25 for c in FICS_SIX_CLASSES},
             }
-            qwen3_participated = q_doc.get("base_job_mode") == "COMPOSITE_YOLO_QWEN3"
+            qwen3_participated = q_doc["qwen3_participated"]
             limitations = (res.get("export_provenance") or {}).get("known_limitations") or [
                 "GT-free 查询基于已有检测结果筛选，不代表真实器件数。",
                 "当前 FICS R15 模型在二极管/晶体管上召回率偏弱，IC 仍存在一定高分误报。",
@@ -6016,11 +6033,19 @@ class LiveDemoService:
                 lines.append(f"- {cn} (`{cls}`): {res['class_counts'].get(cls, 0)}")
             if res.get("composite_metadata"):
                 cm = res["composite_metadata"]
+                verification_note = "- Qwen3 参与类别输出：`False`"
+                if res["mode"] == "COMPOSITE_YOLO_QWEN3":
+                    calls = self._verification_calls(cm)
+                    verified_boxes = sum(bool(p.get("vlm_intervened")) for p in res["predictions"])
+                    verification_note = (
+                        f"- Qwen3 核验调用：{calls} 次，保留框中经核验的有 {verified_boxes} 个"
+                        if calls is not None else "- Qwen3 核验调用：未知"
+                    )
                 lines.extend([
                     "## 复合检测权重与来源溯源",
                     f"- 权重预设：`{cm.get('detector_preset')}` (`{cm.get('expected_class_schema')}`, SHA-256=`{cm.get('yolo_weights_sha256')}`)",
                     f"- 分类置信度阈值：`{json.dumps(cm.get('class_conf_thresholds') or {}, ensure_ascii=False)}`",
-                    f"- Qwen3 参与类别输出：`{cm.get('qwen3_participated', res.get('mode') == 'COMPOSITE_YOLO_QWEN3')}`",
+                    verification_note,
                     f"- 局限性提示：GT-free 预测框数不代表真实器件总数；FICS R15 在 diode/transistor 上召回仍偏弱，IC 仍存在一定误报。",
                     "",
                 ])

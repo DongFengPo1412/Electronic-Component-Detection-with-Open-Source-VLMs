@@ -40,6 +40,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _ALL_CLASSES_PHRASES,
     _CLASS_PATTERNS,
     _COUNT_PATTERNS,
+    _LANDMARK,
     _NEGATION_PHRASES,
     _WHOLE_REGION,
     _UNSUPPORTED_REGION_PATTERNS,
@@ -987,6 +988,20 @@ def run_yolo11n_class_aware_board(
     }
 
 
+# A region and a verb do not identify a class. Consume the supported target,
+# board and request words once so an unknown noun cannot silently disappear.
+_COMPOSITE_WORDS = re.compile("|".join((
+    _LANDMARK, _WHOLE_REGION.pattern, *_LEFT_REGION_PATTERNS, *_RIGHT_REGION_PATTERNS,
+    *_TOP_REGION_PATTERNS, *_BOTTOM_REGION_PATTERNS, *_COUNT_PATTERNS,
+    r"所有|全部|六类|(?:电子)?(?:元?器件|元件)|电路板|基板|板子?|图像|图片|图|照片|原图|[这该][张块幅]?",
+    r"帮我|给我|请|一下|分别|各类|查找|找出(?:来)?|找到|找|检测|识别|标注|标出|框出|定位|显示|列出|筛选",
+    r"限于|仅限|只需|一共|共有|有|个|颗|只|看|要|仅|限|都|并|但|从|在|上|的|中|内|里|和|以及|及|与",
+    r"\b(?:please|find|locate|detect|identify|show|list|mark|count|only|all|six|6|components?|"
+    r"pcb|image|board|the|this|visible|are|there|in|on|of|from|among|and|both|each|separately)\b",
+    r"[\s,，、。.:：;；?？!！()（）/+&]+",
+)))
+
+
 def parse_composite_query(query_text: str) -> Dict[str, Any]:
     """Parse natural-language class (single/multi/all-6) and original-image spatial region query."""
     cleaned = _strip_spaces(query_text)
@@ -1028,7 +1043,7 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
             return {
                 "ok": False,
                 "error_code": "unsupported_spatial_region",
-                "error_message": "请指定原图的左半边、右半边、上半边或下半边，不能按部件间相对位置筛选。",
+                "error_message": "请指定原图的左半边、右半边、上半边或下半边，不支持任意比例或部件间相对位置。",
                 "raw_query": cleaned,
             }
 
@@ -1073,15 +1088,21 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
                 "raw_query": cleaned,
             }
         target_classes = matched_classes
-    elif wants_all or (region_mode != "unconstrained" and any(
-        w in low for w in ("器件", "元器件", "元件", "component", "统计", "全部", "所有")
-    )):
+    elif wants_all or (region_mode != "unconstrained" and re.search(r"器件|元件|\bcomponents?\b", low)):
         target_classes = list(FICS_SIX_CLASSES)
     else:
         return {
             "ok": False,
             "error_code": "unrecognized_target_class",
             "error_message": "未识别到 FICS-PCB 六类目标器件（电容/电阻/电感/晶体管/二极管/集成电路）。",
+            "raw_query": cleaned,
+        }
+
+    if not excluded and _COMPOSITE_WORDS.sub("", low):
+        return {
+            "ok": False,
+            "error_code": "unrecognized_query_scope",
+            "error_message": "查询含有无法确认的类别或条件，请指定六类中的目标或使用“所有器件”。",
             "raw_query": cleaned,
         }
 
@@ -1126,13 +1147,32 @@ def box_in_composite_region(
     return inside, {"cx": round(cx, 2), "cy": round(cy, 2)}
 
 
+def update_query_verification(query: Dict[str, Any], calls: Optional[int]) -> None:
+    """Use the parent job's recorded calls for both new and saved composite queries."""
+    enabled = query["base_job_mode"] == "COMPOSITE_YOLO_QWEN3"
+    if not enabled:
+        calls = 0
+    participated = None if calls is None else calls > 0
+    query["base_job_vlm_calls_count"] = calls
+    query["qwen3_participated"] = participated
+    query.setdefault("model_participation", {}).update(
+        stage2_vlm_bounded_verify_enabled=enabled,
+        stage2_vlm_bounded_verify=participated,
+    )
+    query["execution_path"] = "composite_with_qwen3_bounded_verify" if participated else "composite_existing_result_filter"
+    detail = ""
+    if enabled:
+        detail = f"基础任务 Qwen3 核验 {calls} 次，" if calls is not None else "基础任务 Qwen3 核验次数未知，"
+    query["execution_path_label"] = f"筛选已生成的检测结果（{detail}CPU，本次查询不新增 GPU 调用）"
+
+
 def execute_composite_query(
     *,
     predictions: Sequence[Mapping[str, Any]],
     query_text: str,
     orig_wh: Sequence[int],
     base_job_mode: str,
-    vlm_calls_count: int = 0,
+    vlm_calls_count: Optional[int] = None,
     query_id: Optional[str] = None,
     detector_preset: str = "wacv_yolo11n",
     yolo_weights_sha256: Optional[str] = None,
@@ -1207,32 +1247,18 @@ def execute_composite_query(
         "bottom_half": f"原图坐标系下半边：框中心 cy >= {orig_h / 2.0:.1f} px (原图高 {orig_h} px)",
     }[region_mode]
 
-    if base_job_mode == "W":
-        exec_path = "filter_vlm_predictions"
-        exec_label = "筛选已生成的纯 VLM 预测（0 GPU）"
-    elif str(base_job_mode) == "COMPOSITE_YOLO_QWEN3":
-        exec_path = "composite_with_qwen3_bounded_verify"
-        exec_label = "筛选已生成的检测结果（YOLO11n + Qwen3 有限难样本核验后结果 · CPU 筛选，本次查询不新增 GPU 调用）"
-    else:
-        exec_path = "composite_existing_result_filter"
-        exec_label = "筛选已生成的检测结果（CPU，本次查询不新增 GPU 调用）"
-
-    return {
+    query = {
         "ok": True,
         "query_id": query_id or f"cq_{hashlib.sha1(parsed['raw_query'].encode('utf-8')).hexdigest()[:8]}",
         "query_spec": parsed,
         "query_execution_mechanism": "筛选已生成的检测结果",
-        "execution_path": exec_path,
-        "execution_path_label": exec_label,
         "gpu_called_for_query": False,
         "base_job_mode": str(base_job_mode),
-        "base_job_vlm_calls_count": int(vlm_calls_count),
         "detector_preset": None if base_job_mode == "W" else str(detector_preset or "wacv_yolo11n"),
         "yolo_weights_sha256": yolo_weights_sha256,
         "model_participation": {
             "stage1_detector_preset": str(detector_preset or "wacv_yolo11n"),
             "stage1_weights_sha256": yolo_weights_sha256,
-            "stage2_vlm_bounded_verify": str(base_job_mode) == "COMPOSITE_YOLO_QWEN3",
             "query_stage_gpu_called": False,
             "query_mechanism": "筛选已生成的检测结果",
         },
@@ -1254,6 +1280,11 @@ def execute_composite_query(
         "predictions": matched_boxes,
         "gt_loaded": False,
     }
+    if base_job_mode == "W":
+        query.update(execution_path="filter_vlm_predictions", execution_path_label="筛选已生成的纯 VLM 预测（0 GPU）")
+    else:
+        update_query_verification(query, vlm_calls_count)
+    return query
 
 
 def render_composite_query_overlay_png(

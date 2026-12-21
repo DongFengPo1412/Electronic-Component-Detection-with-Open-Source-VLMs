@@ -276,7 +276,8 @@ def test_composite_evaluator_and_promotion_gate() -> None:
     assert cmp_eval["promotion_gate"]["passed"] is True
 
 
-def test_http_composite_service_end_to_end_and_pure_vlm_isolation(tmp_path: pathlib.Path) -> None:
+@pytest.mark.parametrize("pool_size", [0, 1, 2])
+def test_http_composite_service_end_to_end_and_pure_vlm_isolation(tmp_path: pathlib.Path, pool_size) -> None:
     ws = tmp_path / "ws"
     img_p = tmp_path / "sample_pcb.png"
     _make_pcb_test_png(img_p, (400, 300))
@@ -306,7 +307,8 @@ def test_http_composite_service_end_to_end_and_pure_vlm_isolation(tmp_path: path
                 "detector_source": "yolo11n", "vlm_intervened": False, **res_info,
             },
         ]
-        official = [pool[0]]
+        pool = pool[:pool_size]
+        official = pool[:1]
         return {
             "summary": {"counts": {"pre_nms_all": 3}, "timing_and_vram": {"cuda_max_memory_reserved_mib": 120.0}},
             "low_conf_pool_fics6": pool,
@@ -373,7 +375,13 @@ def test_http_composite_service_end_to_end_and_pure_vlm_isolation(tmp_path: path
         assert st["status"] == "completed"
         res = json.loads(urllib.request.urlopen(f"{base}/api/jobs/{jid}/result", timeout=10).read().decode("utf-8"))
         assert res["gt_loaded"] is False
-        assert res["kept_predictions_count"] == 2  # p_res_left + rescued p_res_right!
+        assert res["kept_predictions_count"] == pool_size
+        verified = pool_size == 2  # Only the 0.21 candidate needs a verifier call.
+        cm = res["composite_metadata"]
+        assert cm["vlm_bounded_verification"]["verifier_unique_calls"] == int(verified)
+        assert cm["qwen3_participated"] is verified
+        md = srv.demo_service.export_job(job_id=jid, kind="summary_md")[0].decode()
+        assert f"Qwen3 核验调用：{int(verified)} 次，保留框中经核验的有 {int(verified)} 个" in md
         assert res["composite_metadata"]["raw_non_fics_class_counts_025"] == {"led": 1}
 
         # Run compound spatial query
@@ -384,8 +392,19 @@ def test_http_composite_service_end_to_end_and_pure_vlm_isolation(tmp_path: path
             method="POST",
         )
         q_out = json.loads(urllib.request.urlopen(q_req, timeout=10).read().decode("utf-8"))
-        assert q_out["predicted_count"] == 1
-        assert q_out["class_matched_excluded_by_region"] == 1
+        assert q_out["predicted_count"] == min(1, pool_size)
+        assert q_out["class_matched_excluded_by_region"] == int(verified)
+        export = srv.demo_service.export_composite_query_json(job_id=jid, query_id=q_out["query_id"])
+        for result in (q_out, json.loads(export[0])):
+            assert result["model_participation"]["stage2_vlm_bounded_verify_enabled"] is True
+            assert result["model_participation"]["stage2_vlm_bounded_verify"] is verified
+            assert result["base_job_vlm_calls_count"] == int(verified)
+            assert result["qwen3_participated"] is verified
+            # The rescued box, when present, is outside this query's region.
+            assert result["vlm_intervened_box_count"] == 0
+        if not verified:
+            assert q_out["execution_path"] == "composite_existing_result_filter"
+            return
         assert q_out["execution_path"] == "composite_with_qwen3_bounded_verify"
         ov_png = urllib.request.urlopen(f"{base}{q_out['overlay_url']}", timeout=10).read()
         assert ov_png.startswith(b"\x89PNG")

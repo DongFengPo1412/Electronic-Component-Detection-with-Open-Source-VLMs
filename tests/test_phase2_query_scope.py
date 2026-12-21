@@ -385,6 +385,9 @@ def test_live_spatial_score_tracks_offline_strict_f1(tmp_path, partial, half, co
 
 @pytest.mark.parametrize("text", [
     "找出电容左边的电阻", "只找电容左侧的电阻", "找出IC右边的电阻", "找芯片的上侧电容",
+    "只统计左半边的光耦", "只统计左半边的 USB 端口", "找电阻和光耦", "count resistors and USB ports",
+    "只看电容，不数电阻", "请别数电感", "不看电阻", "找左25%的电阻", "找左侧25%的电阻",
+    "找下半边 ３０％ 的芯片", "上侧百分之二十五的电容", "resistors in the left half, 25 percent",
     "找出电阻周围的电容", "电阻与电容之间的芯片", "请标出电阻旁的电容", "找中部的电容",
     "count resistors to the right of the IC", "count resistors on the left side of a capacitor",
     "find resistors on the right", "find resistors on the LHS of the board",
@@ -529,6 +532,94 @@ def test_stale_history_cannot_export_even_without_a_score(tmp_path, text):
 ])
 def test_board_regions_still_filter_normally(text, region):
     assert parse_composite_query(text)["region_mode"] == region
+
+
+@pytest.mark.parametrize("text,target", [
+    ("请统计一下这张图上有多少颗电容", "capacitor"),
+    ("给我标出所有的电阻", "resistor"),
+    ("找出该图中的所有电阻", "resistor"),
+    ("在这块PCB上找到所有的IC芯片", "ic"),
+])
+def test_common_request_phrases_preserve_target(text, target):
+    assert parse_composite_query(text)["target_classes"] == [target]
+    assert not parse_composite_query(text + "和未知元件")["ok"]
+
+
+@pytest.mark.parametrize("text", [
+    "只统计左半边的未知目标", "统计右半边全部未知元件", "只统计左半边", "找左半边所有器件中的光耦",
+    "count mystery components in the right half", "count all components and unknowns",
+])
+def test_region_or_count_alone_does_not_imply_six_classes(text):
+    assert not parse_composite_query(text)["ok"]
+
+
+@pytest.mark.parametrize("text", [
+    "只统计左半边所有器件", "统计左半边的元件", "左半边所有六类电子元器件",
+    "Count all components in the left half of the PCB", "left-half components",
+])
+def test_explicit_component_group_is_still_supported(text):
+    spec = parse_composite_query(text)
+    assert spec["ok"] and spec["region_mode"] == "left_half"
+    assert len(spec["target_classes"]) == 6
+
+
+@pytest.mark.parametrize("text,original", [
+    ("只统计左半边的光耦", "只统计左半边所有器件"),
+    ("只看电容，不数电阻", "电容和电阻"),
+    ("找左25%的电阻", "找电阻"),
+    ("找左侧25%的电阻", "找左半边的电阻"),
+])
+def test_previous_fallback_scope_cannot_keep_its_score(tmp_path, text, original):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    data = json.loads(path.read_text(encoding="utf8"))
+    data["roi"] = {"offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(data), encoding="utf8")
+    query = service.execute_composite_query(job_id=job, query_text=original)
+    args = dict(job_id=job, query_id=query["query_id"])
+    scored = service.evaluate_composite_query_posthoc_gt(**args, coco_gt=_make_base_coco())
+    scored["query_spec"]["raw_query"] = text
+    saved = path.parent / "composite_queries" / (query["query_id"] + ".json")
+    saved.write_text(json.dumps(scored), encoding="utf8")
+    before = saved.read_bytes(), path.read_bytes()
+    history = service.get_latest_composite_query(job_id=job)
+    assert history["scope_warning"] and not history["gt_loaded"]
+    assert history["legacy_post_hoc_query_eval"] == scored["post_hoc_query_eval"]
+    with pytest.raises(DemoError, match="重新查询"):
+        service.evaluate_composite_query_posthoc_gt(**args, coco_gt=_make_base_coco())
+    for export in (service.export_composite_query_json, service.export_composite_query_overlay):
+        with pytest.raises(DemoError, match="重新查询"):
+            export(**args)
+    assert before == (saved.read_bytes(), path.read_bytes())
+
+
+@pytest.mark.parametrize("calls", [0, 1, None])
+def test_historical_verifier_evidence_overrides_mode(tmp_path, calls):
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    data = json.loads(path.read_text(encoding="utf8"))
+    verification = {} if calls is None else {"verifier_unique_calls": calls}
+    data.update(mode="COMPOSITE_YOLO_QWEN3", roi={"offset_x": 0, "offset_y": 0},
+                composite_metadata={"vlm_bounded_verification": verification, "qwen3_participated": True})
+    path.write_text(json.dumps(data), encoding="utf8")
+    query = service.execute_composite_query(job_id=job, query_text="只看电容")
+    args = dict(job_id=job, query_id=query["query_id"])
+    query.update(qwen3_participated=True, base_job_vlm_calls_count=0,
+                 execution_path="composite_with_qwen3_bounded_verify")
+    query["model_participation"] = {"stage2_vlm_bounded_verify": True}
+    saved = path.parent / "composite_queries" / (query["query_id"] + ".json")
+    saved.write_text(json.dumps(query), encoding="utf8")
+    before = saved.read_bytes(), path.read_bytes()
+    active = None if calls is None else calls > 0
+    result = json.loads(service.export_job(job_id=job, kind="json")[0])
+    assert result["composite_metadata"]["qwen3_participated"] is active
+    for q in (service.get_latest_composite_query(job_id=job),
+              json.loads(service.export_composite_query_json(**args)[0])):
+        assert q["base_job_vlm_calls_count"] == calls
+        assert q["model_participation"]["stage2_vlm_bounded_verify"] is active
+        assert q["qwen3_participated"] is active
+        assert (q["execution_path"] == "composite_with_qwen3_bounded_verify") == bool(active)
+    assert before == (saved.read_bytes(), path.read_bytes())
 
 
 @pytest.mark.parametrize("model", ["qwen3", "qwen2", "deepseek"])

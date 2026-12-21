@@ -45,7 +45,7 @@ _UNSUPPORTED_REGION_PATTERNS = (
     r"[上下左右]方|\b(?:left|right)[-\s]+hand[-\s]+side\b",
     r"\d+\s*[/／]\s*\d+|[一二三四五六七八九十\d]+分之|[⅓⅔¼¾]",
     r"\b(?:thirds?|quarters?|quadrants?)\b",
-    r"\b(?:left|right|top|bottom|upper|lower)\s*\d+\s*[%％]",
+    r"[%％]|百分之|\bper\s*cent\b",
     r"最[左右上下]|最靠[近左右上下]|最[远近]",
     r"\b(?:left|right|top|bottom|upper|lower)[ -]?most\b|\b(?:nearest|closest|farthest)\b",
 )
@@ -60,6 +60,8 @@ _SPATIAL_PATTERNS: Tuple[str, ...] = (
 )
 
 _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
+    ("光耦/光电耦合器", r"光(?:电)?耦|\bopto[- ]?(?:couplers?|isolators?)\b"),
+    ("USB 端口", r"\busb\b"),
     ("电池", r"电池|\bbatter(?:y|ies)\b"),
     ("LED(非FICS六类)", r"\bleds?\b|发光二极管|指示灯"),
     ("时钟器件/clock(非FICS六类)", r"\bclocks?\b|时钟芯片"),
@@ -87,7 +89,8 @@ _WHOLE_REGION = re.compile(
 _NEGATION_PHRASES: Tuple[str, ...] = (
     r"除\s*外|\boutside\b",
     r"跳过|略过|滤掉|过滤掉|剔除|去除|不\s*计(?:入)?|\bskip(?:ping)?\b|\bnon(?:\s*[-‐‑–]\s*|\s+)",
-    r"不\s*(?:是|识别|找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位)|(?<![分识类])别\s*(?:找|识别|检测|统计)|去掉|忽略",
+    r"不\s*(?:是|识别|查?找|检测|统计|要|显示|需要|包括|包含|算|含|属于|定位|看|数|选)|去掉|忽略",
+    r"(?<![分识类])别\s*(?:查?找|识别|检测|统计|看|数|选)",
     r"\b(?:not|no|excluding|ignore|omit|don['’]t|isn['’]t|aren['’]t)\b",
     r"除.+?外", r"除了", r"以外", r"之外", r"不含", r"不包[含括]", r"不要", r"排除", r"非", r"\bexcept\b", r"\bwithout\b", r"\bexclude\b",
 )
