@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+**Cross-board localization.** On [four additional board designs](docs/development/SPATIAL.md), a detector trained on frozen Qwen3 vision features with 4× tiling found 48 and 44 of 74 components across two seeds. Rare-class hits were 1 and 0 out of 11. YOLO11s remains the default after stronger results on the six DSLR development boards.
+
 **Component packages and board transfer.** In [three matched continuation runs](docs/development/PACKAGE_TRANSFER.md), scale training raised small-object hits from 1 to 65 out of 509 on quarter-sized development images. With automatic scaling on three new designs, false positives fell from 50 to 13, small-object hits from 38 to 37 and rare hits from 4 to 0. The default stays unchanged.
 
 **Cross-design check.** [Six hardware projects](docs/development/OPEN_HARDWARE.md) supplied seven photographed views. On five fronts with complete visible six-class labels, automatic scale selection detected 8/137. Given the annotated locations, the Qwen3 vision readout classified 97/137 correctly, including 0/10 rare components. Defaults are unchanged.

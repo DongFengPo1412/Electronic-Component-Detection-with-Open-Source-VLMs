@@ -1,0 +1,15 @@
+name,url,sha256
+switch.jpg,https://raw.githubusercontent.com/sparkfun/SparkFun_MOSFET_Power_Switch_and_Buck_Regulator_Low-Side/main/docs/assets/img/COM-23979-MOSFET-Power-Switch-Buck-Regulator_Top_View.jpg,44d20a864b6bea479660adbb0e3b2e5780ce2913292a01f1f43d7fc80b22b5e4
+switch.brd,https://raw.githubusercontent.com/sparkfun/SparkFun_MOSFET_Power_Switch_and_Buck_Regulator_Low-Side/main/Hardware/SparkFun_MOSFET_Power_Switch_and_Buck_Regulator_Low-Side.brd,8043701f29c8585d18c53bcd9077cc15c63c16c8b8b0ad0084af518296453829
+switch.md,https://raw.githubusercontent.com/sparkfun/SparkFun_MOSFET_Power_Switch_and_Buck_Regulator_Low-Side/main/LICENSE.md,cc2731bed1b3d28242eaa4bc9992864b28650bdc69fb4c558ce6e0b7bfc74680
+buck33.jpg,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP3429A/main/docs/img/hookup_guide/3V3-top.jpg,93e28c84100638bf3e3425358e4c66218e59117cffce67422f3823c8d23c461a
+buck33.brd,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP3429A/main/Hardware/Buck_Regulator_AP3429A_3V3/Buck_Regulator_AP3429A_3V3.brd,ea02a5f788f9260b06105157e37955b55e21b8d433354d54cf997b937b94403b
+buck33.md,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP3429A/main/LICENSE.md,6532771f09b24eadc3e75b9c2ecb035c38ebea295542833e892fab9018c678da
+buck5.jpg,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP63357DV-7/main/docs/img/hookup_guide/buck-top.jpg,6efe6ced6407c3ae2b906b84e6405a624d721d80521d03bb3415cf5d38f7f624
+buck5.brd,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP63357DV-7/main/Hardware/Buck5V/SparkFun_Buck_Regulator_AP63357DV-7_Buck5V.brd,724316823bff42109ed9fb516ba6a127d99a8147b86ebc33dda19d1cdd505d7c
+buck5.md,https://raw.githubusercontent.com/sparkfun/SparkFun_Buck_Regulator_AP63357DV-7/main/LICENSE.md,6532771f09b24eadc3e75b9c2ecb035c38ebea295542833e892fab9018c678da
+front.jpg,https://raw.githubusercontent.com/OLIMEX/ESP32-C3-DevKit-Lipo/main/DOCS/Images/ESP32-C3-DevKit-Lipo-2.jpg,b0752e520bb1b1beb8a04aad6bdd2e82ce63bd7396067560dbec9690a81d5681
+back.jpg,https://raw.githubusercontent.com/OLIMEX/ESP32-C3-DevKit-Lipo/main/DOCS/Images/ESP32-C3-DevKit-Lipo-3.jpg,9b478eaaaacc2172b4a6fb55b4b0061f6280d03adc2172f3e74f1d9c56e8214c
+olimex.md,https://raw.githubusercontent.com/OLIMEX/ESP32-C3-DevKit-Lipo/main/README.md,e69b0124d56e1d91b861958f220c0ebb940e69b5f58d6b61648d0735ed87bc37
+olimex.pcb,https://raw.githubusercontent.com/OLIMEX/ESP32-C3-DevKit-Lipo/main/HARDWARE/ESP32-C3-DevKit-Lipo_Rev_C/ESP32-C3-DevKit-Lipo_Rev_C.kicad_pcb,dab2e22be4f508594091f25e4ba1a9b39da5fe8f75f0acf80d0a410ae23da291
+olimex.csv,https://raw.githubusercontent.com/OLIMEX/ESP32-C3-DevKit-Lipo/main/HARDWARE/ESP32-C3-DevKit-Lipo_Rev_C/ESP32-C3-DevKit-Lipo_Rev_C_BOM.csv,0808162479f3c54fbd36a40635a1c798dfdc669945bae86b2cea7b616a2536d9
