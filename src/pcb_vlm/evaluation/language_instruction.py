@@ -105,6 +105,31 @@ _ACTION_PATTERNS: Tuple[str, ...] = (
 )
 
 
+# Match the whole request, not just known class names. Each parser supplies
+# its own region and quantity terms. For example, “6 resistors” is a limit.
+_REQUEST_WORDS = (
+    _LANDMARK, _WHOLE_REGION.pattern, *_COUNT_PATTERNS,
+    r"所有|全部|(?:电子)?(?:元?器件|元件)|电路板|基板|板子?|图像|图片|图|照片|原图|[这该][张块幅]?",
+    r"帮我|给我|请|一下|分别|各类|查找|找出(?:来)?|找到|找|检测|识别|标注|标出|框出|定位|显示|列出|筛选",
+    r"限于|仅限|只需|一共|共有|有|个|颗|只|看|要|仅|限|都|并|但|从|在|上|的|中|内|里|和|以及|及|与",
+    r"\b(?:please|find|locate|detect|identify|show|list|mark|count|only|all|components?|"
+    r"pcb|image|board|the|this|visible|are|there|in|on|of|from|among|and|both|each|separately)\b",
+    r"[\s,，、。.:：;；?？!！()（）/+&]+",
+)
+_DIRECT_WORDS = re.compile("|".join((*_REQUEST_WORDS, r"\bthem\b")))
+
+
+def _check_direct_scope(cleaned: str, low: str, words: re.Pattern) -> Optional[Dict[str, Any]]:
+    if not words.sub("", low):
+        return None
+    return {
+        "ok": False,
+        "error_code": "unrecognized_query_scope",
+        "error_message": "指令含有无法确认的目标或条件，请只指定一个支持的类别，例如「只找电阻并计数」。",
+        "raw_instruction": cleaned,
+    }
+
+
 def _strip_spaces(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
@@ -251,6 +276,10 @@ def parse_pcb_language_instruction(
             "error_message": "指令表述不清晰，请包含明确查找或计数意图，例如「只找电阻并计数」。",
             "raw_instruction": cleaned,
         }
+
+    scope_error = _check_direct_scope(cleaned, low, _DIRECT_WORDS)
+    if scope_error:
+        return scope_error
 
     prompt_text, prompt_sha = build_single_class_detection_prompt(
         target_cls,

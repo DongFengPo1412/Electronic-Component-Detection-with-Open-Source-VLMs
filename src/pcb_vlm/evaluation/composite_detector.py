@@ -40,7 +40,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _ALL_CLASSES_PHRASES,
     _CLASS_PATTERNS,
     _COUNT_PATTERNS,
-    _LANDMARK,
+    _REQUEST_WORDS,
     _NEGATION_PHRASES,
     _WHOLE_REGION,
     _UNSUPPORTED_REGION_PATTERNS,
@@ -988,17 +988,9 @@ def run_yolo11n_class_aware_board(
     }
 
 
-# A region and a verb do not identify a class. Consume the supported target,
-# board and request words once so an unknown noun cannot silently disappear.
 _COMPOSITE_WORDS = re.compile("|".join((
-    _LANDMARK, _WHOLE_REGION.pattern, *_LEFT_REGION_PATTERNS, *_RIGHT_REGION_PATTERNS,
-    *_TOP_REGION_PATTERNS, *_BOTTOM_REGION_PATTERNS, *_COUNT_PATTERNS,
-    r"所有|全部|六类|(?:电子)?(?:元?器件|元件)|电路板|基板|板子?|图像|图片|图|照片|原图|[这该][张块幅]?",
-    r"帮我|给我|请|一下|分别|各类|查找|找出(?:来)?|找到|找|检测|识别|标注|标出|框出|定位|显示|列出|筛选",
-    r"限于|仅限|只需|一共|共有|有|个|颗|只|看|要|仅|限|都|并|但|从|在|上|的|中|内|里|和|以及|及|与",
-    r"\b(?:please|find|locate|detect|identify|show|list|mark|count|only|all|six|6|components?|"
-    r"pcb|image|board|the|this|visible|are|there|in|on|of|from|among|and|both|each|separately)\b",
-    r"[\s,，、。.:：;；?？!！()（）/+&]+",
+    *_LEFT_REGION_PATTERNS, *_RIGHT_REGION_PATTERNS, *_TOP_REGION_PATTERNS, *_BOTTOM_REGION_PATTERNS,
+    *_REQUEST_WORDS, r"六类|\b(?:six|6)\b",
 )))
 
 

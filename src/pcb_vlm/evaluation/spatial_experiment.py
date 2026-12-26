@@ -23,6 +23,8 @@ from pcb_vlm.evaluation.language_instruction import (
     _UNSUPPORTED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
     _SIX_CLASS_SET,
+    _DIRECT_WORDS,
+    _check_direct_scope,
     _scope_text,
     _strip_spaces,
     build_single_class_detection_prompt,
@@ -49,6 +51,9 @@ _LEFT_HALF_PATTERNS: Tuple[str, ...] = (
 _RIGHT_HALF_PATTERNS: Tuple[str, ...] = (
     r"右半边", r"右半侧", r"右半部", r"右半区", r"右半", r"右侧", r"右边", r"\bright\s+half\b", r"\bright\s+side\b",
 )
+_SPATIAL_WORDS = re.compile("|".join((
+    *_LEFT_HALF_PATTERNS, *_RIGHT_HALF_PATTERNS, _DIRECT_WORDS.pattern,
+)))
 _UNSUPPORTED_SPATIAL_PATTERNS: Tuple[str, ...] = (
     *_UNSUPPORTED_REGION_PATTERNS,
     r"\b(?:left|right|top|bottom|upper|lower)\s+region\b", r"\b(?:top|bottom|upper|lower)\s+side\b",
@@ -209,6 +214,10 @@ def parse_spatial_pcb_instruction(
             "error_message": "指令缺少明确查找或计数意图。",
             "raw_instruction": cleaned,
         }
+
+    scope_error = _check_direct_scope(cleaned, low, _SPATIAL_WORDS)
+    if scope_error:
+        return scope_error
 
     prompt_text, prompt_sha = build_spatial_detection_prompt(
         target_cls, region_mode, coordinate_protocol=coordinate_protocol

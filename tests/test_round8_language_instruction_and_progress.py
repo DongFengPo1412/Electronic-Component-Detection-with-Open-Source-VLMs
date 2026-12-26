@@ -10,6 +10,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from unittest.mock import patch
 
 import numpy as np
 import pytest
@@ -24,7 +25,7 @@ for p in (str(_SRC_ROOT), str(_SCRIPTS_ROOT)):
 
 import fics_final_demo  # noqa: E402
 from pcb_vlm.evaluation.candidate_verifier import DEFAULT_VERIFIER_PROMPT  # noqa: E402
-from pcb_vlm.evaluation.final_demo_service import LiveDemoService  # noqa: E402
+from pcb_vlm.evaluation.final_demo_service import DemoError, LiveDemoService  # noqa: E402
 from pcb_vlm.evaluation.language_instruction import (  # noqa: E402
     audit_single_class_predictions,
     build_single_class_detection_prompt,
@@ -102,6 +103,32 @@ def test_parse_pcb_language_instruction_rejections(text: str, expected_code: str
     assert res["ok"] is False
     assert res["error_code"] == expected_code
     assert res["error_message"]
+
+
+@pytest.mark.parametrize("mode,spatial,request_text,region", [
+    ("W", False, "找电阻", "unconstrained"),
+    ("T", False, "Locate all resistors and count them", "unconstrained"),
+    ("T", True, "只找左半边的电阻", "left_half"),
+    ("T", True, "count resistors in the right-half", "right_half"),
+])
+def test_direct_scope_checked_before_enqueue(tmp_path, mode, spatial, request_text, region):
+    svc = LiveDemoService(workspace_root=tmp_path / "ws", job_runner=lambda *args: None)
+    upload = svc.register_upload(raw_bytes=_make_board_png(tmp_path / "board.png"), raw_filename="board.png")
+    args = dict(upload_id=upload["upload_id"], model_key="qwen3", mode=mode, allow_experimental_spatial=spatial)
+    with patch("threading.Thread.start") as start:
+        for text in (request_text + "和散热片", request_text + " and antennas",
+                     "找大于10kΩ的电阻", "找6个电阻", "只找左半边的10个电阻"):
+            with pytest.raises(DemoError) as exc:
+                svc.submit_job(user_instruction=text, **args)
+            assert exc.value.status_code == 400
+        start.assert_not_called()
+        assert not list(svc.jobs_dir.glob("*/job_spec.json"))
+        job = svc.submit_job(user_instruction=request_text, **args)
+        start.assert_called_once()
+    spec = json.loads((svc.jobs_dir / job["job_id"] / "job_spec.json").read_text(encoding="utf-8"))
+    instruction = spec["instruction_spec"]
+    assert instruction["target_class"] == "resistor"
+    assert instruction.get("region_mode", "unconstrained") == region
 
 
 def test_audit_single_class_predictions_contracts() -> None:
