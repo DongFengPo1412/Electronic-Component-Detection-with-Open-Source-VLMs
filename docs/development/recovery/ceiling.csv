@@ -1,0 +1,15 @@
+image,ref,label,best_iou,best_label,best_source,any_position,any_typed,highest_typed_score
+wm,L_BUCK,inductor,0.919031,diode,B427,1,0,0
+wm,Q_OPEN,transistor,0.762559,diode,B426,1,0,0
+wm,Q_CLOSE,transistor,0.681452,diode,B426,1,1,0.079695
+wm,D_OPEN_FW,diode,0.64844,resistor,RT,1,0,0
+wm,D_CLOSE_FW,diode,0.695762,resistor,B427,1,0,0
+wm,Q_REV,transistor,0.690886,ic,B427,1,1,0.07863
+wm,D_QREV,diode,0.694048,resistor,B426,1,0,0
+wm,D_OV_CB,diode,0.922952,diode,P1,1,1,0.131309
+wm,D_SWO_ESD,diode,0.265468,resistor,B426,0,0,0
+wm,D_SWC_ESD,diode,0.298813,resistor,B426,0,0,0
+spi,D1,diode,0.581589,diode,B426,1,1,0.10512
+spi,L1,inductor,0.397102,ic,RT,0,0,0
+spi,L2,inductor,0.42341,ic,RT,0,0,0
+motor,Q1,transistor,0.4921,capacitor,RT,0,0,0
