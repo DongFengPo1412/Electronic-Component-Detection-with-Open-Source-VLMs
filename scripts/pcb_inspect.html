@@ -6,19 +6,53 @@ button,select,a{font:inherit;padding:6px 13px;background:white;border:1px solid 
 aside{background:white;border-radius:10px;padding:14px}#list{margin-top:10px;max-height:47vh;overflow:auto}#list button{display:flex;justify-content:space-between;width:100%;border:none;border-bottom:1px solid #eee}#detail{font-size:13px;color:#436171;font-family:monospace;margin-top:12px}
 @media(max-width:850px){section{display:block}#pane{height:52vh}aside{margin-top:10px}#list{max-height:24vh}}
 </style>
-<header><h1>板面检测复核</h1><a href="boxes.csv" download>全部坐标 CSV</a><a href="detections.json" download>最终检测 JSON</a><a href="raw.json" download>切片候选 JSON</a></header>
+<style>
+#status{overflow-wrap:anywhere}#current{background:#076859;color:white}
+[hidden]{display:none!important}#detail{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #e59927}
+</style>
+<header><h1>板面检测复核</h1><span id="identity"></span></header>
+<p id="status" role="status">核对图像与结果中，若未完成请使用本机新版浏览器。</p>
+<main id="result" hidden>
+<div class="bar">
+<a id="all" download>全部坐标 CSV</a><a id="final" download>最终检测 JSON</a><a id="raw" download>切片候选 JSON</a>
+</div>
 <p id="summary"></p>
 <div class="bar">
 <select id="label" aria-label="按类别过滤"><option value="">全部类别</option></select>
 <select id="area" aria-label="按中心位置过滤"><option value="all">整个板面</option><option value="left">左半边</option><option value="right">右半边</option></select>
-<button id="fit">适合窗口</button><button id="up">放大</button><button id="down">缩小</button>
+<button id="current">导出当前筛选 CSV</button><button id="fit">适合窗口</button><button id="up">放大</button><button id="down">缩小</button>
 <label><input type="checkbox" id="visible" checked> 显示检测框</label>
 </div>
 <section><div id="pane"><canvas id="scene"></canvas></div><aside><b id="count"></b><div id="detail" aria-live="polite">选择元件可放大查看位置</div><div id="list"></div></aside></section>
 <p>专用检测器预测，未调用视觉语言模型。未经过新板验证，请人工核对。亮黄色表示当前选中框。坐标按显示图像左上角起算，中心恰在中线的框归右半边。置信分数不能直接解释为正确概率。</p>
+<p>本页内含板图及全部数据，请勿外发。筛选取框中心，导出沿用全部结果中的编号。关闭显示框不改变筛选范围。输入指纹基于原始文件，坐标对应自动纠正方向后的板图。</p>
+</main>
 <script>
 "use strict";
-const data=__DETECTION_DATA__;
+const pack=__BUNDLE__;
+const statusLine=document.getElementById("status");
+function fail(){
+  document.getElementById("result").hidden=true;
+  statusLine.textContent="无法核对板图与检测结果，查看和导出已停用。请使用原始完整网页，并用支持本机校验的浏览器打开。";
+}
+async function load(){
+ const files={};
+ for(const [name,[signature,encoded]] of Object.entries(pack)){
+  const bytes=Uint8Array.from(atob(encoded), c=>c.charCodeAt(0));
+  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+  if(Array.from(hash,x=>x.toString(16).padStart(2,"0")).join("")!==signature)throw Error("digest");
+  files[name]=bytes;
+ }
+ const data=JSON.parse(new TextDecoder().decode(files["detections.json"]));
+ const token=data.input_sha256.slice(0,12);
+ function link(id,name,type){
+  const a=document.getElementById(id);
+  a.href=URL.createObjectURL(new Blob([files[name]],{type}));
+  a.download=token+"_"+name;
+ }
+ link("all","boxes.csv","text/csv");link("raw","raw.json","application/json");link("final","detections.json","application/json");
+
 const ui=id=>document.getElementById(id), names={capacitor:"电容",resistor:"电阻",inductor:"电感",diode:"二极管",transistor:"晶体管",ic:"集成电路"};
 const colors=["#32e2e1","#ff9d72","#acf576","#ff79ca","#dbaaff","#f2f8ff"];
 const canvas=ui("scene"),ctx=canvas.getContext("2d"),pane=ui("pane"),im=new Image(),[w,h]=data.size;
@@ -54,10 +88,33 @@ function filter(){
  shown.push(id);const el=document.createElement("button");el.dataset.id=id;
  el.textContent="#"+(id+1)+"  "+names[b.label];const score=document.createElement("span");score.textContent=b.score.toFixed(3);el.appendChild(score);el.onclick=()=>select(id);ui("list").appendChild(el)
  });
- ui("count").textContent="当前显示 "+shown.length+" 个预测";fit()
+ ui("current").textContent="导出筛选 CSV（"+shown.length+"）";ui("count").textContent="当前显示 "+shown.length+" 个预测";fit()
 }
 function zoom(factor){const x=(pane.scrollLeft+pane.clientWidth/2)/scale,y=(pane.scrollTop+pane.clientHeight/2)/scale;scale*=factor;draw();pane.scrollLeft=x*scale-pane.clientWidth/2;pane.scrollTop=y*scale-pane.clientHeight/2}
 ui("up").onclick=()=>zoom(1.45);ui("down").onclick=()=>zoom(1/1.45);ui("fit").onclick=fit;
 ui("label").onchange=ui("area").onchange=filter;ui("visible").onchange=draw;
-im.onload=filter;im.onerror=()=>ui("detail").textContent="未找到同目录的 board.jpg，需保留整份结果目录";im.src="board.jpg";
+ui("current").onclick=()=>{
+ const c=ui("label").value||"all",part=ui("area").value;
+ const rows=["id,label,score,x1,y1,x2,y2,filter_label,area,threshold,input_sha256,checkpoint_sha256,width,height"];
+ for(const i of shown){
+  const b=data.boxes[i];
+  rows.push([i+1,b.label,b.score,...b.bbox,c,part,data.threshold,data.input_sha256,data.checkpoint,w,h].join(","));
+ }
+ const url=URL.createObjectURL(new Blob(["\ufeff",rows.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=url;a.download=[token,c,part,shown.length].join("_")+".csv";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+const src=URL.createObjectURL(new Blob([files["board.jpg"]],{type:"image/jpeg"}));
+im.onload=()=>{
+ URL.revokeObjectURL(src);
+ if(im.naturalWidth!==w||im.naturalHeight!==h){fail();return}
+ ui("identity").textContent="输入 "+token;ui("identity").title=data.input_sha256;
+ ui("result").hidden=false;
+ statusLine.textContent="内嵌板图及三份数据校验通过。";
+ filter()
+};
+im.onerror=fail;im.src=src;
+}
+load().catch(fail);
 </script></html>

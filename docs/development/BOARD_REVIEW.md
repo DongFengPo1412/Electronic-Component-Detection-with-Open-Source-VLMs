@@ -12,7 +12,7 @@
 python -B scripts/pcb_inspect.py --weights PATH_TO_P1_BEST_PT --config PRIVATE_CACHE --output NEW_FOLDER BOARD_ROI.png
 ```
 
-打开 NEW_FOLDER/board_01/index.html。在左侧板面和右侧元件列表之间联动查看。全部坐标保存在 boxes.csv，筛选不改变文件。输入文件、结果、照片和图中可辨识信息应留在受控环境。
+打开 NEW_FOLDER/board_01/index.html。在左侧板面和右侧元件列表之间联动查看。全部坐标保存在 boxes.csv。新生成的 index.html 内嵌同次板图与三份导出文件，校验内容摘要与图像尺寸后启用查看。使用支持本机 Web Crypto 的浏览器打开。摘要用于发现误损，不作为可信签名。单页含照片及数据，禁止随意转发。筛选 CSV 另存当前行、原编号、阈值、区域、输入和模型摘要，不改变全部框。空筛选保留表头。已有检测耗时取自原推理，网页封装的额外时间不在旧记录内。输入文件、结果、照片和图中可辨识信息应留在受控环境。
 
 |六板合计，583 个目标|切片|命中|误报|漏检|F1|计数 SAE|
 |---|---:|---:|---:|---:|---:|---:|

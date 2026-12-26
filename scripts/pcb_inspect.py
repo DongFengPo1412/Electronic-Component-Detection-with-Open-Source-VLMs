@@ -1,5 +1,6 @@
 """Run a fixed research checkpoint on a local board ROI. No GT or retraining."""
 import argparse
+import base64
 import csv
 import hashlib
 import io
@@ -87,10 +88,22 @@ def inspect_board(model, path, folder):
         for i, box in enumerate(boxes, 1):
             writer.writerow([i, box["label"], box["score"], *box["bbox"]])
     board.save(folder/"board.jpg", quality=93, subsampling=0)
-    template = Path(__file__).with_name("pcb_inspect.html").read_text(encoding="utf-8-sig")
-    (folder/"index.html").write_text(template.replace("__DETECTION_DATA__", json.dumps(output)),
-                                      encoding="utf-8")
+    write_page(folder)
     return output
+
+
+def write_page(folder):
+    """Package exactly one run, so copies cannot silently pick up neighboring files."""
+    names = ("board.jpg", "boxes.csv", "detections.json", "raw.json")
+    payload = {}
+    for name in names:
+        blob = (folder/name).read_bytes()
+        payload[name] = [digest(blob), base64.b64encode(blob).decode("ascii")]
+    template = Path(__file__).with_name("pcb_inspect.html").read_text(encoding="utf-8-sig")
+    if template.count("__BUNDLE__") != 1:
+        raise ValueError("Unexpected board viewer template")
+    with (folder/"index.html").open("x", encoding="utf-8") as page:
+        page.write(template.replace("__BUNDLE__", json.dumps(payload)))
 
 
 def main():

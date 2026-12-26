@@ -1,4 +1,6 @@
 from pathlib import Path
+import base64
+import hashlib
 import csv
 import json
 import sys
@@ -39,7 +41,15 @@ class TestDetector(unittest.TestCase):
             self.assertEqual(json.loads((folder/"detections.json").read_bytes()), result)
             with (folder/"boxes.csv").open(encoding="utf-8-sig") as handle:
                 self.assertEqual(len(list(csv.DictReader(handle))), 1)
-            self.assertNotIn("__DETECTION_DATA__", (folder/"index.html").read_text(encoding="utf-8"))
+            html = (folder/"index.html").read_text(encoding="utf-8")
+            self.assertNotIn("__BUNDLE__", html)
+            bundle = json.loads(html.split("const pack=")[1].split(";", 1)[0])
+            self.assertEqual(set(bundle), {"board.jpg", "raw.json", "boxes.csv", "detections.json"})
+            for name, (hexdigest, encoded) in bundle.items():
+                raw = (folder/name).read_bytes()
+                self.assertEqual(base64.b64decode(encoded), raw)
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), hexdigest)
+            self.assertNotIn('im.src="board.jpg"', html)
             with self.assertRaises(FileExistsError):
                 inspect_board(FakeModel(), img, folder)
 

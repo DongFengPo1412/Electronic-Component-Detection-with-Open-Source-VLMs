@@ -1,0 +1,13 @@
+model,mode,status,total,no_digit,no_four,nested_empty,range_echo,class_placeholder,trunc
+deepseek,T,format_failure,496,378,435,0,0,27,13
+deepseek,T,parsed_nonempty,3,0,0,0,0,0,0
+deepseek,T,partial_recovered,7,0,0,0,0,0,4
+deepseek,W,format_failure,6,2,5,0,0,0,1
+qwen2,T,format_failure,383,228,300,222,65,0,14
+qwen2,T,parsed_nonempty,122,0,0,0,0,0,0
+qwen2,T,partial_recovered,1,0,0,0,0,0,0
+qwen2,W,format_failure,5,2,4,0,2,0,1
+qwen2,W,parsed_nonempty,1,0,0,0,0,0,0
+qwen3,T,parsed_nonempty,288,0,0,0,0,0,0
+qwen3,T,partial_recovered,218,0,0,0,0,0,218
+qwen3,W,partial_recovered,6,0,0,0,0,0,6
