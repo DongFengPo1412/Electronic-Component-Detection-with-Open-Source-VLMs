@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+**Component packages and board transfer.** In [three matched continuation runs](docs/development/PACKAGE_TRANSFER.md), scale training raised small-object hits from 1 to 65 out of 509 on quarter-sized development images. With automatic scaling on three new designs, false positives fell from 50 to 13, small-object hits from 38 to 37 and rare hits from 4 to 0. The default stays unchanged.
+
 **Cross-design check.** [Six hardware projects](docs/development/OPEN_HARDWARE.md) supplied seven photographed views. On five fronts with complete visible six-class labels, automatic scale selection detected 8/137. Given the annotated locations, the Qwen3 vision readout classified 97/137 correctly, including 0/10 rare components. Defaults are unchanged.
 
 **Small components and transfer.** [Scale, rare classes and two new sources](docs/development/SCALE_TRANSFER.md) show 351/1058 matches after 4× zoom on the earlier external set, up from zero. Automatic scale selection matched 43/708 annotations in mounted-board scenes and 1/200 in video mid-frames. Adding 1,748 training views improved rare hits on fixed proposals from 8 to 10/44 but increased count error. Defaults are unchanged.
