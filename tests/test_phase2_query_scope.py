@@ -286,6 +286,9 @@ def test_empty_predictions_have_no_precision_across_reports(tmp_path):
 
 @pytest.mark.parametrize("text", [
     "找出不是电阻的所有元件", "不识别电阻", "do not detect resistors",
+    "找电阻和所有PCB器件", "找电阻和所有 元器件", "count resistors and all PCB components",
+    "找电阻和所有元件", "找电阻和所有电子元器件", "找左半边的电阻和所有元件",
+    "找全部的电子元件和电阻", "count resistors and all visible components",
     "只要最左边的一个电阻", "find the leftmost resistor", "不要检测左侧电阻",
 ])
 def test_unsupported_intents_are_not_positive_filters(text):
@@ -305,7 +308,7 @@ def test_separate_counts_are_not_a_negative_command():
 
 @pytest.mark.parametrize("query", [
     "找出所有元器件中的电阻", "从全部器件中只找电阻", "从所有元器件中只找电阻",
-    "Find resistors among all components",
+    "Find resistors among all components", "从所有元件中只找电阻", "从全部电子元器件中只找电阻",
 ])
 def test_explicit_subset_beats_search_pool(tmp_path, query):
     svc, jid = _setup_service_with_job(str(tmp_path))

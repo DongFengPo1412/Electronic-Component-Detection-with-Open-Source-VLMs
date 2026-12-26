@@ -38,6 +38,8 @@ from pcb_vlm.evaluation.gt_free_pipeline import (
 from pcb_vlm.evaluation.language_instruction import (
     CLASS_CN_DISPLAY,
     _ALL_CLASSES_PHRASES,
+    _ALL_COMPONENTS_CN,
+    _ALL_COMPONENTS_EN,
     _CLASS_PATTERNS,
     _COUNT_PATTERNS,
     _REQUEST_WORDS,
@@ -1070,8 +1072,8 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
     elif matched_classes:
         # "All components" may describe the search pool rather than the output.
         if wants_all and len(matched_classes) < len(FICS_SIX_CLASSES) and not re.search(
-            r"(?:所有|全部)(?:六类)?(?:元)?器件\s*(?:之?中|里|内)|六类中|"
-            r"\b(?:among|from|of)\s+all\s+(?:six\s+)?components?\b", low
+            _ALL_COMPONENTS_CN + r"\s*(?:之?中|里|内)|六类中|"
+            r"\b(?:among|from|of)\s+" + _ALL_COMPONENTS_EN, low
         ):
             return {
                 "ok": False,

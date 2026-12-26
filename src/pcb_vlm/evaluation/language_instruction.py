@@ -77,9 +77,10 @@ _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("焊盘/丝印/过孔/背景", r"焊盘|丝印|过孔|铜箔|\bpads?\b|\bsilkscreen\b|\bvias?\b"),
 )
 
+_ALL_COMPONENTS_CN = r"(?:所有|全部)\s*(?:的\s*)?(?:六类\s*)?(?:pcb\s*)?(?:电子\s*)?(?:元?器件|元件)"
+_ALL_COMPONENTS_EN = r"\ball\s+(?:the\s+)?(?:(?:six|6)\s+)?(?:visible\s+)?(?:pcb\s+)?components?\b"
 _ALL_CLASSES_PHRASES: Tuple[str, ...] = (
-    r"所有六类", r"全部六类", r"全部元器件", r"所有元器件", r"所有器件", r"全部器件", r"六类",
-    r"\ball\s+(?:six|6|components?)\b",
+    _ALL_COMPONENTS_CN, _ALL_COMPONENTS_EN, r"六类", r"\ball\s+(?:six|6)\b",
 )
 
 _WHOLE_REGION = re.compile(

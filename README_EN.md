@@ -49,4 +49,4 @@ Scoring requires integer image IDs, an explicit `annotations` array and valid bo
 
 Name the target classes in composite queries. Use “count all components in the left half” for all six classes or `除电阻外的所有器件` to exclude resistors. Rephrase unknown targets, unsupported classes such as optocouplers and USB ports, negatives such as “do not count resistors” and rankings such as “the leftmost resistor”.
 
-For single-class inference, use the full image or choose the left or right half in the experimental mode. Requests such as “find resistors and heatsinks” or “find resistors above 10 kΩ” are rejected before queueing. Remove unsupported targets and constraints before resubmitting.
+For single-class inference, use the full image or choose the left or right half in the experimental mode. Requests such as “find resistors and heatsinks”, “find resistors and all components” or “find resistors above 10 kΩ” are rejected before queueing. Remove unsupported targets and constraints before resubmitting.
