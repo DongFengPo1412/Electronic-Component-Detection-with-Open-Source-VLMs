@@ -21,15 +21,15 @@ CLASS_CN_DISPLAY: Dict[str, str] = {
     "ic": "集成电路",
 }
 
-# Ordered longest/most-specific patterns first.
+# Only synonyms for an entire label belong here. These patterns also define
+# which classes can be removed by a composite exclusion.
 _CLASS_PATTERNS: List[Tuple[str, Tuple[str, ...]]] = [
-    ("capacitor", (r"贴片电容", r"电解电容", r"钽电容", r"电容器", r"电容", r"\bcapacitors?\b")),
-    ("resistor", (r"贴片电阻", r"色环电阻", r"排阻", r"电阻器", r"电阻", r"\bresistors?\b")),
-    ("inductor", (r"功率电感", r"贴片电感", r"电感器", r"电感", r"磁珠", r"\binductors?\b")),
-    ("transistor", (r"场效应管", r"三极管", r"mosfet", r"mos\s*管", r"晶体管", r"\btransistors?\b")),
-    # Must check 二极管 before ic/diode collisions
-    ("diode", (r"稳压二极管", r"肖特基二极管", r"稳压管", r"二极管", r"\bdiodes?\b")),
-    ("ic", (r"集成电路", r"微控制器", r"单片机", r"主控芯片", r"芯片", r"(?<![a-z0-9])ics?(?![a-z0-9])")),
+    ("capacitor", (r"电容器", r"电容", r"\bcapacitors?\b")),
+    ("resistor", (r"电阻器", r"电阻", r"\bresistors?\b")),
+    ("inductor", (r"电感器", r"电感", r"\binductors?\b")),
+    ("transistor", (r"晶体管", r"\btransistors?\b")),
+    ("diode", (r"二极管", r"\bdiodes?\b")),
+    ("ic", (r"集成电路", r"芯片", r"(?<![a-z0-9])ics?(?![a-z0-9])")),
 ]
 
 # An object used as a landmark is not a second search target. Share the
@@ -60,6 +60,12 @@ _SPATIAL_PATTERNS: Tuple[str, ...] = (
 )
 
 _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
+    # The detector and ground truth carry no subtype information. Reject
+    # narrowing words before any parser can match just the parent label.
+    ("子类限定，请改用六类器件的通用名称",
+     r"贴片(?:电容|电阻|电感)|电解电容|钽电容|色环电阻|排阻|功率电感|磁珠|场效应管|三极管|"
+     r"\bmosfets?\b|mos\s*管|稳压二极管|肖特基二极管|稳压管|微控制器|单片机|主控芯片|"
+     r"\b(?:electrolytic|tantalum|smd|surface[- ]mount(?:ed)?|schottky|zener|microcontrollers?)\b"),
     ("光耦/光电耦合器", r"光(?:电)?耦|\bopto[- ]?(?:couplers?|isolators?)\b"),
     ("USB 端口", r"\busb\b"),
     ("电池", r"电池|\bbatter(?:y|ies)\b"),

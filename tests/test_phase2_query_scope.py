@@ -331,6 +331,8 @@ def test_explicit_subset_beats_search_pool(tmp_path, query):
 
 @pytest.mark.parametrize("raw,spatial,warn", [
     ("找电阻和散热片", False, True),
+    ("只找贴片电阻", False, True),
+    ("只找左半边的色环电阻", True, True),
     ("找大于10kΩ的电阻", False, True),
     ("只找左半边的电阻和散热片", True, True),
     ("只找右半边的电阻", True, True),
@@ -385,12 +387,42 @@ def test_unsupported_constraints_do_not_save_partial_queries(tmp_path):
     data["roi"] = {"offset_x": 0, "offset_y": 0}
     path.write_text(json.dumps(data), encoding="utf8")
     before = path.read_bytes()
-    for text in ("找电阻和各类元件", "count 6 resistors", "find six resistors"):
+    for text in ("找电阻和各类元件", "count 6 resistors", "find six resistors",
+                 "只找电解电容", "除MOSFET外的所有器件", "所有器件但不要单片机"):
         with pytest.raises(DemoError) as exc:
             service.execute_composite_query(job_id=job, query_text=text)
         assert exc.value.status_code == 400
     assert not list((folder / "composite_queries").glob("*.json"))
     assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("target", [
+    "贴片电容", "电解电容", "钽电容", "贴片电阻", "色环电阻", "排阻", "功率电感", "贴片电感",
+    "磁珠", "场效应管", "三极管", "MOSFET", "MOS 管", "稳压二极管", "肖特基二极管", "稳压管",
+    "微控制器", "单片机", "主控芯片", "electrolytic capacitors", "SMD resistors", "MOSFETs",
+])
+def test_subtype_never_selects_or_excludes_its_entire_class(target):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    for result in (
+        parse_pcb_language_instruction("只找" + target),
+        parse_spatial_pcb_instruction("只找左半边的" + target),
+        parse_composite_query("找电阻和" + target),
+        parse_composite_query("除" + target + "外的所有器件"),
+        parse_composite_query("所有器件但不要" + target),
+    ):
+        assert not result["ok"] and "子类" in result["error_message"]
+
+
+@pytest.mark.parametrize("name,label", [
+    ("电阻器", "resistor"), ("电容器", "capacitor"), ("电感器", "inductor"),
+    ("晶体管", "transistor"), ("二极管", "diode"), ("芯片", "ic"),
+])
+def test_whole_class_names_remain_valid_for_both_polarities(name, label):
+    assert parse_composite_query("只找" + name)["target_classes"] == [label]
+    other = parse_composite_query("除" + name + "外的所有器件")["target_classes"]
+    assert len(other) == 5 and label not in other
 
 
 def test_ambiguous_all_classes_request_does_not_silently_expand():
@@ -521,7 +553,8 @@ def test_mixed_language_targets_preserve_boundaries():
     assert set(parse_composite_query("找电阻和capacitors")["target_classes"]) == {"resistor", "capacitor"}
     assert parse_composite_query("找整块PCB上的IC")["target_classes"] == ["ic"]
     assert "ic" not in parse_composite_query("除IC外的所有器件")["target_classes"]
-    assert parse_composite_query("找MOS管")["target_classes"] == ["transistor"]
+    assert parse_composite_query("找transistors")["target_classes"] == ["transistor"]
+    assert parse_composite_query("找MOS管")["error_code"] == "out_of_scope_class"
 
 
 def test_legacy_ambiguous_mapping_is_archived_on_read(tmp_path):
@@ -575,7 +608,9 @@ def test_unverified_standalone_and_ambiguous_legacy_query(tmp_path):
         service.evaluate_composite_query_posthoc_gt(**args, coco_gt=coco)
 
 
-@pytest.mark.parametrize("text", ["count resistors outside the left half", "电容左侧的电阻", "找右半边电阻", ""])
+@pytest.mark.parametrize("text", [
+    "count resistors outside the left half", "电容左侧的电阻", "找右半边电阻", "找左半边贴片电阻", "",
+])
 def test_stale_history_cannot_export_even_without_a_score(tmp_path, text):
     service, job = _setup_service_with_job(str(tmp_path))
     path = service.jobs_dir / job / "job_result.json"

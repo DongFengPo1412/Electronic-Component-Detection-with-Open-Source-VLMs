@@ -1014,7 +1014,7 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
             return {
                 "ok": False,
                 "error_code": "out_of_scope_class",
-                "error_message": f"查询目标超出 FICS-PCB 六类标准词表：{scope_name}（不会将 LED/connector 并入二极管或其他类别）。",
+                "error_message": f"查询目标超出 FICS-PCB 六类标准词表：{scope_name}。",
                 "raw_query": cleaned,
             }
     exclusion = re.fullmatch(r"除(.+?)外的所有(?:元)?器件(?:都找出来)?(?:并(?:分别)?计数)?", low)
