@@ -1,0 +1,7 @@
+label,internal_gt,internal_net,internal_quarter_net,external_gt,external_net
+capacitor,269,64.5,16.125,864,22.90063499999995
+resistor,227,66.0,16.5,122,15.832758750000018
+inductor,18,115.875,28.96875,0,
+diode,20,117.375,29.34375,72,34.5
+transistor,6,116.25,29.0625,0,
+ic,43,279.75,69.9375,0,

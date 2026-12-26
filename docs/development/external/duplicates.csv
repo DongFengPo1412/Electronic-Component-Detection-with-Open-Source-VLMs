@@ -1,0 +1,7 @@
+label,unique,train,dev
+capacitor,234,5,45
+resistor,596,88,53
+inductor,64,0,5
+diode,51,8,4
+transistor,83,39,3
+ic,124,5,20

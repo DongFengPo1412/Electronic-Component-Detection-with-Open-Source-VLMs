@@ -1,0 +1,16 @@
+code,label,gt,hit,any_hit,any_overlap,n_pred
+00001,capacitor,167,0,0,0,4
+00001,resistor,3,0,0,0,14
+00001,diode,1,0,0,0,1
+00020,capacitor,209,0,0,0,2
+00020,resistor,42,0,0,0,32
+00020,diode,0,0,0,0,5
+00025,capacitor,262,0,0,0,2
+00025,resistor,77,0,0,0,3
+00025,diode,7,0,0,0,1
+00055,capacitor,34,0,0,0,2
+00055,resistor,0,0,0,0,3
+00055,diode,11,0,0,0,0
+00147,capacitor,192,0,0,0,0
+00147,resistor,0,0,0,0,0
+00147,diode,53,0,0,0,0

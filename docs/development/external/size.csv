@@ -1,0 +1,9 @@
+arm,group,gt,pred,hit,geo
+native,all,583,508,398,447
+native,rare,44,11,0,21
+quarter,all,583,28,10,22
+quarter,rare,44,0,0,4
+restore,all,583,436,331,372
+restore,rare,44,11,0,22
+swap,all,583,464,165,409
+swap,rare,44,23,5,27

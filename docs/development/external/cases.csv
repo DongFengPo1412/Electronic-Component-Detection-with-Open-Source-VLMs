@@ -1,0 +1,9 @@
+arm,label,gt,covered,given,given_no_box,given_hit,given_lost_despite_box,fixed_only,K11
+base,inductor,18,11,5,3,1,1,2,8
+both,inductor,18,11,4,1,2,1,0,8
+base,diode,20,17,2,1,1,0,3,11
+both,diode,20,17,6,3,2,1,2,11
+base,transistor,6,6,1,0,1,0,0,1
+both,transistor,6,6,2,0,1,1,0,1
+base,all,44,34,8,4,3,1,5,20
+both,all,44,34,12,4,5,3,2,20

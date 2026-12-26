@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+**External board checks.** [Two external sources and a rotation ablation](docs/development/EXTERNAL_BOARDS.md) exposed a scale problem. The local YOLO11s missed all 1,058 eligible small components across five image IDs. On PCB-Vision, IC boxes covered 23.14% of labelled IC pixels. A four-view readout improved diode classification on supplied boxes but reduced rare hits on actual development proposals from 8 to 7. The default model stays unchanged.
+
 **Box alignment and uncommon components.** On six previously used development boards, [class-agnostic geometric correction](docs/development/RARE_POSITION.md) with two specialist detector families raised matches at IoU 0.75 from 278 to 414. Capacitors and resistors accounted for 132 of the 136 net gains. Rare-class matches remained at 20/44 at IoU 0.50. Counts stayed fixed. Independent validation on new boards remains open.
 
 ## Evaluation scope
