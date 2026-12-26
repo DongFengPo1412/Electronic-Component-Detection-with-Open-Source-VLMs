@@ -2,7 +2,9 @@
 
 本文档基于仓库源码与实际部署模型快照的本地配置，梳理本项目中实际参与评测的三款开源视觉-语言模型（`Qwen2-VL-2B-Instruct`、`deepseek-vl-1.3b-chat`、`Qwen3-VL-2B-Instruct`）的端到端架构机制、图像到坐标预测通路、外部任务契约与跨模型比较混杂因素。
 
-> **口径声明**：本项目的三模型对比在固定外部任务提示（`xyxy_norm1000` JSON 数组）、6 类目标语义与 `512` token 生成上限下进行，各模型在预训练目标、视觉分辨率策略与软件依赖上存在联合差异，属于**联合配置对照**而非严格单变量消融。**三者均通过自回归语言模型生成文本坐标，本项目未验证也不主张其中任何模型具备独立于 LM 的专门视觉检测头（detection head）。**
+**六板主表请查 [R107–R110](phase1_rounds/round107-110/README.md) 和 [分项复核](development/STUDY.md)。** 该批对齐六类目标、归一化坐标范围、单次 512 token 上限和匹配规则。Qwen2-VL 使用原生定位标签，解析兼容 JSON。Qwen3-VL 和 DeepSeek-VL 使用 JSON。详见[调用分支](../scripts/phase1_rounds/round107-110/worker.py)和[解析代码](../scripts/phase1_rounds/round107-110/dslr_tiling_r69.py)。整板 6 次与切片 506 次的总输入和调用成本不同。
+
+**以下保留早期统一 JSON 试验的协议。** 本文后续的图像尺寸、截断次数、耗时和得分仅对应当时设置。三款原生模型通过语言解码生成类别与坐标。另行训练的[冻结视觉特征检测头](development/SPATIAL.md)不属于该原生比较。
 
 ---
 
@@ -22,12 +24,12 @@
 | **位置编码（Positional Embedding）** | 3D **MRoPE**（`mrope_section=[16, 24, 24]`, `rope_theta=1e6`） | 标准 **1D RoPE**（LLaMA `LlamaForCausalLM`，视觉 patch 按 1D 序列嵌入） | **Interleaved-MRoPE**（`mrope_interleaved=true`, `mrope_section=[24, 20, 20]`, `rope_theta=5e6`） |
 | **图像预处理与视觉 Token 形成** | `Qwen2VLImageProcessor` 动态分辨率；最小块 `28×28` 像素（`patch=14 × merge=2`）= 1 视觉 token；实用实验约束 `min_pixels=65536, max_pixels=200704` | `VLMImageProcessor`（`src/deepseek_vl/models/image_processing_vlm.py:137-156`）先保持纵横比将长边等比 `resize` 到 **`384`**（短边下限 `14`），再用 `expand2square` 灰度 `[127,127,127]` 补齐为 **`384×384`**，恒定产生 **`576` 视觉 token**（`(384/16)^2`）；**`max_pixels` 不生效** | `Qwen2VLImageProcessorFast` 动态分辨率；最小块 `32×32` 像素（`patch=16 × merge=2`）= 1 视觉 token；实用实验约束 `shortest_edge=65536, longest_edge=200704` |
 | **对话模板与终止 Token（EOS）** | `<\|im_start\|>` / `<\|im_end\|>`；`eos_token_id=[151645, 151643]` | `VLChatProcessor`（`sft_format="deepseek"`）；`eos_token_id=[100001]`（`<｜end▁of▁sentence｜>`） | `<\|im_start\|>` / `<\|im_end\|>`；`eos_token_id=[151645, 151643]` |
-| **官方定位协议声明 vs 本项目契约** | 官方资料支持基于 `[0,1000]` 范围的坐标定位表达式；**本项目统一约束为纯 JSON `xyxy_norm1000` 文本契约** | 官方 DeepSeek-VL v1 仓库未声明类似 DeepSeek-VL2（`<\|ref\|>/<\|det\|>`）或 Qwen 的专门坐标定位格式协议；在本项目固定纯 JSON `xyxy_norm1000` 契约下未稳定遵循 JSON 输出（58/67 正常 EOS 格式不合规，64 GT 上 0 TP）；不采用 VL2 专用语法 | 官方资料支持跨模态坐标定位输出；**本项目统一约束为纯 JSON `xyxy_norm1000` 文本契约** |
+| **官方定位协议声明 vs 本项目契约** | 官方资料支持基于 `[0,1000]` 范围的坐标定位表达式；**早期试验统一约束为纯 JSON `xyxy_norm1000` 文本契约** | 官方 DeepSeek-VL v1 仓库未声明类似 DeepSeek-VL2（`<\|ref\|>/<\|det\|>`）或 Qwen 的专门坐标定位格式协议；在早期试验固定纯 JSON `xyxy_norm1000` 契约下未稳定遵循 JSON 输出（58/67 正常 EOS 格式不合规，64 GT 上 0 TP）；不采用 VL2 专用语法 | 官方资料支持跨模态坐标定位输出；**早期试验统一约束为纯 JSON `xyxy_norm1000` 文本契约** |
 | **权重生成默认与本次统一覆盖** | 本地 `generation_config.json` 默认含 `do_sample=true, temperature=0.01`；**正式实验统一覆盖为确定性解码 `do_sample=false, max_new_tokens=512`** | 无独立采样 `generation_config` 覆盖；正式实验统一 `do_sample=false, max_new_tokens=512` | 本地 `generation_config.json` 默认 `do_sample=true, temperature=0.7, top_p=0.8`；**正式实验统一覆盖为 `do_sample=false, max_new_tokens=512`** |
 
 ---
 
-## 二、图像到检测框端到端推理与评测链路
+## 二、早期统一 JSON 试验的推理与评测链路
 
 ```mermaid
 flowchart TD
@@ -56,7 +58,7 @@ flowchart TD
 
 ---
 
-## 三、对比中的主要混杂因素与边界说明
+## 三、早期对比的主要混杂因素与边界说明
 
 1. **视觉输入有效分辨率差异（非纯语言骨干对比）**：在整板 W 模式（`s18` `3489×1926`、`s28` `8256×3801`）与 T 切片（`1024×1024` / 边缘不足块）上，`Qwen2-VL` 和 `Qwen3-VL` 保持长宽比动态缩放至 `≤200,704 px`（例如 `~448×448`），而 `deepseek-vl-1.3b-chat` 先保持纵横比将长边等比 `resize` 到 `384`，再用 `[127,127,127]` `expand2square` 补齐至 `384×384`。宽幅整板经等比缩至 384 宽并灰边补齐后，有效板面像素占比显著下降，微小元器件更易失真。
 2. **输出长度预算与长输出截断偏置**：512-token 生成上限对密集切片可能截断未闭 JSON（三模型分别发生 12 / 8 / 10 次无 EOS 长度截断）；同时历史 Qwen3 高预算探索（1024 token、65536..1310720 px）仅作为独立参考表留存，**不可与实用预算主表混用**。

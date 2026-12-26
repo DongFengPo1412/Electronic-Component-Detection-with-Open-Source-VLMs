@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+[Compare the native VLMs, local Qwen3 rechecking and the CPU detector](docs/development/STUDY.md). On six development board images, rechecking and the CPU detector matched 449 and 450 components respectively, including 20 and 1 of the 44 rare components.
+
 **Rare component recovery study complete.** On [five new board designs](docs/development/RECOVERY.md), ten review suggestions recovered one missed rare location but labeled the inductor as a diode. The automatic rule added no boxes across 25 photos. The baseline stays in use.
 
 **Connector negatives and lookalike pairs.** In the [proposal audit](docs/development/GUARD.md), adding 52 connectors reduced rare-class predictions on held-out connector crops from 42 to 2. Adding 85 pairs changed none of the 666 final decisions. The full method gained nothing on three new designs and increased rare-class false positives from 11 to 13 on the DSLR regression set. The default detector stays unchanged.
