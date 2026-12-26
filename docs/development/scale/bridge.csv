@@ -1,0 +1,7 @@
+mode,arm,changed,gt,pred,hit,f1,macro,sae,rare,rare_fp,rare_macro,inductor,diode,transistor
+nativebase,detector,0,583,508,398,72.9606,34.0925,209,0,11,0.0,0,0,0
+nativebase,agreed,20,583,508,393,72.044,37.7631,211,3,27,6.8199,2,1,0
+nativebase,all_expanded,96,583,508,359,65.8112,36.4412,301,4,39,7.4137,3,1,0
+downzoom,detector,0,583,435,330,64.833,30.6581,222,0,11,0.0,0,0,0
+downzoom,agreed,6,583,435,330,64.833,31.0158,220,0,17,0.0,0,0,0
+downzoom,all_expanded,78,583,435,297,58.3497,28.784,260,0,17,0.0,0,0,0
