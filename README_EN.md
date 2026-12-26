@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+**Box alignment and uncommon components.** On six previously used development boards, [class-agnostic geometric correction](docs/development/RARE_POSITION.md) with two specialist detector families raised matches at IoU 0.75 from 278 to 414. Capacitors and resistors accounted for 132 of the 136 net gains. Rare-class matches remained at 20/44 at IoU 0.50. Counts stayed fixed. Independent validation on new boards remains open.
+
 ## Evaluation scope
 
 The primary comparison covers 583 annotations and 1,536 requests on six FICS-PCB DSLR boards used during development. The original tiled pipeline and the enhanced pipeline are reported separately.

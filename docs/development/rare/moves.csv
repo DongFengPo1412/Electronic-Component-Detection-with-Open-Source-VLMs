@@ -1,0 +1,13 @@
+anchor,board,anchors,yolo_only,rt_only,both,moved,pairs75_before,pairs75_after
+G,s1_front,100,7,0,76,76,0,0
+G,s20_front,117,2,9,80,80,0,0
+G,s2_front,59,6,0,47,47,0,0
+G,s30_front,196,6,0,182,182,0,0
+G,s3_front,82,6,0,42,41,0,0
+G,s4_front,53,9,0,38,38,0,0
+K11,s1_front,81,4,0,75,75,0,0
+K11,s20_front,100,2,9,80,80,0,0
+K11,s2_front,54,5,0,47,47,0,0
+K11,s30_front,192,6,0,182,182,0,0
+K11,s3_front,49,5,0,40,39,0,0
+K11,s4_front,43,8,0,35,35,0,0
