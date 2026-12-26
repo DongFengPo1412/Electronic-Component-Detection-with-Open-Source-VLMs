@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>板面检测复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f6f7;color:#173445;font:15px/1.6 "Microsoft YaHei",sans-serif;max-width:1680px;padding:2vw}header,.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}h1{font-size:24px;margin:0 auto 0 0}a{color:#076859}p{margin:8px 0;color:#486070}
+button,select,a{font:inherit;padding:6px 13px;background:white;border:1px solid #bbcdd5;border-radius:7px;cursor:pointer;text-decoration:none}button.active,button:hover,a:hover{background:#174766;color:#fff}section{display:grid;grid-template-columns:1fr 280px;gap:14px;margin:16px 0}#pane{overflow:auto;height:69vh;background:#152839;position:relative;border-radius:10px}#scene{display:block}
+aside{background:white;border-radius:10px;padding:14px}#list{margin-top:10px;max-height:47vh;overflow:auto}#list button{display:flex;justify-content:space-between;width:100%;border:none;border-bottom:1px solid #eee}#detail{font-size:13px;color:#436171;font-family:monospace;margin-top:12px}
+@media(max-width:850px){section{display:block}#pane{height:52vh}aside{margin-top:10px}#list{max-height:24vh}}
+</style>
+<header><h1>板面检测复核</h1><a href="boxes.csv" download>全部坐标 CSV</a><a href="detections.json" download>最终检测 JSON</a><a href="raw.json" download>切片候选 JSON</a></header>
+<p id="summary"></p>
+<div class="bar">
+<select id="label" aria-label="按类别过滤"><option value="">全部类别</option></select>
+<select id="area" aria-label="按中心位置过滤"><option value="all">整个板面</option><option value="left">左半边</option><option value="right">右半边</option></select>
+<button id="fit">适合窗口</button><button id="up">放大</button><button id="down">缩小</button>
+<label><input type="checkbox" id="visible" checked> 显示检测框</label>
+</div>
+<section><div id="pane"><canvas id="scene"></canvas></div><aside><b id="count"></b><div id="detail" aria-live="polite">选择元件可放大查看位置</div><div id="list"></div></aside></section>
+<p>专用检测器预测，未调用视觉语言模型。未经过新板验证，请人工核对。亮黄色表示当前选中框。坐标按显示图像左上角起算，中心恰在中线的框归右半边。置信分数不能直接解释为正确概率。</p>
+<script>
+"use strict";
+const data=__DETECTION_DATA__;
+const ui=id=>document.getElementById(id), names={capacitor:"电容",resistor:"电阻",inductor:"电感",diode:"二极管",transistor:"晶体管",ic:"集成电路"};
+const colors=["#32e2e1","#ff9d72","#acf576","#ff79ca","#dbaaff","#f2f8ff"];
+const canvas=ui("scene"),ctx=canvas.getContext("2d"),pane=ui("pane"),im=new Image(),[w,h]=data.size;
+let focusId=null,scale=1,shown=[];
+ui("summary").textContent=data.detector+"  ·  "+w+" × "+h+" 像素  ·  "+data.tile_count+" 片  ·  固定阈值 0.25  ·  共 "+data.boxes.length+" 个预测";
+for(const [c,cn] of Object.entries(names))ui("label").add(new Option(cn+" · "+data.counts[c],c));
+function draw(){
+ if(!im.naturalWidth)return;
+ const bound=Math.min(15000/w,15000/h,Math.sqrt(52000000/w/h));
+ scale=Math.min(bound,Math.max(.025,scale));
+ canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+ ctx.drawImage(im,0,0,canvas.width,canvas.height);
+ if(!ui("visible").checked)return;
+ const box=(id)=>{const b=data.boxes[id],[x,y,u,v]=b.bbox;
+ ctx.strokeStyle=id===focusId?"#fff51b":colors[Object.keys(names).indexOf(b.label)];
+ ctx.lineWidth=id===focusId?4:1.7;ctx.strokeRect(x*scale,y*scale,(u-x)*scale,(v-y)*scale)};
+ shown.forEach(box);if(focusId!==null)box(focusId)
+}
+function fit(){scale=Math.min((pane.clientWidth-2)/w,(pane.clientHeight-2)/h);draw()}
+function select(id){
+ focusId=id;const [x,y,u,v]=data.boxes[id].bbox;
+ ui("detail").textContent="#"+(id+1)+"   ["+[x,y,u,v].map(x=>x.toFixed(1)).join(", ")+"]";
+ scale=Math.max(scale,Math.min(2,pane.clientWidth/3/(u-x),pane.clientHeight/3/(v-y)));
+ draw();pane.scrollLeft=(x+u)*scale/2-pane.clientWidth/2;pane.scrollTop=(y+v)*scale/2-pane.clientHeight/2;
+ for(const el of ui("list").children)el.classList.toggle("active",Number(el.dataset.id)===id)
+}
+function filter(){
+ const area=ui("area").value,c=ui("label").value;
+ focusId=null;shown=[];ui("list").replaceChildren();ui("detail").textContent="选择元件可放大查看位置";
+ data.boxes.forEach((b,id)=>{
+ if(c&&b.label!==c)return;
+ if(area!=="all"&&(b.bbox[0]+b.bbox[2]<w)!==(area==="left"))return;
+ shown.push(id);const el=document.createElement("button");el.dataset.id=id;
+ el.textContent="#"+(id+1)+"  "+names[b.label];const score=document.createElement("span");score.textContent=b.score.toFixed(3);el.appendChild(score);el.onclick=()=>select(id);ui("list").appendChild(el)
+ });
+ ui("count").textContent="当前显示 "+shown.length+" 个预测";fit()
+}
+function zoom(factor){const x=(pane.scrollLeft+pane.clientWidth/2)/scale,y=(pane.scrollTop+pane.clientHeight/2)/scale;scale*=factor;draw();pane.scrollLeft=x*scale-pane.clientWidth/2;pane.scrollTop=y*scale-pane.clientHeight/2}
+ui("up").onclick=()=>zoom(1.45);ui("down").onclick=()=>zoom(1/1.45);ui("fit").onclick=fit;
+ui("label").onchange=ui("area").onchange=filter;ui("visible").onchange=draw;
+im.onload=filter;im.onerror=()=>ui("detail").textContent="未找到同目录的 board.jpg，需保留整份结果目录";im.src="board.jpg";
+</script></html>

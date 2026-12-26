@@ -7,7 +7,6 @@ import functools
 import json
 import pathlib
 import re
-import threading
 import socket
 import sys
 import urllib.parse
@@ -20,6 +19,7 @@ _SRC_ROOT = _REPO_ROOT / "src"
 if str(_SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT))
 
+from pcb_vlm.evaluation.submission_receipts import SubmissionReceipts  # noqa: E402
 from pcb_vlm.evaluation.final_demo_service import (  # noqa: E402
     CLASS_CN_NAMES,
     DemoError,
@@ -573,25 +573,17 @@ def _mapping_options(body):
 
 
 class FinalDemoHandler(BaseHTTPRequestHandler):
-    _submission_receipts: Dict[str, Dict[str, Any]] = {}
-    _receipt_lock = threading.Lock()
-
-    def _submission_id(self) -> Optional[str]:
-        token = self.headers.get("X-Submission-ID")
-        if token is not None and not re.fullmatch(r"[a-f0-9-]{36}", token):
-            raise DemoError("无效提交标识", status_code=400)
-        return token
-
-    def _store_submission_receipt(self, token, upload_id, result, key):
-        if token is None:
-            return
-        with self._receipt_lock:
-            self._submission_receipts[token] = {"request_id": token, "upload_id": upload_id, key: result[key]}
-            if len(self._submission_receipts) > 256:
-                self._submission_receipts.pop(next(iter(self._submission_receipts)))
+    def _submit(self, path, body, dispatch):
+        tokens = self.headers.get_all("X-Submission-ID") or []
+        if len(tokens) > 1 or not isinstance(body, dict):
+            raise DemoError("提交标识或内容无效。", status_code=400)
+        token = tokens[0] if tokens else None
+        result = self.receipts.submit(token, path, body, dispatch)
+        self._send_json(HTTPStatus.ACCEPTED, result)
 
     def __init__(self, *args: Any, service: LiveDemoService, **kwargs: Any) -> None:
         self.service = service
+        self.receipts = SubmissionReceipts(service.workspace_root)
         super().__init__(*args, **kwargs)
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -634,12 +626,8 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
             if path == "/":
                 self._send_bytes(HTTPStatus.OK, HTML_PAGE.encode("utf-8"), "text/html; charset=utf-8")
             elif path.startswith("/api/submission_receipts/"):
-                token = path.rsplit("/", 1)[1]
-                with self._receipt_lock:
-                    receipt = self._submission_receipts.get(token)
-                if receipt is None:
-                    raise DemoError("尚无对应提交回执", status_code=404)
-                self._send_json(HTTPStatus.OK, receipt)
+                token = path[len("/api/submission_receipts/"):]
+                self._send_json(HTTPStatus.OK, self.receipts.get(token))
             elif path in ("/static_r28/r28_app.css", "/static_r28/r28_app.js"):
                 fname = path.rsplit("/", 1)[-1]
                 asset_p = pathlib.Path(__file__).resolve().parent / "static_r28" / fname
@@ -782,11 +770,12 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, out)
             elif path in ("/api/jobs", "/api/jobs/instruct", "/api/experimental/spatial_job"):
                 body = json.loads(self._read_body().decode("utf-8"))
+                if not isinstance(body, dict):
+                    raise DemoError("提交内容必须为 JSON 对象。", status_code=400)
                 u_inst = body.get("user_instruction")
                 if path in ("/api/jobs/instruct", "/api/experimental/spatial_job") and u_inst is None:
                     u_inst = ""
-                token = self._submission_id()
-                out = self.service.submit_job(
+                self._submit(path, body, lambda: self.service.submit_job(
                     upload_id=str(body.get("upload_id") or ""),
                     model_key=str(body.get("model_key") or ""),
                     mode=str(body.get("mode") or ""),
@@ -796,9 +785,7 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                     user_instruction=u_inst,
                     allow_experimental_spatial=(path == "/api/experimental/spatial_job"),
                     **({"phase2_query": str(body["phase2_query"])} if "phase2_query" in body else {}),
-                )
-                self._store_submission_receipt(token, str(body.get("upload_id") or ""), out, "job_id")
-                self._send_json(HTTPStatus.ACCEPTED, out)
+                ))
             elif path == "/api/jobs/verify_candidates":
                 body = json.loads(self._read_body().decode("utf-8"))
                 out = self.service.submit_verifier_only_job(
@@ -830,16 +817,13 @@ class FinalDemoHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, out)
             elif path == "/api/comparisons":
                 body = json.loads(self._read_body().decode("utf-8"))
-                token = self._submission_id()
-                out = self.service.submit_comparison(
+                self._submit(path, body, lambda: self.service.submit_comparison(
                     upload_id=str(body.get("upload_id") or ""),
                     model_keys=list(body.get("model_keys") or []),
                     mode=str(body.get("mode") or "W"),
                     preset=str(body.get("preset") or "baseline"),
                     include_qwen3_b_other=bool(body.get("include_qwen3_b_other")),
-                )
-                self._store_submission_receipt(token, str(body.get("upload_id") or ""), out, "comparison_id")
-                self._send_json(HTTPStatus.ACCEPTED, out)
+                ))
             elif path == "/api/comparisons/from_jobs":
                 body = json.loads(self._read_body().decode("utf-8"))
                 out = self.service.create_comparison_from_jobs(

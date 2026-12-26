@@ -658,11 +658,15 @@ def run_yolo11n_class_aware_board(
     per_class_conf: Optional[Mapping[str, float]] = None,
     nms_iou: float = 0.50,
     max_det_per_tile: int = 3000,
+    device: str = "cuda:0",
     gpu_gate_fn: Callable[[float, float], Dict[str, Any]] = probe_gpu_gate,
     precomputed_roi_tiles: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Run GT-free tiled YOLO11n class-aware inference on one whole PCB board image."""
     t_start = time.perf_counter()
+    if device not in ("cpu", "cuda:0"):
+        raise ValueError(f"Unsupported YOLO device: {device!r}")
+    cpu = device == "cpu"
     preset_id = str(detector_preset or DEFAULT_COMPOSITE_DETECTOR_PRESET).strip() or DEFAULT_COMPOSITE_DETECTOR_PRESET
     if preset_id not in SUPPORTED_COMPOSITE_DETECTOR_PRESETS:
         raise ValueError(f"Unsupported detector_preset={preset_id!r}; expected one of {SUPPORTED_COMPOSITE_DETECTOR_PRESETS}")
@@ -703,12 +707,13 @@ def run_yolo11n_class_aware_board(
             board_key=board_id,
         )
 
-    gate = gpu_gate_fn(4096.0, 6144.0)
-    (out_dir / "gpu_gate.json").write_text(json.dumps(gate, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if not bool(gate.get("passed")):
-        raise RuntimeError(f"GPU VRAM gate failed: {gate}")
+    if not cpu:
+        gate = gpu_gate_fn(4096.0, 6144.0)
+        (out_dir / "gpu_gate.json").write_text(json.dumps(gate, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if not bool(gate.get("passed")):
+            raise RuntimeError(f"GPU VRAM gate failed: {gate}")
 
-    smi_before = query_nvidia_smi_used_mib(0)
+    smi_before = None if cpu else query_nvidia_smi_used_mib(0)
     if overlay_dir and pathlib.Path(overlay_dir).is_dir() and overlay_dir not in sys.path:
         sys.path.insert(0, overlay_dir)
     os.environ["YOLO_OFFLINE"] = "true"
@@ -733,7 +738,7 @@ def run_yolo11n_class_aware_board(
         conf=float(conf_low),
         iou=float(nms_iou),
         max_det=int(max_det_per_tile),
-        device=0,
+        device="cpu" if cpu else 0,
         half=False,
         rect=False,
         augment=False,
@@ -741,11 +746,14 @@ def run_yolo11n_class_aware_board(
         verbose=False,
     )
     torch.set_num_threads(2)
-    if torch.cuda.is_available():
+    if not cpu and torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats(0)
     model.predict(np.zeros((int(imgsz), int(imgsz), 3), dtype=np.uint8), **predict_params)
-    if torch.cuda.is_available():
+    if not cpu and torch.cuda.is_available():
         torch.cuda.synchronize(0)
+    actual_device = str(model.predictor.device)
+    if actual_device != device:
+        raise RuntimeError(f"YOLO device mismatch: requested {device}, got {actual_device}")
     load_s = round(time.perf_counter() - t_load0, 3)
 
     shapes: List[List[int]] = []
@@ -775,13 +783,13 @@ def run_yolo11n_class_aware_board(
                     pil_img = im_raw.convert("RGB")
                 tw, th = pil_img.size
 
-                if torch.cuda.is_available():
+                if not cpu and torch.cuda.is_available():
                     torch.cuda.synchronize(0)
                 t0 = time.perf_counter()
                 res = model.predict(pil_img, **predict_params)[0]
-                if torch.cuda.is_available():
+                if not cpu and torch.cuda.is_available():
                     torch.cuda.synchronize(0)
-                gpu_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                predict_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
                 boxes_xyxy = res.boxes.xyxy.cpu().tolist()
                 scores = res.boxes.conf.cpu().tolist()
@@ -851,7 +859,7 @@ def run_yolo11n_class_aware_board(
                         "detector_preset": preset_id,
                     })
 
-                cur_smi = query_nvidia_smi_used_mib(0)
+                cur_smi = None if cpu else query_nvidia_smi_used_mib(0)
                 if cur_smi is not None:
                     peak_smi = max(peak_smi, cur_smi)
 
@@ -874,7 +882,9 @@ def run_yolo11n_class_aware_board(
                     "detections": tile_objs,
                     "parsed_count": len(tile_objs),
                     "raw_output": json.dumps(tile_objs, ensure_ascii=False),
-                    "gpu_generate_ms": gpu_ms,
+                    "device": actual_device,
+                    "gpu_generate_ms": None if cpu else predict_ms,
+                    "cpu_predict_ms": predict_ms if cpu else None,
                     "native_speed_ms": dict(res.speed) if hasattr(res, "speed") and res.speed else {},
                     "ok": True,
                     "is_oom": False,
@@ -886,9 +896,9 @@ def run_yolo11n_class_aware_board(
     finally:
         hook_handle.remove()
 
-    alloc_mib = round(torch.cuda.max_memory_allocated(0) / (1024.0 * 1024.0), 2) if torch.cuda.is_available() else 0.0
-    resv_mib = round(torch.cuda.max_memory_reserved(0) / (1024.0 * 1024.0), 2) if torch.cuda.is_available() else 0.0
-    smi_after = query_nvidia_smi_used_mib(0)
+    alloc_mib = round(torch.cuda.max_memory_allocated(0) / (1024.0 * 1024.0), 2) if not cpu and torch.cuda.is_available() else 0.0
+    resv_mib = round(torch.cuda.max_memory_reserved(0) / (1024.0 * 1024.0), 2) if not cpu and torch.cuda.is_available() else 0.0
+    smi_after = None if cpu else query_nvidia_smi_used_mib(0)
     if smi_after is not None:
         peak_smi = max(peak_smi, smi_after)
 
@@ -920,6 +930,9 @@ def run_yolo11n_class_aware_board(
         "source_image_sha256": file_sha256(img_p).lower(),
         "weights_path": str(w_p),
         "weights_sha256": actual_w_sha,
+        "device": actual_device,
+        "inference_dtype": "float32",
+        "torch_threads": torch.get_num_threads(),
         "ultralytics_version": ultralytics.__version__,
         "torch_version": torch.__version__,
         "geometry": {
@@ -957,8 +970,8 @@ def run_yolo11n_class_aware_board(
         "timing_and_vram": {
             "load_and_warmup_seconds": load_s,
             "total_wall_seconds": wall_s,
-            "cuda_max_memory_allocated_mib": alloc_mib,
-            "cuda_max_memory_reserved_mib": resv_mib,
+            "cuda_max_memory_allocated_mib": None if cpu else alloc_mib,
+            "cuda_max_memory_reserved_mib": None if cpu else resv_mib,
             "nvidia_smi_before_mib": smi_before,
             "nvidia_smi_peak_mib": round(peak_smi, 2) if peak_smi else None,
             "nvidia_smi_after_mib": smi_after,

@@ -65,6 +65,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         image_path=src_img,
         board_id=board_id,
         weights_path=pathlib.Path(str(yolo_spec["local_dir"])),
+        device=yolo_spec.get("device", "cuda:0"),
         expected_weights_sha256=str(yolo_spec.get("weights_sha256") or ""),
         detector_preset=str(yolo_spec.get("detector_preset") or "fics_yolo11n_r15"),
         expected_class_schema=str(yolo_spec.get("expected_class_schema") or "fics_6"),

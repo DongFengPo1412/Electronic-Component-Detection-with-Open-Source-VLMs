@@ -1,0 +1,7 @@
+board,tiles,train,train_label_rows,train_unique_targets,val,val_label_rows,val_unique_targets
+S20,48,0,0,0,0,0,0
+S4,91,0,0,0,0,0,0
+S2,117,0,0,0,117,108,58
+S3,150,0,0,0,150,112,52
+S1,135,0,0,0,0,0,0
+S30,176,102,369,225,0,0,0

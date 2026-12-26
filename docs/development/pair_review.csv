@@ -1,0 +1,9 @@
+mode,kind,n,abstained,nonempty,median_seconds,hit25,hit50,extra25,extra50,boxes
+registered,change,24,0,24,0.1903,22,22,2,2,24
+registered,clean,12,0,0,0.1932,0,0,0,0,0
+registered,other,6,6,0,0.1092,0,0,0,0,0
+registered,blank,6,6,0,0.0364,0,0,0,0,0
+unaligned,change,24,20,4,0.0825,2,1,740,741,742
+unaligned,clean,12,10,2,0.0811,0,0,371,371,371
+unaligned,other,6,6,0,0.08,0,0,0,0,0
+unaligned,blank,6,6,0,0.081,0,0,0,0,0

@@ -2397,6 +2397,16 @@ class LiveDemoService:
             "per_class_conf": comp_det_spec.get("per_class_conf"),
             "wacv_classes_discarded": (mode in ("YOLO_T_LOC", "YOLO_T_QWEN3_CLS")),
         }
+        if is_composite:
+            # Explicit runtime opt-in only. A failed VRAM gate must never trigger CPU fallback.
+            device = self.runtime_config.get("composite_yolo_device", "cuda:0")
+            if device not in ("cpu", "cuda:0"):
+                raise DemoError("composite_yolo_device 仅支持 cpu 或 cuda:0。", status_code=400)
+            if device == "cpu":
+                if mode != "COMPOSITE_YOLO" or comp_det_spec["detector_preset"] != "fics_yolo11n_r15":
+                    raise DemoError("CPU 模式仅支持 COMPOSITE_YOLO 的 R15 基线。", status_code=400)
+                model_specs["yolo11n"]["device"] = device
+                quantization = "fp32"
 
         board_id = str(meta["board_id"])
         queue_key = "yolo11n" if is_yolo_exp else model_key
@@ -2463,7 +2473,7 @@ class LiveDemoService:
             "model_execution_order": [queue_key],
             "models": model_specs,
             "inference_config": {
-                "dtype": "bfloat16",
+                "dtype": "float32" if model_specs["yolo11n"].get("device") == "cpu" else "bfloat16",
                 "quantization": quantization,
                 "adapter_path": resolved_adapter_path,
                 "adapter_id": resolved_adapter_id,
@@ -2530,6 +2540,14 @@ class LiveDemoService:
             },
             "queues": {queue_key: queue_items},
         }
+        if is_composite:
+            # This runner performs class-wise NMS with no global top-k cap.
+            # The legacy class-agnostic proposal plan is only for YOLO_T_*.
+            op = plan_doc["yolo_operating_point"]
+            op.pop("cross_tile_class_agnostic_nms_iou")
+            op.update(tile_agnostic_nms=False, cross_tile_class_wise_nms_iou=0.50,
+                      primary_top_k=None, wacv_classes_discarded=False,
+                      conf_official=0.25, per_class_conf=comp_det_spec.get("per_class_conf"))
         if queue_key != model_key:
             plan_doc["queues"][model_key] = queue_items
         return plan_doc
@@ -2748,7 +2766,9 @@ class LiveDemoService:
             state = {
                 "job_id": job_id,
                 "status": "queued",
-                "stage_label": "任务已入队，等待显存门禁检查",
+                "stage_label": ("任务已入队，等待 CPU 检测"
+                                if plan["models"]["yolo11n"].get("device") == "cpu"
+                                else "任务已入队，等待显存门禁检查"),
                 "started_at_epoch": time.time(),
                 "finished_at_epoch": None,
                 "base_calls_planned": expected_base_calls,
@@ -3224,6 +3244,8 @@ class LiveDemoService:
                 "width": int(r["width"]),
                 "height": int(r["height"]),
                 "generated_tokens": None,
+                "device": r.get("device"),
+                "cpu_predict_ms": r.get("cpu_predict_ms"),
                 "gpu_generate_ms": r.get("gpu_generate_ms"),
                 "cuda_max_reserved_mib": (yolo_summary.get("timing_and_vram") or {}).get("cuda_max_memory_reserved_mib"),
                 "status": "success" if int(r.get("parsed_count", 0)) > 0 else "no_objects_detected",
