@@ -4,6 +4,8 @@
 
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
+**Cross-design check.** [Six hardware projects](docs/development/OPEN_HARDWARE.md) supplied seven photographed views. On five fronts with complete visible six-class labels, automatic scale selection detected 8/137. Given the annotated locations, the Qwen3 vision readout classified 97/137 correctly, including 0/10 rare components. Defaults are unchanged.
+
 **Small components and transfer.** [Scale, rare classes and two new sources](docs/development/SCALE_TRANSFER.md) show 351/1058 matches after 4× zoom on the earlier external set, up from zero. Automatic scale selection matched 43/708 annotations in mounted-board scenes and 1/200 in video mid-frames. Adding 1,748 training views improved rare hits on fixed proposals from 8 to 10/44 but increased count error. Defaults are unchanged.
 
 **External board checks.** [Two external sources and a rotation ablation](docs/development/EXTERNAL_BOARDS.md) exposed a scale problem. The local YOLO11s missed all 1,058 eligible small components across five image IDs. On PCB-Vision, IC boxes covered 23.14% of labelled IC pixels. A four-view readout improved diode classification on supplied boxes but reduced rare hits on actual development proposals from 8 to 7. The default model stays unchanged.

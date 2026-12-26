@@ -1,0 +1,13 @@
+method,size,n,hit,geo
+base,xs,97,0,0
+base,mid,34,0,2
+base,large,6,0,0
+zoom,xs,97,5,5
+zoom,mid,34,3,4
+zoom,large,6,0,1
+prior,xs,97,5,5
+prior,mid,34,3,4
+prior,large,6,0,1
+length,xs,97,5,5
+length,mid,34,3,4
+length,large,6,0,1
