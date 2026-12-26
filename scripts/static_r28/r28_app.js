@@ -393,12 +393,16 @@
     const lbl = $("predCountLabel");
     if (!box || !st) return;
     const phe = unwrapPostHocEval(rawPhe);
+    const result = STATE.activeResult;
+    const warning = result?.scope_warning
+      ? `原指令：${result.instruction_spec?.raw_instruction || "未记录"}。${result.scope_warning}` : "";
     if (!phe) {
       box.style.display = "none";
       box.innerHTML = "";
       if (lbl && !STATE.activeQuery) lbl.textContent = "预测数量，需复核";
-      st.textContent = "未导入标注，仅展示模型预测框数（不代表板上实际器件数）。";
-      st.style.color = "var(--muted)";
+      st.textContent = warning + "未导入标注，仅展示模型预测框数（不代表板上实际器件数）。";
+      st.style.color = warning ? "var(--warn)" : "var(--muted)";
+      if (warning && $("liveGtDrawer")) $("liveGtDrawer").open = true;
       return;
     }
     const m = phe.metrics || {};
@@ -420,8 +424,9 @@
     const gtTot = fmtFiniteInt(m.total_gt);
     if (lbl && !STATE.activeQuery) lbl.textContent = "预测数量，需复核";
     st.textContent = title + "（0 GPU）";
-    st.style.color = isFull ? "var(--ok)" : "var(--warn)";
+    st.style.color = isFull && !warning ? "var(--ok)" : "var(--warn)";
     box.innerHTML = "";
+    if (warning) box.appendChild(el("div", {style: "color:var(--warn)"}, warning));
     if (instruction) {
       const labels = Array.isArray(instruction.labels) ? instruction.labels.join("、") : "未知";
       const unauthorized = Array.isArray(instruction.unauthorized_prediction_ids)

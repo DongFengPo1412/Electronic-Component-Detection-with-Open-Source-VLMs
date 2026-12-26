@@ -285,6 +285,12 @@ def test_empty_predictions_have_no_precision_across_reports(tmp_path):
 
 
 @pytest.mark.parametrize("text", [
+    "找电阻和各类元件", "只找左半边的电阻和各类元件", "找各类电子器件和电阻",
+    "找电阻和元件", "找元件和电阻", "find resistors and components",
+    "查找元件和电阻", "统计左半边的元件和电阻", "请在图像左侧找出器件和电阻",
+    "find six resistors", "count 6 resistors", "count 6 resistors in the left half",
+    "count all 6 resistors", "find 6 resistors among all components",
+    "从所有元件中只找电阻和各类元件",
     "找出不是电阻的所有元件", "不识别电阻", "do not detect resistors",
     "找电阻和所有PCB器件", "找电阻和所有 元器件", "count resistors and all PCB components",
     "找电阻和所有元件", "找电阻和所有电子元器件", "找左半边的电阻和所有元件",
@@ -304,6 +310,8 @@ def test_separate_counts_are_not_a_negative_command():
     assert spec["ok"] and spec["count_requested"]
     assert set(spec["target_classes"]) == {"capacitor", "resistor"}
     assert not parse_composite_query("请别统计电阻")["ok"]
+    for text in ("找电阻元件和电容", "find resistor components and capacitors"):
+        assert set(parse_composite_query(text)["target_classes"]) == {"capacitor", "resistor"}
 
 
 @pytest.mark.parametrize("query", [
@@ -319,6 +327,70 @@ def test_explicit_subset_beats_search_pool(tmp_path, query):
     result = svc.execute_composite_query(job_id=jid, query_text=query)
     assert result["query_spec"]["target_classes"] == ["resistor"]
     assert result["predicted_count"] == 3
+
+
+@pytest.mark.parametrize("raw,spatial,warn", [
+    ("找电阻和散热片", False, True),
+    ("找大于10kΩ的电阻", False, True),
+    ("只找左半边的电阻和散热片", True, True),
+    ("只找右半边的电阻", True, True),
+    ("找电容", False, True),
+    (None, False, True),
+    ("Count all resistors", False, False),
+    ("count resistors in the left-half", True, False),
+])
+def test_saved_instruction_scope_on_read_score_and_export(tmp_path, raw, spatial, warn):
+    from pcb_vlm.evaluation.language_instruction import parse_pcb_language_instruction
+    from pcb_vlm.evaluation.spatial_experiment import parse_spatial_pcb_instruction
+
+    service, job = _setup_service_with_job(str(tmp_path))
+    path = service.jobs_dir / job / "job_result.json"
+    data = json.loads(path.read_text(encoding="utf8"))
+    # Old parsers kept the request verbatim but built a resistor-only prompt.
+    spec = (parse_spatial_pcb_instruction("只找左半边的电阻") if spatial
+            else parse_pcb_language_instruction("找电阻"))
+    spec["raw_instruction"] = raw
+    data.update(mode="W", instruction_spec=spec, predictions=data["predictions"][:1],
+                kept_predictions_count=1, class_counts={"resistor": 1}, technical_complete=True,
+                model_display_name="Fixture", model_key="fixture", mode_display_name="Fixture",
+                pre_verifier_candidates=None, roi=dict(offset_x=50, offset_y=0, width=900, height=1000, tile_count=1))
+    path.write_text(json.dumps(data), encoding="utf8")
+    original = path.read_bytes()
+    fresh = service.get_job_result(job)
+    assert bool(fresh.get("scope_warning")) == warn
+    assert path.read_bytes() == original
+    scored = service.evaluate_job_with_coco(job_id=job, coco_gt=_make_base_coco())
+    assert scored["post_hoc_eval"]["single_class_eval"]["f1"] == 1.0
+    saved = path.read_bytes()
+    exported = json.loads(service.export_job(job_id=job, kind="json")[0])
+    for result in (scored, service.get_job_result(job), exported):
+        assert result["instruction_spec"] == spec and result["predictions"] == data["predictions"]
+        assert result["post_hoc_eval"] == scored["post_hoc_eval"]
+        assert bool(result.get("scope_warning")) == warn
+    summary = service.export_job(job_id=job, kind="summary_md")[0].decode("utf8")
+    if warn:
+        assert exported["scope_warning"] in summary
+        assert "resistor" in exported["scope_warning"]
+        assert ("左半" if spatial else "全图") in exported["scope_warning"]
+    else:
+        assert "原指令" not in summary
+    assert path.read_bytes() == saved
+
+
+def test_unsupported_constraints_do_not_save_partial_queries(tmp_path):
+    service, job = _setup_service_with_job(str(tmp_path))
+    folder = service.jobs_dir / job
+    path = folder / "job_result.json"
+    data = json.loads(path.read_text(encoding="utf8"))
+    data["roi"] = {"offset_x": 0, "offset_y": 0}
+    path.write_text(json.dumps(data), encoding="utf8")
+    before = path.read_bytes()
+    for text in ("找电阻和各类元件", "count 6 resistors", "find six resistors"):
+        with pytest.raises(DemoError) as exc:
+            service.execute_composite_query(job_id=job, query_text=text)
+        assert exc.value.status_code == 400
+    assert not list((folder / "composite_queries").glob("*.json"))
+    assert path.read_bytes() == before
 
 
 def test_ambiguous_all_classes_request_does_not_silently_expand():
@@ -559,6 +631,7 @@ def test_region_or_count_alone_does_not_imply_six_classes(text):
 @pytest.mark.parametrize("text", [
     "只统计左半边所有器件", "统计左半边的元件", "左半边所有六类电子元器件",
     "Count all components in the left half of the PCB", "left-half components",
+    "count all six components in the left half", "统计左半边各类元件",
 ])
 def test_explicit_component_group_is_still_supported(text):
     spec = parse_composite_query(text)
@@ -567,6 +640,8 @@ def test_explicit_component_group_is_still_supported(text):
 
 
 @pytest.mark.parametrize("text,original", [
+    ("找电阻和各类元件", "找电阻"),
+    ("count 6 resistors", "count resistors"),
     ("只统计左半边的光耦", "只统计左半边所有器件"),
     ("只看电容，不数电阻", "电容和电阻"),
     ("找左25%的电阻", "找电阻"),

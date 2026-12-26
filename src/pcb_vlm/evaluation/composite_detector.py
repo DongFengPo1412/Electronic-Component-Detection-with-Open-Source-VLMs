@@ -47,6 +47,7 @@ from pcb_vlm.evaluation.language_instruction import (
     _WHOLE_REGION,
     _UNSUPPORTED_REGION_PATTERNS,
     _OUT_OF_SCOPE_PATTERNS,
+    _has_joined_group,
     _scope_text,
     _strip_spaces,
 )
@@ -992,7 +993,7 @@ def run_yolo11n_class_aware_board(
 
 _COMPOSITE_WORDS = re.compile("|".join((
     *_LEFT_REGION_PATTERNS, *_RIGHT_REGION_PATTERNS, *_TOP_REGION_PATTERNS, *_BOTTOM_REGION_PATTERNS,
-    *_REQUEST_WORDS, r"六类|\b(?:six|6)\b",
+    *_ALL_CLASSES_PHRASES, *_REQUEST_WORDS,
 )))
 
 
@@ -1071,9 +1072,12 @@ def parse_composite_query(query_text: str) -> Dict[str, Any]:
         target_classes = [cls for cls in FICS_SIX_CLASSES if cls not in excluded]
     elif matched_classes:
         # "All components" may describe the search pool rather than the output.
-        if wants_all and len(matched_classes) < len(FICS_SIX_CLASSES) and not re.search(
+        targets = re.sub(
             _ALL_COMPONENTS_CN + r"\s*(?:之?中|里|内)|六类中|"
-            r"\b(?:among|from|of)\s+" + _ALL_COMPONENTS_EN, low
+            r"\b(?:among|from|of)\s+" + _ALL_COMPONENTS_EN, "", low
+        )
+        if len(matched_classes) < len(FICS_SIX_CLASSES) and (
+            _has_joined_group(targets) or any(re.search(p, targets) for p in _ALL_CLASSES_PHRASES)
         ):
             return {
                 "ok": False,

@@ -118,6 +118,7 @@ def test_direct_scope_checked_before_enqueue(tmp_path, mode, spatial, request_te
     with patch("threading.Thread.start") as start:
         for text in (request_text + "和散热片", request_text + " and antennas",
                      request_text + "和所有元件", request_text + "和所有电子元器件",
+                     request_text + "和各类元件", "找电阻和元件", "count 6 resistors", "find six resistors",
                      "找大于10kΩ的电阻", "找6个电阻", "只找左半边的10个电阻"):
             with pytest.raises(DemoError) as exc:
                 svc.submit_job(user_instruction=text, **args)

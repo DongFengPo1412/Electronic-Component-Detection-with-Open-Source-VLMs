@@ -55,7 +55,14 @@ assert.doesNotMatch(check({...spatial,single_class_eval:single.single_class_eval
   /空间指令严格评分/), /六类参考/);
 assert.doesNotMatch(check({...single,phase2_scope:scope}, /独立指令评分/), /六类参考/);
 assert.doesNotMatch(check({...single,whole_board_f1_valid:false}, /评分范围未知/), /F1=/);
-console.log(JSON.stringify({passed:13, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
+const historical = {activeResult:{scope_warning:"仅核对左半图 resistor",instruction_spec:{raw_instruction:"左半边的电阻和散热片"}}};
+check(null, /仅核对左半图 resistor/, historical);
+assert.match(elements.liveGtStatus.textContent, /电阻和散热片/);
+assert.equal(elements.liveGtDrawer.open, true);
+const warningText = check(spatial, /空间指令严格评分/, historical);
+assert.match(warningText, /电阻和散热片.*仅核对左半图 resistor/);
+assert.doesNotMatch(check(single, /目标单类/), /仅核对左半图 resistor/);
+console.log(JSON.stringify({passed:16, fixture:fromReceipt.job_id, kind:"DOM unit replay"}));
 
 // A mapping is scoped to a specific upload, COCO file and selected image.
 context.resetGtMapping();

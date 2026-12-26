@@ -77,10 +77,17 @@ _OUT_OF_SCOPE_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("焊盘/丝印/过孔/背景", r"焊盘|丝印|过孔|铜箔|\bpads?\b|\bsilkscreen\b|\bvias?\b"),
 )
 
-_ALL_COMPONENTS_CN = r"(?:所有|全部)\s*(?:的\s*)?(?:六类\s*)?(?:pcb\s*)?(?:电子\s*)?(?:元?器件|元件)"
+_ALL_COMPONENTS_CN = r"(?:所有|全部|各类)\s*(?:的\s*)?(?:六类\s*)?(?:pcb\s*)?(?:电子\s*)?(?:元?器件|元件)"
 _ALL_COMPONENTS_EN = r"\ball\s+(?:the\s+)?(?:(?:six|6)\s+)?(?:visible\s+)?(?:pcb\s+)?components?\b"
 _ALL_CLASSES_PHRASES: Tuple[str, ...] = (
-    _ALL_COMPONENTS_CN, _ALL_COMPONENTS_EN, r"六类", r"\ball\s+(?:six|6)\b",
+    _ALL_COMPONENTS_CN, _ALL_COMPONENTS_EN, r"六类",
+)
+
+_COMPONENT_NOUN = r"(?:(?:电子)?(?:元?器件|元件)|\bcomponents?\b)"
+_JOIN = r"(?:和|与|以及|及|、|&|\band\b)"
+_NAMED_COMPONENT = re.compile(r"(" + _LANDMARK + r")\s*(?:的\s*)?" + _COMPONENT_NOUN)
+_JOINED_GROUP = re.compile(
+    _JOIN + r"\s*" + _COMPONENT_NOUN + "|" + _COMPONENT_NOUN + r"\s*" + _JOIN + r"\s*" + _LANDMARK
 )
 
 _WHOLE_REGION = re.compile(
@@ -111,7 +118,7 @@ _ACTION_PATTERNS: Tuple[str, ...] = (
 _REQUEST_WORDS = (
     _LANDMARK, _WHOLE_REGION.pattern, *_COUNT_PATTERNS,
     r"所有|全部|(?:电子)?(?:元?器件|元件)|电路板|基板|板子?|图像|图片|图|照片|原图|[这该][张块幅]?",
-    r"帮我|给我|请|一下|分别|各类|查找|找出(?:来)?|找到|找|检测|识别|标注|标出|框出|定位|显示|列出|筛选",
+    r"帮我|给我|请|一下|分别|查找|找出(?:来)?|找到|找|检测|识别|标注|标出|框出|定位|显示|列出|筛选",
     r"限于|仅限|只需|一共|共有|有|个|颗|只|看|要|仅|限|都|并|但|从|在|上|的|中|内|里|和|以及|及|与",
     r"\b(?:please|find|locate|detect|identify|show|list|mark|count|only|all|components?|"
     r"pcb|image|board|the|this|visible|are|there|in|on|of|from|among|and|both|each|separately)\b",
@@ -120,8 +127,14 @@ _REQUEST_WORDS = (
 _DIRECT_WORDS = re.compile("|".join((*_REQUEST_WORDS, r"\bthem\b")))
 
 
+def _has_joined_group(text: str) -> bool:
+    # “resistor components and capacitors” names two classes, while
+    # “components and capacitors” leaves the first target unspecified.
+    return bool(_JOINED_GROUP.search(_NAMED_COMPONENT.sub(r"\1", text)))
+
+
 def _check_direct_scope(cleaned: str, low: str, words: re.Pattern) -> Optional[Dict[str, Any]]:
-    if not words.sub("", low):
+    if not _has_joined_group(low) and not words.sub("", low):
         return None
     return {
         "ok": False,

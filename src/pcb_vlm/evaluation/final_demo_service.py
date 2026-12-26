@@ -5147,6 +5147,27 @@ class LiveDemoService:
         calls = verification.get("verifier_unique_calls")
         return calls if type(calls) is int and calls >= 0 else None
 
+    @staticmethod
+    def _instruction_scope_warning(spec: Mapping[str, Any]) -> Optional[str]:
+        """Compare intent with the recorded target, without replacing the executed prompt."""
+        raw = spec.get("raw_instruction")
+        spatial = bool(spec.get("experimental_spatial"))
+        parse = parse_spatial_pcb_instruction if spatial else parse_pcb_language_instruction
+        parsed = parse(raw) if isinstance(raw, str) else {}
+        target = str(spec.get("target_class") or "").strip().lower()
+        region = spec.get("region_mode", "unconstrained")
+        if (parsed.get("ok") and parsed["target_class"] == target
+                and (not spatial or "region_mode" in spec)
+                and parsed.get("region_mode", "unconstrained") == region):
+            return None
+
+        areas = {"unconstrained": "全图", "left_half": "左半图", "right_half": "右半图"}
+        area = areas.get(str(spec.get("region_mode"))) if spatial else "全图"
+        if target not in FICS_SIX_CLASSES or not area:
+            return "无法确认原指令的执行范围，请核对当时的提示词和评分范围。"
+        return (f"记录的单类检测范围为{area} {target}。无法确认原指令的全部条件均已执行，"
+                "单类评分仅适用于记录的目标和已核对的标注范围。")
+
     def get_job_result(self, job_id: str) -> Dict[str, Any]:
         jdir = self._job_dir(job_id)
         res_p = jdir / "job_result.json"
@@ -5164,6 +5185,12 @@ class LiveDemoService:
             result["composite_metadata"] = cm
         old_eval = result.get("post_hoc_eval")
         spec = result.get("instruction_spec") or {}
+        if result.get("instruction_spec") is not None:
+            warning = self._instruction_scope_warning(spec)
+            if warning:
+                result["scope_warning"] = warning
+            else:
+                result.pop("scope_warning", None)
         spatial = spec.get("experimental_spatial") and spec.get("region_mode") in ("left_half", "right_half")
         if old_eval and (
             (result.get("phase2_path") == "G" and not old_eval.get("phase2_scope"))
@@ -6016,6 +6043,8 @@ class LiveDemoService:
             ]
             if res.get("instruction_spec"):
                 ispec = res["instruction_spec"]
+                if res.get("scope_warning"):
+                    lines.extend([f"> **范围提示**　{res['scope_warning']}", ""])
                 icomp = res.get("instruction_compliance") or {}
                 lines.extend([
                     "## 自然语言单类指令执行与遵从度（独立重新推理）",
