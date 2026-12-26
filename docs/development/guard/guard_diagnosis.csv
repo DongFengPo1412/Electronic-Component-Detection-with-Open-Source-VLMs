@@ -1,0 +1,13 @@
+panel,label,gt,located,original,U_both,U_final,N_both,N_final,H_both,H_final
+new3,diode,1,0,0,0,0,0,0,0,0
+new3,inductor,1,1,0,1,1,1,0,1,0
+new3,transistor,0,0,0,0,0,0,0,0,0
+seen6,diode,5,4,0,2,0,2,0,2,0
+seen6,inductor,4,1,0,1,1,1,0,1,0
+seen6,transistor,8,8,1,4,1,4,1,5,1
+seen4,diode,4,0,0,0,0,0,0,0,0
+seen4,inductor,4,0,0,0,0,0,0,0,0
+seen4,transistor,3,0,0,0,0,0,0,0,0
+dslr,diode,20,7,0,1,0,1,0,1,0
+dslr,inductor,18,10,0,3,1,1,1,1,1
+dslr,transistor,6,4,0,0,0,0,0,0,0
