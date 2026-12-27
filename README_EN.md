@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md)
 
+**[Paired Qwen3 experiment with auxiliary component-center supervision](docs/development/center_pair/README.md)**
+
+Both arms used corrected labels, four training families and three validation families. On six previously used development views (583 objects), center supervision increased true positives from 356 to 358 and false positives from 239 to 247. Micro-F1 fell from 60.44% to 60.27%. Three of seven criteria failed. The experiment stopped at seed 17 and the default model remains unchanged.
+
 **[Qwen3 local review on other board designs](docs/development/transfer_check/README.md)**
 
 The isolation screen quarantined 37 candidates. Rate limits prevented photo checks on another 72 IDs, so independent confirmation did not run. On five previously evaluated designs, fresh inference reduced false positives from 33 to 8 but recovered only one component and lost 14 previous hits, all on one board. Micro-F1 fell from 41.96% to 32.38%. The default method is unchanged.

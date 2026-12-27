@@ -1,0 +1,65 @@
+{
+  "normalization": "CRLF to LF, excludes this file",
+  "files": [
+    {
+      "path": "data.json",
+      "sha256": "65e216f0c7e627e423b2d5030de0573261efdc9acb0f5fe4f5d1cbfd4793e916"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "b7eb00299ebafb5bcdbf91f9bcac4920cb65357bd83f8efd70c8dc535c0e24c6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "cb46635d1f471c96754336a754680718520d24ba92522e0545f6b4e2f6cc8683"
+    },
+    {
+      "path": "s17/boards.csv",
+      "sha256": "90ebbb21747339b25421719a177da47f564787ddc0befefeaef3fee72954377f"
+    },
+    {
+      "path": "s17/cells.csv",
+      "sha256": "7dee0f4eace953d5689298adfb98af430fd415367ef7010a7faf87c44493ae04"
+    },
+    {
+      "path": "s17/changes.csv",
+      "sha256": "87f0816ec36c7b034e071d59334a1bb3996cabf5e63aec0a015554f11f1531b9"
+    },
+    {
+      "path": "s17/clipping.csv",
+      "sha256": "a6e9b0e36278f92571c2a1eccbd2d3cba063d16a19540548474948d842e3b861"
+    },
+    {
+      "path": "s17/confusion.csv",
+      "sha256": "cce2b378edf86339965b6ac6272bdeb5afbaacd61ab4a4f5fa6c13de5b3d64c9"
+    },
+    {
+      "path": "s17/decision.json",
+      "sha256": "a9ec5994eccccbc176fe88e9a792a3cdbec50ae45ba5b1bfd132ab758e2c7852"
+    },
+    {
+      "path": "s17/errors.csv",
+      "sha256": "1098becb68ca3d0078a716b420b73e385631fd80acb284b945b65bb1593d8338"
+    },
+    {
+      "path": "s17/probe_use.csv",
+      "sha256": "758f75811d199251ac6c4af4d36c217935ad51f300cc6c7731fce0c755ba3411"
+    },
+    {
+      "path": "s17/timing.csv",
+      "sha256": "a83b0af79163d36f9eb684f00582f08094753f6c22e53a1cdf450444d7ec5d4b"
+    },
+    {
+      "path": "s17/totals.csv",
+      "sha256": "48b618931423ae88163e380ba4c0080a7ea457cf3033460a13d3afb635996244"
+    },
+    {
+      "path": "split.csv",
+      "sha256": "549868f67544bcde0418b31e21904ea977f9497b23c76b34479c08a786615c41"
+    },
+    {
+      "path": "versions.json",
+      "sha256": "cb3394c44568d18df457a50da58c693ede0573b4993c6988728a6fb9742089a4"
+    }
+  ]
+}

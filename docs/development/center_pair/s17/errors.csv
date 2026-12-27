@@ -1,0 +1,13 @@
+arm,side,fp_occupied,fp_wrong_class,fp_partial,fp_no_overlap,fn_occupied,fn_wrong_class,fn_partial,fn_no_overlap
+A,s1_front,0,5,3,24,0,5,2,2
+A,s20_front,0,52,1,15,0,52,1,14
+A,s2_front,1,8,4,5,0,8,3,4
+A,s30_front,0,59,3,14,0,59,4,42
+A,s3_front,0,4,3,11,0,2,1,3
+A,s4_front,1,19,5,2,0,18,2,5
+B,s1_front,0,5,3,28,0,5,2,2
+B,s20_front,0,44,6,16,0,44,3,16
+B,s2_front,0,9,3,4,0,8,1,3
+B,s30_front,0,67,4,16,0,67,2,42
+B,s3_front,0,3,2,12,0,2,1,4
+B,s4_front,1,18,3,3,0,18,0,5

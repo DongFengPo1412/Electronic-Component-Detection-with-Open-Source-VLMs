@@ -1,0 +1,195 @@
+{
+  "scope": "Local research, historical FICS-PCB DSLR development assets only",
+  "historical_train": 536,
+  "removed_constant": 5,
+  "removed_extra_rows": 5,
+  "removed_extra_tile_labels": 4,
+  "restored_resistors": 6,
+  "dense_targets": 31,
+  "occurrences_in_four": 39,
+  "dense_prior_tokens": 801,
+  "verified_new_negatives": [
+    "s21_front_t022",
+    "s22_front_t025"
+  ],
+  "validation_original_slots": 64,
+  "validation_active": 59,
+  "validation_separately_counted_constant": 5,
+  "train": 536,
+  "train_gt": {
+    "resistor": 984,
+    "capacitor": 952,
+    "inductor": 28,
+    "ic": 152,
+    "diode": 61,
+    "transistor": 133
+  },
+  "unique_train": 1740,
+  "empty": 37,
+  "flat": 0,
+  "tt": 635,
+  "collisions": 0,
+  "pad": 0,
+  "valid_instances": 91,
+  "val_counts": {
+    "resistor": 34,
+    "capacitor": 41,
+    "diode": 2,
+    "inductor": 4,
+    "ic": 6,
+    "transistor": 4
+  },
+  "probe_count": 16,
+  "probe_instances": 60,
+  "cross_role": {
+    "originals": 25,
+    "tile_pairs": 304729,
+    "flat": {
+      "val": 5,
+      "dev": 47
+    },
+    "cross_exact": [],
+    "near": [],
+    "photo_pairs": 174,
+    "max_inliers": 8,
+    "alert": [
+      {
+        "a": "s14_back1",
+        "b": "s2_front",
+        "mutual": 27,
+        "inliers": 8,
+        "hull": 0.07733029986713928
+      },
+      {
+        "a": "s14_back2",
+        "b": "s1_front",
+        "mutual": 12,
+        "inliers": 6,
+        "hull": 0.09017183958502498
+      },
+      {
+        "a": "s1_front",
+        "b": "s27_front",
+        "mutual": 14,
+        "inliers": 6,
+        "hull": 0.09888668788771954
+      },
+      {
+        "a": "s20_front",
+        "b": "s27_front",
+        "mutual": 8,
+        "inliers": 6,
+        "hull": 0.13344867012183834
+      },
+      {
+        "a": "s4_front",
+        "b": "s8_front",
+        "mutual": 25,
+        "inliers": 7,
+        "hull": 0.14259209459845748
+      }
+    ]
+  },
+  "followup": [
+    {
+      "a": "s14_back1",
+      "b": "s2_front",
+      "mutual": 35,
+      "forward": [
+        6,
+        0.0004109847810380161,
+        0.000770550789296627
+      ],
+      "reverse": [
+        6,
+        0.0005931571077704429,
+        0.0003135292573235929
+      ],
+      "flipped": [
+        5,
+        2.7264359907014295e-05,
+        4.480230163037777e-05
+      ]
+    },
+    {
+      "a": "s14_back2",
+      "b": "s1_front",
+      "mutual": 22,
+      "forward": [
+        4,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        4,
+        0.0,
+        0.0
+      ],
+      "flipped": [
+        4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "s1_front",
+      "b": "s27_front",
+      "mutual": 22,
+      "forward": [
+        4,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        4,
+        0.0,
+        0.0
+      ],
+      "flipped": [
+        4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "s20_front",
+      "b": "s27_front",
+      "mutual": 12,
+      "forward": [
+        3,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        3,
+        0.0,
+        0.0
+      ],
+      "flipped": [
+        3,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "s4_front",
+      "b": "s8_front",
+      "mutual": 46,
+      "forward": [
+        13,
+        0.002307069875680376,
+        0.0009581395006068051
+      ],
+      "reverse": [
+        13,
+        0.0009581395006068051,
+        0.002307069875680376
+      ],
+      "flipped": [
+        8,
+        0.00024148097813874483,
+        9.126369834132492e-05
+      ]
+    }
+  ]
+}
