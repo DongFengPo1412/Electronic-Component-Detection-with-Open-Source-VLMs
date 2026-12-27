@@ -1,0 +1,6 @@
+prefix,prior,sift_inliers,orb_mutual,orb_inliers,ref_hull_fraction,aligned_fraction,gray_correlation,source_group_examples
+pcb51rec1_jpg,dhbw__pcb114,354,1432,1294,0.70134,0.92724,0.91383,12
+pcb57rec1_jpg,dhbw__pcb120,332,2321,1894,0.65856,0.87617,0.95246,2
+pcb144rec1_jpg,dhbw__pcb218,217,254,230,0.37892,0.65718,0.85087,9
+pcb110rec1_jpg,dhbw__pcb181,146,382,341,0.6342,0.83367,0.78023,10
+pcb34rec1_jpg,dhbw__pcb95,306,902,814,0.65537,0.93104,0.95918,15

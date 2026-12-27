@@ -1,0 +1,11 @@
+panel,family,photo,method,initial,kept,reclassified,background,nms
+regression5,wm,R01,K11,36,13,2,23,0
+regression5,wm,R01,E,11,9,1,2,0
+regression5,spi,R02,K11,12,6,0,6,0
+regression5,spi,R02,E,0,0,0,0,0
+regression5,Adafruit,R03,K11,8,3,1,5,0
+regression5,Adafruit,R03,E,3,3,0,0,0
+regression5,Adafruit,R04,K11,3,2,1,1,0
+regression5,Adafruit,R04,E,3,1,0,2,0
+regression5,Adafruit,R05,K11,4,1,0,3,0
+regression5,Adafruit,R05,E,0,0,0,0,0

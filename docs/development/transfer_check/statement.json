@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "base": "337ce4444b041275c232ed4c9e3470bcb380651e",
+ "panels": [
+  "regression5"
+ ],
+ "scope": "Five previously scored PCB designs, project references only. Not independent performance. No updated models.",
+ "independent_confirmation": "not_run",
+ "external_admissions": 0,
+ "n_not_screened_http_429": 72,
+ "cases": [
+  {
+   "photo": "R01",
+   "source_entry": "wm",
+   "layout": "wm",
+   "width": "1995",
+   "height": "2780",
+   "tiles": "15",
+   "file_sha256": "1ae8f7b9123ee47b62f1b037f59dca2249ce36cd2edc35817b24dd49d79b7e52",
+   "rgb_sha256": "17c5de3cea4210cf14ebf5d6c027a79fae3013a630ed32fb9e681606626653fe"
+  },
+  {
+   "photo": "R02",
+   "source_entry": "spi",
+   "layout": "spi",
+   "width": "4032",
+   "height": "2539",
+   "tiles": "28",
+   "file_sha256": "5f478c40e6bd85042c08dea48ead167b68bafbe838c1111f3ecca6c58d2be5bb",
+   "rgb_sha256": "2adcdfc4ad047eea2042cc1a94f08ea96415032b97e7c4185a2c7c10894a797f"
+  },
+  {
+   "photo": "R03",
+   "source_entry": "motor",
+   "layout": "Adafruit",
+   "width": "1200",
+   "height": "900",
+   "tiles": "4",
+   "file_sha256": "26e545fc915becb65c77d3d689fe8fb288861d015086070be37e5b57ac957385",
+   "rgb_sha256": "7f34b1803d591eff3bc9af766d7bbedca32cbef4e64dd5bd8ce7aaf03a14fe0a"
+  },
+  {
+   "photo": "R04",
+   "source_entry": "hub",
+   "layout": "Adafruit",
+   "width": "970",
+   "height": "728",
+   "tiles": "2",
+   "file_sha256": "3da01a83db38636cd7a71bcabd97a337ece5964e2c8176ce25b6353f2d743f01",
+   "rgb_sha256": "998fa470ae96d542237a20eaf9553f50462eac0da4ca88c0b521ac18121ea242"
+  },
+  {
+   "photo": "R05",
+   "source_entry": "lipo",
+   "layout": "Adafruit",
+   "width": "1200",
+   "height": "900",
+   "tiles": "4",
+   "file_sha256": "4e9276af786c9edaad813c0efa60abfea79b46e2496b58d846da73501ea85c28",
+   "rgb_sha256": "5bd0c868be00741b499f0d7da70361b7229df46a5c2debf1aa8814f9ca495b38"
+  }
+ ],
+ "protocol_sha256": "7c42025032a7154ad2ec42f287349abdc367afa7b37112fcd067a520bbcc7c91",
+ "sealed_private_manifests": {
+  "design": {
+   "utc": "2026-12-27T05:11:26.025097+00:00",
+   "sha256": "5eda80df33339da2da434dce9f0ecdfe8e9b56572008499fffda1ea7945eed71"
+  },
+  "source": {
+   "utc": "2026-12-27T05:23:50.098245+00:00",
+   "sha256": "fadbb0246fe4ec2500f515c0f58ebaadca13e19491b2a68cf6b41429e79b71de"
+  },
+  "engine": {
+   "utc": "2026-12-27T05:36:02.319428+00:00",
+   "sha256": "12a515385c66df94424405cf6247d8cbee3ffc9f89ddb645c8814990d13482f6"
+  },
+  "transport": {
+   "utc": "2026-12-27T05:56:32.540109+00:00",
+   "sha256": "011f0ab63d7cf094062d91edd00a2e4df8442526e2d30e57a5bbec66ff02705a"
+  },
+  "reserve": {
+   "utc": "2026-12-27T06:04:43.457708+00:00",
+   "sha256": "a29aeaae294b88deec64b8407dc6e3ca6d94a69c4a5ec9762e43becf99644910"
+  },
+  "eligibility": {
+   "utc": "2026-12-27T06:39:26.544030+00:00",
+   "sha256": "9b27b5428893d064a11f4eb2f52c6b90f7d21cfb793a263aea12361a1a6d340e"
+  },
+  "inputs": {
+   "utc": "2026-12-27T06:39:55.736251+00:00",
+   "sha256": "36e90c555a0a81cb8e03124cf87149fac6d4f1c3f297818c85eca9f745dec5c5"
+  },
+  "predictions": {
+   "utc": "2026-12-27T06:48:14.850869+00:00",
+   "sha256": "fbe7913d870661c95ddb879aae33ae89da364ad4512296e2cf135da57715297a"
+  }
+ },
+ "readbacks_utc": {
+  "design": "2026-12-27T05:12:25.210032+00:00",
+  "source": "2026-12-27T05:23:55.055027+00:00",
+  "engine": "2026-12-27T05:36:02.468970+00:00",
+  "eligibility": "2026-12-27T06:39:55.887323+00:00",
+  "inputs": "2026-12-27T06:39:55.907368+00:00",
+  "predictions": "2026-12-27T06:48:15.164163+00:00"
+ },
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "started": "2026-12-27T06:40:06.385069+00:00",
+ "ended": "2026-12-27T06:47:57.533765+00:00",
+ "duration_process_s": 470.7949999998091,
+ "phase_runs": [
+  {
+   "mode": "final",
+   "branch": "G",
+   "attempt": 1,
+   "start": "2026-12-27T06:40:06.385069+00:00",
+   "end": "2026-12-27T06:44:03.081350+00:00",
+   "wall": 236.7029999999795,
+   "code": 0
+  },
+  {
+   "mode": "final",
+   "branch": "C",
+   "attempt": 1,
+   "start": "2026-12-27T06:44:03.160444+00:00",
+   "end": "2026-12-27T06:44:12.387652+00:00",
+   "wall": 9.219000000040978,
+   "code": 0
+  },
+  {
+   "mode": "final",
+   "branch": "v6",
+   "attempt": 1,
+   "start": "2026-12-27T06:44:12.426527+00:00",
+   "end": "2026-12-27T06:45:27.747400+00:00",
+   "wall": 75.31199999991804,
+   "code": 0
+  },
+  {
+   "mode": "final",
+   "branch": "v8",
+   "attempt": 1,
+   "start": "2026-12-27T06:45:27.815671+00:00",
+   "end": "2026-12-27T06:47:15.120506+00:00",
+   "wall": 107.29599999997299,
+   "code": 0
+  },
+  {
+   "mode": "final",
+   "branch": "E",
+   "attempt": 1,
+   "start": "2026-12-27T06:47:15.195840+00:00",
+   "end": "2026-12-27T06:47:56.601412+00:00",
+   "wall": 41.40599999995902,
+   "code": 0
+  },
+  {
+   "mode": "final",
+   "branch": "join",
+   "attempt": 1,
+   "start": "2026-12-27T06:47:56.672857+00:00",
+   "end": "2026-12-27T06:47:57.533765+00:00",
+   "wall": 0.8589999999385327,
+   "code": 0
+  }
+ ],
+ "n_jobs": {
+  "G": 53,
+  "C": 53,
+  "v6": 252,
+  "v8": 252,
+  "E": 17
+ },
+ "scored": "2026-12-27T06:48:37.968415+00:00",
+ "audit": {
+  "utc": "2026-12-27T06:49:14.890797+00:00",
+  "processed": 40,
+  "photos": 5,
+  "cells": 240,
+  "id_lists": 120,
+  "pair_entries_including_geometry": 431,
+  "independent_matcher_sha256": "9b4b5dd01c09c399092fc9dced8ecc23a3d1860d3f3f7fa7a83cadda87e3296c",
+  "audit_code": "fdf50723247580e66f6d9a8e91f02aacfa32e4e91dbd5fb4a2effaa895c4cdc9",
+  "prediction_sha256": "fbe7913d870661c95ddb879aae33ae89da364ad4512296e2cf135da57715297a",
+  "reconstructed": true,
+  "errors": 0
+ },
+ "env": {
+  "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "base_env": {
+   "pillow": "12.2.0",
+   "torch": "2.5.1+cu121",
+   "peft": "0.21.2",
+   "numpy": "2.2.6",
+   "torchvision": "0.20.1+cu121",
+   "transformers": "4.46.3",
+   "bitsandbytes": "0.50.2",
+   "opencv-python": "4.13.0.92",
+   "ultralytics": "8.4.68",
+   "accelerate": "1.15.0",
+   "safetensors": "0.8.0",
+   "tokenizers": "0.20.3"
+  },
+  "overlay_versions": [
+   "tokenizers-0.22.1.dist-info",
+   "transformers-4.57.6.dist-info"
+  ]
+ },
+ "models": {
+  "G": {
+   "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+   "adapter": "c901525505c5f9265ee2c85f0aecff4a90d49f86b33fecc8b5a7206ed0fef047",
+   "prompt": "Detect all electronic components in this PCB image across these six classes only: capacitor, resistor, inductor, diode, transistor, ic. Output a single-line compact JSON array with NO markdown fences and NO whitespace indentation: [{\"bbox_2d\":[x1,y1,x2,y2],\"label\":\"class_name\"}] with integer coordinates in [0,1000], or [] if none.",
+   "token_limit": 768,
+   "first": {
+    "capacitor": 11346,
+    "resistor": 416,
+    "inductor": 484,
+    "diode": 8579,
+    "transistor": 1458,
+    "ic": 292,
+    "background": 6742
+   },
+   "torch": "2.5.1+cu121",
+   "bnb": "0.50.2",
+   "hf": "4.57.6",
+   "peft": "0.21.2",
+   "quantized_language": true,
+   "shape": [
+    65536,
+    589824
+   ],
+   "initialize_s": 30.161467099911533,
+   "wall_s": 234.96589689992834
+  },
+  "C": {
+   "detector": "7a321f3ad1c1bbd0aadb40230018fc6d152f42675c9d050dc23d7797a1560cdd",
+   "ultralytics": "8.4.68",
+   "initialize_s": 5.909623799961992,
+   "wall_s": 8.291097900015302
+  },
+  "v6": {
+   "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+   "adapter": "002b1042a9f89c9be38d2893ae22e2eb14873872657266de170aa14aa080eb55",
+   "prompt": "Classify the electronic component inside the red box in this zoomed PCB crop. Use package and pin cues: capacitor (tan/brown ceramic block or cylindrical electrolytic), resistor (flat rectangular body often dark with printed digits), inductor (wire coil, ferrite bead, or chunky shielded core), diode (2-terminal body with cathode stripe/band), transistor (3-terminal SOT-23/DPAK/TO package), ic (multi-pin >=4 leads DIP/SOIC/QFP/BGA chip), or background (empty PCB/via/pad/misaligned). Answer with exactly one label from: capacitor, resistor, inductor, diode, transistor, ic, background.",
+   "token_limit": 8,
+   "first": {
+    "capacitor": 11346,
+    "resistor": 416,
+    "inductor": 484,
+    "diode": 8579,
+    "transistor": 1458,
+    "ic": 292,
+    "background": 6742
+   },
+   "torch": "2.5.1+cu121",
+   "bnb": "0.50.2",
+   "hf": "4.57.6",
+   "peft": "0.21.2",
+   "quantized_language": false,
+   "shape": [
+    200704,
+    200704
+   ],
+   "initialize_s": 27.628951400052756,
+   "wall_s": 73.93452590005472
+  },
+  "v8": {
+   "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+   "adapter": "490b681b8ffee7f659c6081fb6e781571c9949c32153a0872b33712406294bde",
+   "prompt": "Classify the electronic component inside the red box in this wide-context PCB crop. Inspect BOTH the component body/leads AND nearby PCB silkscreen reference designators (C=capacitor, R=resistor, L/FB=inductor, D/CR=diode, Q=transistor, U/IC=ic): capacitor (tan/brown ceramic block, cylindrical electrolytic, or C-labeled part), resistor (flat rectangular chip with digits/bands, or R-labeled part), inductor (wire coil, ferrite bead, chunky square shielded power inductor with digits like 4R7/100/220, or L/FB-labeled part), diode (2-terminal cylindrical/SMA/SMB/SOD package with cathode stripe, 3-pin dual diode, or D/CR-labeled part), transistor (3-terminal SOT-23/SOT-223/DPAK/TO-252/TO-220 or Q-labeled power MOSFET/SO-8 transistor), ic (multi-pin >=4 leads DIP/SOIC/QFP/BGA chip with U/IC label, excluding Q-labeled MOSFETs and D-labeled diodes), or background (empty PCB, trace, via, pad, or severely misaligned box). Answer with exactly one label from: capacitor, resistor, inductor, diode, transistor, ic, background.",
+   "token_limit": 8,
+   "first": {
+    "capacitor": 11346,
+    "resistor": 416,
+    "inductor": 484,
+    "diode": 8579,
+    "transistor": 1458,
+    "ic": 292,
+    "background": 6742
+   },
+   "torch": "2.5.1+cu121",
+   "bnb": "0.50.2",
+   "hf": "4.57.6",
+   "peft": "0.21.2",
+   "quantized_language": false,
+   "shape": [
+    254016,
+    254016
+   ],
+   "initialize_s": 31.488511899951845,
+   "wall_s": 105.68345050001517
+  },
+  "E": {
+   "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+   "adapter": "490b681b8ffee7f659c6081fb6e781571c9949c32153a0872b33712406294bde",
+   "prompt": "Classify the electronic component inside the red box in this wide-context PCB crop. Inspect BOTH the component body/leads AND nearby PCB silkscreen reference designators (C=capacitor, R=resistor, L/FB=inductor, D/CR=diode, Q=transistor, U/IC=ic): capacitor (tan/brown ceramic block, cylindrical electrolytic, or C-labeled part), resistor (flat rectangular chip with digits/bands, or R-labeled part), inductor (wire coil, ferrite bead, chunky square shielded power inductor with digits like 4R7/100/220, or L/FB-labeled part), diode (2-terminal cylindrical/SMA/SMB/SOD package with cathode stripe, 3-pin dual diode, or D/CR-labeled part), transistor (3-terminal SOT-23/SOT-223/DPAK/TO-252/TO-220 or Q-labeled power MOSFET/SO-8 transistor), ic (multi-pin >=4 leads DIP/SOIC/QFP/BGA chip with U/IC label, excluding Q-labeled MOSFETs and D-labeled diodes), or background (empty PCB, trace, via, pad, or severely misaligned box). Answer with exactly one label from: capacitor, resistor, inductor, diode, transistor, ic, background.",
+   "token_limit": 6,
+   "first": {
+    "capacitor": 11346,
+    "resistor": 416,
+    "inductor": 484,
+    "diode": 8579,
+    "transistor": 1458,
+    "ic": 292,
+    "background": 6742
+   },
+   "torch": "2.5.1+cu121",
+   "bnb": "0.50.2",
+   "hf": "4.57.6",
+   "peft": "0.21.2",
+   "quantized_language": true,
+   "shape": [
+    254016,
+    254016
+   ],
+   "initialize_s": 33.30003160005435,
+   "wall_s": 39.90333040000405
+  }
+ },
+ "table_sha256": {
+  "actions.csv": "0120691198e0f4531e3c4b7b6409075d703152c0c9d19038c0c4e86872365bd3",
+  "by_family.csv": "40ee4c11dc4e73c9190faac97bc6ba923ed5acd6430a2c28441fa88d57fe88ab",
+  "by_label.csv": "762a6f34d07e1ba8cc3924712f7fcfa259a7c03fd049a49f0c2875fc3ec36d60",
+  "by_photo.csv": "900de63d9784c055cad92928916a9aa3699604d3b371894a6f1c93cf640e2147",
+  "cells.csv": "ef9de575561509178253bd7ea8e0a18cab3c6951a222d26029e1cabd11de2fcc",
+  "changes.csv": "0cf5ddbc53bf05ff25badb41a8b3a092da4c764aadf962a885c2bfe049a907e9",
+  "eligibility.csv": "94b7a0339fc683f8125a69426157740460ec2966a3a29695d8692be8f8438009",
+  "overlap_examples.csv": "831ae572b6edf00ffc61b691c269abf69183da7663819008b59277b3936c6e53",
+  "positives.csv": "0f8a848c421cd60d3c62c0bb58c105ec098fd4c77012f3dcdec931ad3802dcda",
+  "sensitivity.csv": "7434de6a1975b4ae9a0029e8e2ceb3d4f6654a38944bdf2a8f853a2677600735",
+  "timing.csv": "42042d9faad18462af11f33af408e84398564c524e763899e1276fab79c7e7f7",
+  "totals.csv": "6e61102766f641d4a4323625001082dc7d67c68c4448964ca38020d4960f7348",
+  "changed_targets.csv": "784bf6cde626f846f45dffdf488b868e6a996400aca1242effaff5eeeeb1dd08"
+ },
+ "code_sha256": {
+  "decisions.py": "40b968c0603d9cb55535b4e761d4b6bc15fec20e709438e21f0f986643a803ad",
+  "infer.py": "7599f70b2d2bb54c62bcb39a90047b4b5db05be36b53c41335dbb3638229e448",
+  "measures.py": "d079db5015e01dfff4b4821c8f63086ad15f0e6121d4a33b8f57e2c10a59e0fe",
+  "recipes.py": "bc679f4d8e6ff88b249debbcda4d4474bfa193f2df1185df9e3e99c7eb92cd2f",
+  "tests_eval.py": "81b9f328020a997ac60a843d2703d085b116baa4db7853f648725a6d454be183",
+  "verify_match.py": "9b4b5dd01c09c399092fc9dced8ecc23a3d1860d3f3f7fa7a83cadda87e3296c"
+ },
+ "tiling_sha256": "a00b6d672ef9d51f1a8d40cbaf75264392c2613b59d78139210cf23bd215e5b4",
+ "input_handoff": "Inference received the anonymous images only. The packager handled locked references separately. File digests do not independently attest a trusted timestamp.",
+ "independent_implementation": "Antigravity CLI supplied exact rational arithmetic for matching. Codex reconstructed positions, class decisions and raw targets before checking IDs and tables.",
+ "float_audit": {
+  "utc": "2026-12-27T06:51:37.890281+00:00",
+  "python": "3.12.14",
+  "source_candidates": 63,
+  "score_differences": [
+   {
+    "photo": "R01",
+    "candidate": "G00008",
+    "observed": 0.607898,
+    "other": 0.607897,
+    "winner": "capacitor"
+   }
+  ],
+  "sequential_sum_exact": true,
+  "original_audit": "72c1bfe54ff8e7c5e9133253e8275898ebe7fac66dde0b8578ee608a76f68119",
+  "comment": "Original Python 3.12 sum surfaced a last-digit mismatch. Sequential summation reproduces the frozen Python 3.10 scores. The unchanged independent auditor passed in Python 3.10, no changes to any prediction or scoring tolerance."
+ },
+ "visual_summary_sha256": "afa2228861544d74181ebf0f5d952293ef3a0aed6043e763df4b2f07a93a53dd",
+ "frozen_design_sha256": "e45802fde402156ca2bdb4542704d2065e39b7ffd3f31659dfb74b0b2f40bf75",
+ "design_trailing_space_lines": [
+  14,
+  15
+ ]
+}

@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md)
 
+**[Qwen3 local review on other board designs](docs/development/transfer_check/README.md)**
+
+The isolation screen quarantined 37 candidates. Rate limits prevented photo checks on another 72 IDs, so independent confirmation did not run. On five previously evaluated designs, fresh inference reduced false positives from 33 to 8 but recovered only one component and lost 14 previous hits, all on one board. Micro-F1 fell from 41.96% to 32.38%. The default method is unchanged.
+
 This repository evaluates open-source vision-language models for locating and classifying PCB components. The local workbench supports detection, model comparison and replay of saved predictions.
 
 [Compare the native VLMs, local Qwen3 rechecking and the CPU detector](docs/development/STUDY.md). On six development board images, rechecking and the CPU detector matched 449 and 450 components respectively, including 20 and 1 of the 44 rare components.

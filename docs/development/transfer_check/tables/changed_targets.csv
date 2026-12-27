@@ -1,0 +1,16 @@
+photo,object,truth,candidate,outcome,initial,narrow_top,wide_top,decision,disposition
+R01,0,capacitor,G00000,lost,capacitor,background,background,background,background
+R01,1,capacitor,G00001,lost,capacitor,capacitor,background,background,background
+R01,3,capacitor,G00003,lost,capacitor,background,background,background,background
+R01,6,resistor,G00016,lost,resistor,background,background,background,background
+R01,7,resistor,G00018,lost,resistor,background,background,background,background
+R01,13,capacitor,G00006,lost,capacitor,background,background,background,background
+R01,28,capacitor,G00010,lost,capacitor,background,background,background,background
+R01,38,resistor,G00025,lost,resistor,background,resistor,background,background
+R01,39,resistor,G00027,lost,resistor,background,background,background,background
+R01,40,resistor,G00026,lost,resistor,background,resistor,background,background
+R01,41,resistor,G00028,lost,resistor,background,resistor,background,background
+R01,42,capacitor,G00012,lost,capacitor,capacitor,background,background,background
+R01,44,resistor,G00029,lost,resistor,background,background,background,background
+R01,45,resistor,G00030,lost,resistor,background,background,background,background
+R03,3,transistor,G00007,gained,diode,transistor,transistor,transistor,retained

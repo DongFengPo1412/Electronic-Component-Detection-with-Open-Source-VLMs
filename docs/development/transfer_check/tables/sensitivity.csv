@@ -1,0 +1,13 @@
+panel,reference,review,omit,gt,net_hit,recall_pp,micro_f1_pp,delta_sae
+regression5,G,K11,none,80,-13,-16.25,-9.57709,8
+regression5,G,K11,Adafruit,64,-14,-21.875,-16.88898,13
+regression5,G,K11,spi,62,-13,-20.96774,-15.31738,12
+regression5,G,K11,wm,34,1,2.94118,13.97006,-9
+regression5,C,E,none,80,1,1.25,2.85999,-4
+regression5,C,E,Adafruit,64,1,1.5625,3.10502,-2
+regression5,C,E,spi,62,1,1.6129,3.74684,-4
+regression5,C,E,wm,34,0,0.0,0.78947,-2
+regression5,D,E,none,80,3,3.75,6.45161,-4
+regression5,D,E,Adafruit,64,3,4.6875,8.21918,-4
+regression5,D,E,spi,62,3,4.83871,8.0,-4
+regression5,D,E,wm,34,0,0.0,0.0,0

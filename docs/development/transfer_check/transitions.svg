@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="436" viewBox="0 0 1120 436" role="img" aria-labelledby="main desc">
+<title id="main">五张历史实拍板的 80 个标注目标在复核前后的命中变化</title>
+<desc id="desc">保住 16 个，丢失 14 个，找回 1 个，两次均漏 49 个。全部 14 个损失来自 WindowMaster。每个色块代表一个参考元件。</desc>
+<rect width="1120" height="436" fill="#FAFCFC"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-variant-numeric="tabular-nums">
+<text x="34" y="48" font-size="27" fill="#18343C" font-weight="700" text-anchor="start">复核后失去的 14 个命中都来自同一张板</text>
+<text x="1086" y="45" font-size="15" fill="#455C6A" font-weight="500" text-anchor="end">历史回归  /  5 张照片  /  IoU ≥ 0.50</text>
+<rect x="35" y="77" width="15" height="15" rx="3" fill="#08695E"/>
+<text x="58" y="91" font-size="16" fill="#18343C" font-weight="600" text-anchor="start">保住 16 个</text>
+<rect x="200" y="77" width="15" height="15" rx="3" fill="#C14926"/>
+<text x="223" y="91" font-size="16" fill="#18343C" font-weight="600" text-anchor="start">失去 14 个</text>
+<rect x="360" y="77" width="15" height="15" rx="3" fill="#2855C2"/>
+<text x="383" y="91" font-size="16" fill="#18343C" font-weight="600" text-anchor="start">找回 1 个</text>
+<rect x="520" y="77" width="15" height="15" rx="3" fill="#D5DDE3"/>
+<text x="543" y="91" font-size="16" fill="#18343C" font-weight="600" text-anchor="start">两次均漏 49 个</text>
+<text x="1086" y="91" font-size="16" fill="#455C6A" font-weight="400" text-anchor="end">每格代表 1 个已标注元件</text>
+<text x="34" y="139" font-size="15" fill="#18343C" font-weight="600" text-anchor="start">板面</text>
+<text x="207" y="139" font-size="15" fill="#18343C" font-weight="600" text-anchor="end">标注数</text>
+<text x="235" y="139" font-size="15" fill="#18343C" font-weight="600" text-anchor="start">按命中变化分组</text>
+<text x="968" y="139" font-size="15" fill="#18343C" font-weight="600" text-anchor="middle">命中  G → K11</text>
+<text x="1085" y="139" font-size="15" fill="#18343C" font-weight="600" text-anchor="end">净变化</text>
+<path d="M34 153H1086" stroke="#DDE7EB"/>
+<text x="34" y="182" font-size="16" fill="#18343C" font-weight="500" text-anchor="start">WindowMaster</text>
+<text x="200" y="182" font-size="17" fill="#18343C" font-weight="600" text-anchor="end">46</text>
+<text x="968" y="182" font-size="18" fill="#18343C" font-weight="600" text-anchor="middle">21 → 7</text>
+<text x="1081" y="182" font-size="18" fill="#C14926" font-weight="700" text-anchor="end">-14</text>
+<rect x="235" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 9 / capacitor</title></rect>
+<rect x="249" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 12 / capacitor</title></rect>
+<rect x="263" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 15 / ic</title></rect>
+<rect x="277" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 16 / capacitor</title></rect>
+<rect x="291" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 17 / capacitor</title></rect>
+<rect x="305" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 26 / resistor</title></rect>
+<rect x="319" y="166" width="11.5" height="18" rx="2" fill="#08695E"><title>R01 / 34 / capacitor</title></rect>
+<rect x="333" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 0 / capacitor</title></rect>
+<rect x="347" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 1 / capacitor</title></rect>
+<rect x="361" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 3 / capacitor</title></rect>
+<rect x="375" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 6 / resistor</title></rect>
+<rect x="389" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 7 / resistor</title></rect>
+<rect x="403" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 13 / capacitor</title></rect>
+<rect x="417" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 28 / capacitor</title></rect>
+<rect x="431" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 38 / resistor</title></rect>
+<rect x="445" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 39 / resistor</title></rect>
+<rect x="459" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 40 / resistor</title></rect>
+<rect x="473" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 41 / resistor</title></rect>
+<rect x="487" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 42 / capacitor</title></rect>
+<rect x="501" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 44 / resistor</title></rect>
+<rect x="515" y="166" width="11.5" height="18" rx="2" fill="#C14926"><title>R01 / 45 / resistor</title></rect>
+<rect x="529" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 2 / resistor</title></rect>
+<rect x="543" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 4 / ic</title></rect>
+<rect x="557" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 5 / capacitor</title></rect>
+<rect x="571" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 8 / capacitor</title></rect>
+<rect x="585" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 10 / ic</title></rect>
+<rect x="599" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 11 / inductor</title></rect>
+<rect x="613" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 14 / capacitor</title></rect>
+<rect x="627" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 18 / transistor</title></rect>
+<rect x="641" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 19 / transistor</title></rect>
+<rect x="655" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 20 / diode</title></rect>
+<rect x="669" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 21 / diode</title></rect>
+<rect x="683" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 22 / resistor</title></rect>
+<rect x="697" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 23 / resistor</title></rect>
+<rect x="711" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 24 / resistor</title></rect>
+<rect x="725" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 25 / resistor</title></rect>
+<rect x="739" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 27 / resistor</title></rect>
+<rect x="753" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 29 / transistor</title></rect>
+<rect x="767" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 30 / resistor</title></rect>
+<rect x="781" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 31 / capacitor</title></rect>
+<rect x="795" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 32 / diode</title></rect>
+<rect x="809" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 33 / diode</title></rect>
+<rect x="823" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 35 / capacitor</title></rect>
+<rect x="837" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 36 / diode</title></rect>
+<rect x="851" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 37 / diode</title></rect>
+<rect x="865" y="166" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R01 / 43 / capacitor</title></rect>
+<path d="M34 199H1086" stroke="#DDE7EB"/>
+<text x="34" y="228" font-size="16" fill="#18343C" font-weight="500" text-anchor="start">SPI-SEPIC</text>
+<text x="200" y="228" font-size="17" fill="#18343C" font-weight="600" text-anchor="end">18</text>
+<text x="968" y="228" font-size="18" fill="#18343C" font-weight="600" text-anchor="middle">6 → 6</text>
+<text x="1081" y="228" font-size="18" fill="#597078" font-weight="700" text-anchor="end">0</text>
+<rect x="235" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 0 / diode</title></rect>
+<rect x="249" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 12 / resistor</title></rect>
+<rect x="263" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 13 / resistor</title></rect>
+<rect x="277" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 14 / resistor</title></rect>
+<rect x="291" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 15 / resistor</title></rect>
+<rect x="305" y="212" width="11.5" height="18" rx="2" fill="#08695E"><title>R02 / 17 / ic</title></rect>
+<rect x="319" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 1 / inductor</title></rect>
+<rect x="333" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 2 / inductor</title></rect>
+<rect x="347" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 3 / capacitor</title></rect>
+<rect x="361" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 4 / capacitor</title></rect>
+<rect x="375" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 5 / capacitor</title></rect>
+<rect x="389" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 6 / capacitor</title></rect>
+<rect x="403" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 7 / capacitor</title></rect>
+<rect x="417" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 8 / capacitor</title></rect>
+<rect x="431" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 9 / capacitor</title></rect>
+<rect x="445" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 10 / capacitor</title></rect>
+<rect x="459" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 11 / capacitor</title></rect>
+<rect x="473" y="212" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R02 / 16 / ic</title></rect>
+<path d="M34 245H1086" stroke="#DDE7EB"/>
+<text x="34" y="274" font-size="16" fill="#18343C" font-weight="500" text-anchor="start">电机驱动板</text>
+<text x="200" y="274" font-size="17" fill="#18343C" font-weight="600" text-anchor="end">5</text>
+<text x="968" y="274" font-size="18" fill="#18343C" font-weight="600" text-anchor="middle">2 → 3</text>
+<text x="1081" y="274" font-size="18" fill="#2855C2" font-weight="700" text-anchor="end">+1</text>
+<rect x="235" y="258" width="11.5" height="18" rx="2" fill="#08695E"><title>R03 / 1 / capacitor</title></rect>
+<rect x="249" y="258" width="11.5" height="18" rx="2" fill="#08695E"><title>R03 / 2 / resistor</title></rect>
+<rect x="263" y="258" width="11.5" height="18" rx="2" fill="#2855C2"><title>R03 / 3 / transistor</title></rect>
+<rect x="277" y="258" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R03 / 0 / capacitor</title></rect>
+<rect x="291" y="258" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R03 / 4 / ic</title></rect>
+<path d="M34 291H1086" stroke="#DDE7EB"/>
+<text x="34" y="320" font-size="16" fill="#18343C" font-weight="500" text-anchor="start">五路扩展板</text>
+<text x="200" y="320" font-size="17" fill="#18343C" font-weight="600" text-anchor="end">1</text>
+<text x="968" y="320" font-size="18" fill="#18343C" font-weight="600" text-anchor="middle">1 → 1</text>
+<text x="1081" y="320" font-size="18" fill="#597078" font-weight="700" text-anchor="end">0</text>
+<rect x="235" y="304" width="11.5" height="18" rx="2" fill="#08695E"><title>R04 / 0 / resistor</title></rect>
+<path d="M34 337H1086" stroke="#DDE7EB"/>
+<text x="34" y="366" font-size="16" fill="#18343C" font-weight="500" text-anchor="start">充电板</text>
+<text x="200" y="366" font-size="17" fill="#18343C" font-weight="600" text-anchor="end">10</text>
+<text x="968" y="366" font-size="18" fill="#18343C" font-weight="600" text-anchor="middle">0 → 0</text>
+<text x="1081" y="366" font-size="18" fill="#597078" font-weight="700" text-anchor="end">0</text>
+<rect x="235" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 0 / ic</title></rect>
+<rect x="249" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 1 / capacitor</title></rect>
+<rect x="263" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 2 / capacitor</title></rect>
+<rect x="277" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 3 / resistor</title></rect>
+<rect x="291" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 4 / resistor</title></rect>
+<rect x="305" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 5 / resistor</title></rect>
+<rect x="319" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 6 / resistor</title></rect>
+<rect x="333" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 7 / resistor</title></rect>
+<rect x="347" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 8 / resistor</title></rect>
+<rect x="361" y="350" width="11.5" height="18" rx="2" fill="#D5DDE3"><title>R05 / 9 / resistor</title></rect>
+<text x="34" y="410" font-size="15" fill="#455C6A" font-weight="400" text-anchor="start">G 为适配后的 Qwen3 提框，K11 为背景拒识与改类。每件最多匹配一次。色块不代表实际物理位置。</text>
+</g>
+</svg>
