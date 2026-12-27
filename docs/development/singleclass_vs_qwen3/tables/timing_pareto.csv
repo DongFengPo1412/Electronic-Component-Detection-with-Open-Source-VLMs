@@ -1,0 +1,29 @@
+stage,device,calls_or_tiles,infer_s,peak_mib,notes
+YOLO6_s42_dslr,GPU,506,9.479,586.3,"6 DSLR boards, 506 tiles"
+YOLO6_s42_dslr,CPU,506,75.085,0.0,"6 DSLR boards, CPU baseline"
+YOLO1_s42_dslr,GPU,506,9.675,586.3,"6 DSLR boards, 506 tiles"
+YOLO1_s42_dslr,CPU,506,87.815,0.0,"6 DSLR boards, CPU baseline"
+ResNet18_6cls_dslr_1v,GPU,572,4.3469,450.9,Exact same R88 orig PNGs
+ResNet18_6cls_dslr_1v,CPU,572,7.9606,0.0,Exact same R88 orig PNGs
+ResNet18_6cls_dslr_rot4,GPU,2288,17.1935,450.9,4 rotations
+ResNet18_1cls_dslr_1v,GPU,533,3.6142,451.3,Exact same R88 orig PNGs
+ResNet18_1cls_dslr_1v,CPU,533,7.3007,0.0,Exact same R88 orig PNGs
+ResNet18_1cls_dslr_rot4,GPU,2132,15.4928,451.3,4 rotations
+ResNet18_6cls_reg5_1v,GPU,24,0.3753,398.2,Exact same R88 orig PNGs
+ResNet18_6cls_reg5_1v,CPU,24,0.3353,0.0,Exact same R88 orig PNGs
+ResNet18_6cls_reg5_rot4,GPU,96,0.569,451.3,4 rotations
+ResNet18_1cls_reg5_1v,GPU,19,0.1038,364.2,Exact same R88 orig PNGs
+ResNet18_1cls_reg5_1v,CPU,19,0.2726,0.0,Exact same R88 orig PNGs
+ResNet18_1cls_reg5_rot4,GPU,76,0.4445,451.3,4 rotations
+Qwen3_r88_6cls_dslr_orig1,GPU,572,103.008,5192.0,"mixed_rot_batches=0, parse_fail=0"
+Qwen3_r88_1cls_dslr_orig1,GPU,533,97.367,5192.1,"mixed_rot_batches=0, parse_fail=0"
+Qwen3_r88_6cls_reg5_orig1,GPU,24,4.358,5190.7,"mixed_rot_batches=0, parse_fail=0"
+Qwen3_r88_1cls_reg5_orig1,GPU,19,3.626,5190.7,"mixed_rot_batches=0, parse_fail=0"
+Qwen3_r88_6cls_dslr_rot3,GPU,1716,319.285,5192.5,"mixed_rot_batches=215, parse_fail=0"
+Qwen3_r88_1cls_dslr_rot3,GPU,1599,300.373,5192.8,"mixed_rot_batches=200, parse_fail=0"
+Qwen3_r88_6cls_reg5_rot3,GPU,72,13.178,5191.4,"mixed_rot_batches=9, parse_fail=0"
+Qwen3_r88_1cls_reg5_rot3,GPU,57,10.472,5190.7,"mixed_rot_batches=7, parse_fail=0"
+Qwen3_r97_6cls_dslr_rot4,GPU,2288,632.321,5866.1,"mixed_rot_batches=286, parse_fail=0"
+Qwen3_r97_1cls_dslr_rot4,GPU,2132,590.102,5866.8,"mixed_rot_batches=267, parse_fail=0"
+Qwen3_r97_6cls_reg5_rot4,GPU,96,25.832,5865.3,"mixed_rot_batches=12, parse_fail=0"
+Qwen3_r97_1cls_reg5_rot4,GPU,76,20.594,5865.6,"mixed_rot_batches=10, parse_fail=0"

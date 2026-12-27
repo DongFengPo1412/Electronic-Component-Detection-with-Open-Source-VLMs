@@ -1,0 +1,73 @@
+{
+  "study_id": "pcb-singleclass-yolo-vs-qwen3-20261228",
+  "gt_verified_sha256": {
+    "dslr_r70": "438a1e6b33cab2f06af7fc5b998fb64e531f0cf13e52a34cc19e0d805babcfa5",
+    "reg5": "3f5dbb1da02db95874ae10ed3b1137703523e7c1ba8bbb44960aed233555bdda"
+  },
+  "dual_scorer_discrepancies": 0,
+  "part1_localization": {
+    "k_per_mpx": 12.0,
+    "mean_loc_recall50_6cls": 0.895369,
+    "std_loc_recall50_6cls": 0.018152,
+    "mean_loc_recall50_1cls": 0.867353,
+    "std_loc_recall50_1cls": 0.071598,
+    "d_loc_recall_pp": -2.8016,
+    "mean_rare_loc_recall50_6cls": 0.628788,
+    "mean_rare_loc_recall50_1cls": 0.651515,
+    "d_rare_loc_recall_pp": 2.2728,
+    "family_deltas_pp": {
+      "S1_2_3": 0.5128,
+      "S4": 6.4103,
+      "S20": -18.9189,
+      "S30": 0.1481
+    },
+    "lofo_deltas_pp": {
+      "S1_2_3": -4.4674,
+      "S4": -3.7037,
+      "S20": 0.9887,
+      "S30": -4.6555
+    },
+    "families_improved": 3,
+    "min_lofo_pp": -4.6555,
+    "gates": {
+      "d_loc_recall_pp_ge_3": false,
+      "d_rare_loc_recall_ge_0": true,
+      "families_improved_ge_3": true,
+      "min_lofo_ge_0": false
+    },
+    "verdict": "REJECT_NO_SUFFICIENT_LOC_GAIN"
+  },
+  "part2_end_to_end": {
+    "primary_ref": "YOLO6_Qwen3_1v_SoftTrust075",
+    "candidate_best_yolo1_q3": "YOLO1_Qwen3_8v_bg",
+    "same_pool_resnet18_ref": "YOLO1_LightCNN_rot4_bg",
+    "ref_f1_pct": 84.4322,
+    "cand_f1_pct": 81.8011,
+    "d_micro_f1_pp": -2.6311,
+    "d_macro6_pp": 8.4335,
+    "d_vs_same_pool_resnet18_pp": 1.6159,
+    "family_deltas_pp": {
+      "S1_2_3": 2.4688,
+      "S4": 10.8617,
+      "S20": -48.5874,
+      "S30": 0.101
+    },
+    "lofo_deltas_pp": {
+      "S1_2_3": -5.6498,
+      "S4": -3.9085,
+      "S20": 2.1153,
+      "S30": -5.0676
+    },
+    "families_improved": 3,
+    "min_lofo_pp": -5.6498,
+    "gates": {
+      "d_micro_f1_pp_ge_1": false,
+      "d_macro6_pp_ge_minus1": true,
+      "families_improved_ge_3": true,
+      "min_lofo_ge_0": false,
+      "beats_same_pool_resnet18": true
+    },
+    "verdict": "KEEP_PRACTICAL_REFERENCE_DO_NOT_REPLACE"
+  },
+  "elapsed_s": 18.06
+}

@@ -1,0 +1,52 @@
+{
+  "study_id": "pcb-singleclass-yolo-vs-qwen3-20261228",
+  "python_cuda": "3.10.20",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "ultralytics": "8.4.68",
+  "peft": "0.21.2",
+  "transformers_qwen3_overlay": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+  "detectors": {
+    "base_weight": "yolo11s.pt",
+    "seeds": [42, 102, 202],
+    "primary_stage2_seed": 42,
+    "imgsz": 768,
+    "mosaic": 0.0,
+    "optimizer": "AdamW"
+  },
+  "classifiers": {
+    "resnet18": {
+      "base_weight": "resnet18-f37072fd.pth (ImageNet-1K)",
+      "best_epoch": 20,
+      "val_macro7": 0.625,
+      "train_crops": 3041,
+      "val_crops": 181,
+      "best_pt_sha256_prefix": "731a3a09df1b"
+    },
+    "qwen3_r88": {
+      "base": "Qwen/Qwen3-VL-2B-Instruct@89644892e4d85e24eaac8bacfd4f463576704203",
+      "adapter": "qwen3_r88_crop7v6",
+      "pixel_edge": 200704,
+      "ctx_scale": 1.8,
+      "out_size": 448,
+      "dtype": "bfloat16",
+      "parse_fails": 0
+    },
+    "qwen3_r97": {
+      "base": "Qwen/Qwen3-VL-2B-Instruct@89644892e4d85e24eaac8bacfd4f463576704203",
+      "adapter": "qwen3_r97_crop7v8_wide",
+      "pixel_edge": 254016,
+      "ctx_scale": 2.6,
+      "out_size": 504,
+      "dtype": "bfloat16",
+      "parse_fails": 0
+    }
+  },
+  "proposal_budget": {
+    "k_per_mpx": 12.0,
+    "max_val_gt_per_mpx": 5.3573,
+    "formula": "ceil(2.0 * max_val_gt_per_mpx) + 1"
+  },
+  "dual_scorer_discrepancies": 0
+}
