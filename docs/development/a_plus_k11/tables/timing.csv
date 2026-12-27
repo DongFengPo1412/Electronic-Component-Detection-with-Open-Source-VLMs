@@ -1,0 +1,3 @@
+phase,arm,pixel_edge,calls,parse_fail,load_s,infer_wall_s,total_wall_s,sum_gpu_s_amortized,batches_total,mixed_rotation_batches,effective_final_bs,oom_fallbacks,parse_fallbacks,peak_vram_mib,timing_caveat
+r88,a134_r88_v6_rot4,200704,2380,0,6.901,462.26,469.161,431.542,298,298,8,0,0,5193.1,Rotations are interleaved in batches of 8 (2 proposals x 4 rotations). Do NOT divide total rot4 time by 4 or 8 to claim measured single-view latency.
+r97,a134_r97_v8_wide_rot4,254016,2380,1,10.256,893.784,904.04,844.277,987,199,1,0,1,5866.9,Rotations are interleaved in batches of 8 (2 proposals x 4 rotations). Do NOT divide total rot4 time by 4 or 8 to claim measured single-view latency.

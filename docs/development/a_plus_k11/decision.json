@@ -1,0 +1,102 @@
+{
+  "schema_version": "a_plus_k11_decision_v1",
+  "created_utc": "2026-12-27T16:18:27Z",
+  "verdict": "REJECT_KEEP_OLD_K11",
+  "default_model_changed": false,
+  "all_mandatory_passed": false,
+  "all_advisory_passed": false,
+  "primary_comparison": {
+    "G_K11": {
+      "pred": 519,
+      "tp": 449,
+      "fp": 70,
+      "fn": 134,
+      "f1_pct": 81.4882,
+      "macro6_pct": 61.156,
+      "tp75": 278,
+      "cap": 484,
+      "rare_tp": 20,
+      "sae": 120,
+      "exact_pos_29": 2
+    },
+    "A_K11": {
+      "pred": 535,
+      "tp": 459,
+      "fp": 76,
+      "fn": 124,
+      "f1_pct": 82.1109,
+      "macro6_pct": 62.7394,
+      "tp75": 309,
+      "cap": 498,
+      "rare_tp": 23,
+      "sae": 116,
+      "exact_pos_29": 4
+    },
+    "delta_f1_pp": 0.6227,
+    "delta_macro6_pp": 1.5833,
+    "delta_tp": 10,
+    "delta_fp": 6,
+    "delta_sae": -4
+  },
+  "mandatory_gates": {
+    "delta_f1_ge_1pp": {
+      "passed": false,
+      "value_pp": 0.6227,
+      "threshold": ">= +1.00 pp"
+    },
+    "macro6_drop_le_1pp": {
+      "passed": true,
+      "value_pp": 1.5833,
+      "threshold": ">= -1.00 pp"
+    },
+    "families_improved_ge_3_of_4": {
+      "passed": false,
+      "value": "2/4",
+      "threshold": ">= 3/4"
+    },
+    "lofo_all_nonnegative": {
+      "passed": false,
+      "min_lofo_delta_pp": -0.0282,
+      "threshold": "all >= 0.00 pp"
+    },
+    "no_class_zeroed": {
+      "passed": true,
+      "zeroed": [],
+      "threshold": "none"
+    }
+  },
+  "advisory_guards": {
+    "fp_le_70": {
+      "passed": false,
+      "value": 76,
+      "threshold": "<= 70"
+    },
+    "rare_tp_ge_20": {
+      "passed": true,
+      "value": 23,
+      "threshold": ">= 20/44"
+    },
+    "sae_le_120": {
+      "passed": true,
+      "value": 116,
+      "threshold": "<= 120"
+    },
+    "exact_pos_ge_2": {
+      "passed": true,
+      "value": 4,
+      "threshold": ">= 2/29"
+    }
+  },
+  "action_stats_on_595": {
+    "input_proposals": 595,
+    "r88_parse_fail": 0,
+    "r97_parse_fail": 1,
+    "k11_dropped_bg": 60,
+    "k11_relabeled_kept": 144,
+    "k11_unchanged_kept": 391
+  },
+  "dual_scorer_exact_match": true,
+  "codex_crosscheck_exact_match": true,
+  "scope_warning": "Exposed 6 DSLR dev boards (4 families); R88/R97 saw S8/S18/S27 during training. Not an independent blind test.",
+  "next_action_rule": "Keep historical G+K11 unchanged; STOP immediately — do NOT test arm B, do NOT add seeds, do NOT tune background thresholds or views."
+}

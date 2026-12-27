@@ -1,0 +1,38 @@
+{
+  "schema_version": "a_plus_k11_versions_v1",
+  "python_version": "3.10.20",
+  "upstream_sha256": {
+    "base_model_safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "r88_adapter_safetensors": "002b1042a9f89c9be38d2893ae22e2eb14873872657266de170aa14aa080eb55",
+    "r97_adapter_safetensors": "490b681b8ffee7f659c6081fb6e781571c9949c32153a0872b33712406294bde",
+    "r88_hist_calls_jsonl": "e66db49b3070dd502cca67550a39769e1a72ce32b716864bac8126fd2eb2ccde",
+    "r97_hist_calls_jsonl": "a05c8298c2a6e359e9891d8d6e529c59b80c791a37f3573d695470294ffdf2bd",
+    "a134_board_files": {
+      "s1_front": "d3db2296e3ed832e179bfaebe805479b0b7938529e45679e0949170b614adcb4",
+      "s2_front": "949c266524363f27df4a2deffdaa44919704953001892e0abbd295bce1946869",
+      "s3_front": "b9d0438c93fa522a9e89ca8e6815056c993aecf9893baeba5cb1c8d463c876f5",
+      "s4_front": "f65f5d067cd343883cd9b8df845d46e1120866beb4c6cad6a20958029eec3e97",
+      "s20_front": "bd948da82b30202d241960a94dca6216549634cf0a4ff7d641e35fa2fedeaa09",
+      "s30_front": "2695d54ae61f82c19cc915d5940d2f8b99b72576ff04be50b2d0ac0639b8623c"
+    }
+  },
+  "inputs_lock_sha256": "c0b68906ec2a44276cb0d3e9121bfa16535655cdc210b2757d0c143f8b05c256",
+  "pre_score_lock_sha256": "52d25dc2b2064cdd17622cb75b216a1f67fc7feb8f4d8aef09a996800afae480",
+  "new_calls_sha256": {
+    "a134_r88_rot4_calls.jsonl": "e56327672e1d2e7a84b13920dbe0ed0544e5929f444dd3453a4c6f9ae720b5e0",
+    "a134_r97_rot4_calls.jsonl": "065326209f7ce05f6c44a93b7135366df7b9399d77df0d6d2ddaf85b837c660d"
+  },
+  "public_files_sha256": {
+    "decision.json": "327507e6f7dbc64f32b7ac90090c74fb70779aa38b3728e3b1edd702beb2c082",
+    "protocol.md": "38cd02b58321355c6aa1006d263f25f5aadefb3d4b50df2cd5627a148bfb0c33",
+    "README.md": "74c88649bd5358b65e9042d54746a9ab519d0d2d3b6bc593c1a9086d1fa04c76",
+    "recheck.py": "b367321d2a7c48b9da648c43e315fe07333d1cfda83154f75a8b2f5b076cf4bc",
+    "tables/by_board.csv": "c43bcc26f888f259bc0ca92a5c394050ef097caafb52d57742d89e4f725e7673",
+    "tables/by_class.csv": "a82d729a18a05826758ac29252f06ea11e0e5b50e1fd7747e0306ba665d6b746",
+    "tables/by_family.csv": "2b78fb23af5977a50317a5255dce130b5fcf86c0e95e90bfa95185238632d369",
+    "tables/count36.csv": "83e9ec79933181019c1e7bef1b740fb9b40b05b62c3cf30e57ac49f230bc395a",
+    "tables/timing.csv": "74e80e806b4d3a8b12fda49ea63206e5d0e5705a494d71a3976c61cce633b11e",
+    "tables/totals.csv": "97e5e60ade5c75a9995e171dbdb097d1da8d7c2b381b12ea104e912f6e09f283",
+    "tables/transitions.csv": "5f078b0a1c687762b312daf719351ea5ed14081982116ab3e6d9a306bd8075af"
+  }
+}

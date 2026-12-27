@@ -1,0 +1,7 @@
+transition,both_tp,gained_tp,lost_tp,net_tp,both_miss,gained_from_wrong_cls,gained_from_no_loc,lost_to_wrong_cls,lost_to_no_loc,gained_by_cls,lost_by_cls
+G_K11 -> A_K11,425,34,24,10,100,4,30,3,21,"{""inductor"": 3, ""resistor"": 12, ""capacitor"": 17, ""ic"": 1, ""diode"": 1}","{""capacitor"": 11, ""resistor"": 10, ""ic"": 2, ""diode"": 1}"
+A_direct -> A_K11,344,115,12,103,112,115,0,11,1,"{""inductor"": 11, ""diode"": 10, ""resistor"": 63, ""capacitor"": 25, ""ic"": 5, ""transistor"": 1}","{""transistor"": 2, ""capacitor"": 7, ""resistor"": 3}"
+A_direct -> A_K01,345,115,11,104,112,115,0,11,0,"{""inductor"": 11, ""diode"": 10, ""resistor"": 63, ""capacitor"": 25, ""ic"": 5, ""transistor"": 1}","{""transistor"": 2, ""capacitor"": 6, ""resistor"": 3}"
+A_direct -> A_K10,354,0,2,-2,227,0,0,1,1,{},"{""capacitor"": 2}"
+A_direct -> A_R88_1v_orig,336,96,20,76,131,96,0,16,4,"{""inductor"": 8, ""diode"": 5, ""resistor"": 55, ""capacitor"": 24, ""ic"": 4}","{""capacitor"": 14, ""resistor"": 3, ""ic"": 1, ""transistor"": 2}"
+G_direct -> G_K11,329,120,16,104,118,120,0,12,4,"{""inductor"": 8, ""diode"": 11, ""resistor"": 60, ""capacitor"": 37, ""ic"": 3, ""transistor"": 1}","{""resistor"": 7, ""capacitor"": 9}"
